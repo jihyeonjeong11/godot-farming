@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dmofh7c6di8ne"]
+
+[sub_resource type="GDScript" id="GDScript_6p3mc"]
+script/source = "extends Node2D
+
+# extends character
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[node name="Player" type="Node2D" unique_id=921075523]
+script = SubResource("GDScript_6p3mc")

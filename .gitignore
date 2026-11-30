@@ -45,3 +45,7 @@ logs/
 
 # Playwright MCP output
 .playwright-mcp/
+
+# Stardew Valley reference assets and test scenes (local only)
+*stardew*
+*Stardew*

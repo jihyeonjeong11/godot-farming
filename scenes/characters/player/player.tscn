@@ -127,3 +127,5 @@ player = NodePath("../..")
 script = ExtResource("20_8y75b")
 player = NodePath("../..")
 metadata/_custom_type_script = "uid://dp2wnqhx6rtjm"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=767776094]

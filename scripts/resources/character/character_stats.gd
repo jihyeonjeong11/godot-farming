@@ -27,6 +27,7 @@ const STAT_CURVES: Dictionary[Buffables, Curve] = {
 
 signal health_depleted
 signal rad_exceeded
+signal hunger_halved
 signal health_changed(cur_health: int, max_health: int)
 signal stamina_changed(cur_stamina: int, max_stamina: int)
 signal hunger_changed(cur_hunger: int, max_hunger: int)
@@ -186,9 +187,9 @@ func _on_stamina_set(new_value: int) -> void:
 func _on_hunger_set(new_value: int) -> void:
 	hunger = clampi(new_value, 0, current_max_hunger)
 	hunger_changed.emit(hunger, current_max_hunger)
-	if hunger <= 90:
-		SoundManager.play_sound(preload("uid://b5rrsby1pu8pw"))
-		#DialogueManager
+	if hunger <= 50:
+		hunger_halved.emit()
+
 
 
 func _on_thirst_set(new_value: int) -> void:

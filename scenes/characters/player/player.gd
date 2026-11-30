@@ -1,6 +1,8 @@
 class_name Player
 extends CharacterBody2D
 
+@onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
+
 const DIR_SUFFIX := {
 	Vector2.UP: "up",
 	Vector2.LEFT: "left",
@@ -15,9 +17,6 @@ const DIR_SUFFIX := {
 const OUTFIT_PARTS := ["Hair", "Shirt", "Pants", "Shoes"]
 
 @export var base_stats: BaseCharacterStats
-
-#@onready var buff_component: PlayerBuffComponent = $PlayerBuffComponent
-#@onready var needs_decay: NeedsDecayComponent = $NeedsDecayComponent
 @onready var hit_component: HitComponent = $HitComponent
 @onready var hit_shape: CollisionShape2D = $HitComponent/CollisionShape2D
 @onready var fx_layer: Sprite2D = $Body/Fx
@@ -58,14 +57,21 @@ func _ready() -> void:
 	hurt_component.hurt.connect(on_hurt)
 	stats.health_depleted.connect(_die.bind(&"die"))
 	stats.rad_exceeded.connect(_die.bind(&"die_rad"))
+	stats.hunger_halved.connect(_on_starved)
 	is_freeze = TransitionManager.is_transitioning
 	TransitionManager.transition_started.connect(func(): is_freeze = true)
 	TransitionManager.transition_finished.connect(func(): is_freeze = false)
 	TimeManager.hour_passed.connect(_on_hour_passed)
 	TimeManager.day_passed.connect(_on_day_passed)
 	
+func _on_starved() -> void:
+	audio_stream_player_2d.stream = preload("uid://b5rrsby1pu8pw")
+	audio_stream_player_2d.play()
+	
+	
 func _on_day_passed(day: int) -> void:
 	GameState.player_stat.hunger -= 10
+	GameState.player_stat.thirst -= 20
 	GameState.player_stat.stamina = GameState.player_stat.current_max_stamina
 
 	
@@ -73,6 +79,7 @@ func _on_hour_passed() -> void:
 	# 18 hours * 3 = 54
 	# 2 days to deplete approx.
 	GameState.player_stat.hunger -= 3
+	GameState.player_stat.thirst -= 5
 
 
 func _die(animation: StringName) -> void:

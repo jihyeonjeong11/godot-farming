@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ce1wtvqorp6xt"]
 
 [ext_resource type="Script" uid="uid://dq105y3umftiu" path="res://characters/player/player_fix_test.gd" id="1_script"]
-[ext_resource type="SpriteFrames" path="res://characters/player/player_fix_frames.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" path="res://characters/player/player_fix_v2_frames.tres" id="2_frames"]
 
 [node name="PlayerFixTest" type="Node2D" unique_id=1416875478]
 script = ExtResource("1_script")

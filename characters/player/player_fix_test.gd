@@ -18,11 +18,12 @@ func _ready() -> void:
 			button.text = anim
 			button.pressed.connect(_play.bind(anim))
 			grid.add_child(button)
-	for dir in DIRS:
-		var button := Button.new()
-		button.text = "swing_axe_" + dir
-		button.pressed.connect(_play_with_tool.bind(dir, "axe"))
-		grid.add_child(button)
+	for tool_name in ["axe", "pickaxe", "hoe", "handle"]:
+		for dir in DIRS:
+			var button := Button.new()
+			button.text = "swing_%s_%s" % [tool_name, dir]
+			button.pressed.connect(_play_with_tool.bind(dir, tool_name))
+			grid.add_child(button)
 	sprite.frame_changed.connect(_sync_tool)
 	_play("idle_down")
 

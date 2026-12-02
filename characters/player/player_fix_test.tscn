@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dq105y3umftiu" path="res://characters/player/player_fix_test.gd" id="1_script"]
 [ext_resource type="SpriteFrames" path="res://characters/player/player_fix_v2_frames.tres" id="2_frames"]
+[ext_resource type="AnimationLibrary" path="res://characters/player/tool_swing_anims.tres" id="3_anims"]
+[ext_resource type="Texture2D" uid="uid://do7khvhxtgb6g" path="res://characters/player/player_fix_v2.png" id="4_tex"]
 
 [node name="PlayerFixTest" type="Node2D" unique_id=1416875478]
 script = ExtResource("1_script")
@@ -18,13 +20,20 @@ scale = Vector2(10, 10)
 sprite_frames = ExtResource("2_frames")
 animation = &"idle_down"
 
-[node name="Tool" type="AnimatedSprite2D" parent="." unique_id=1544474626]
+[node name="Tool" type="Sprite2D" parent="Sprite" unique_id=1544474626]
 visible = false
 texture_filter = 1
-position = Vector2(780, 300)
-scale = Vector2(10, 10)
-sprite_frames = ExtResource("2_frames")
-animation = &"idle_down"
+texture = ExtResource("4_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(768, 0, 160, 32)
+hframes = 5
+
+[node name="ToolAnim" type="AnimationPlayer" parent="Sprite"]
+root_node = NodePath("..")
+libraries = {
+&"": ExtResource("3_anims")
+}
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=128304725]
 

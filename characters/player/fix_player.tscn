@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://characters/player/fix_player.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://characters/player/player_fix_v2_frames.tres" id="2_frames"]
+[ext_resource type="AnimationLibrary" path="res://characters/player/tool_swing_anims.tres" id="3_anims"]
+[ext_resource type="Texture2D" uid="uid://do7khvhxtgb6g" path="res://characters/player/player_fix_v2.png" id="4_tex"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_feet"]
+radius = 6.0
+
+[node name="FixPlayer" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 385
+motion_mode = 1
+script = ExtResource("1_script")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -14)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle_down"
+autoplay = "idle_down"
+
+[node name="Tool" type="Sprite2D" parent="Sprite"]
+visible = false
+texture_filter = 1
+texture = ExtResource("4_tex")
+centered = false
+region_enabled = true
+region_rect = Rect2(768, 0, 160, 32)
+hframes = 5
+
+[node name="ToolAnim" type="AnimationPlayer" parent="Sprite"]
+root_node = NodePath("..")
+libraries = {
+&"": ExtResource("3_anims")
+}
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_feet")

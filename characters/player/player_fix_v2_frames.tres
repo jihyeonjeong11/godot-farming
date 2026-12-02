@@ -498,6 +498,54 @@ region = Rect2(96, 96, 32, 32)
 atlas = ExtResource("1_tex")
 region = Rect2(128, 96, 32, 32)
 
+[sub_resource type="AtlasTexture" id="W_down_0"]
+atlas = ExtResource("1_tex")
+region = Rect2(224, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="W_down_1"]
+atlas = ExtResource("1_tex")
+region = Rect2(256, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="W_down_2"]
+atlas = ExtResource("1_tex")
+region = Rect2(288, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="W_right_0"]
+atlas = ExtResource("1_tex")
+region = Rect2(224, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="W_right_1"]
+atlas = ExtResource("1_tex")
+region = Rect2(256, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="W_right_2"]
+atlas = ExtResource("1_tex")
+region = Rect2(288, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="W_left_0"]
+atlas = ExtResource("1_tex")
+region = Rect2(224, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="W_left_1"]
+atlas = ExtResource("1_tex")
+region = Rect2(256, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="W_left_2"]
+atlas = ExtResource("1_tex")
+region = Rect2(288, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="W_up_0"]
+atlas = ExtResource("1_tex")
+region = Rect2(224, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="W_up_1"]
+atlas = ExtResource("1_tex")
+region = Rect2(256, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="W_up_2"]
+atlas = ExtResource("1_tex")
+region = Rect2(288, 224, 32, 32)
+
 [resource]
 animations = [{
 "frames": [{
@@ -1031,4 +1079,60 @@ animations = [{
 "loop": 1,
 "name": &"walk_up",
 "speed": 5.35
+}, {
+"frames": [{
+"duration": 75.0,
+"texture": SubResource("W_down_0")
+}, {
+"duration": 100.0,
+"texture": SubResource("W_down_1")
+}, {
+"duration": 500.0,
+"texture": SubResource("W_down_2")
+}],
+"loop": 0,
+"name": &"water_down",
+"speed": 1000.0
+}, {
+"frames": [{
+"duration": 75.0,
+"texture": SubResource("W_left_0")
+}, {
+"duration": 100.0,
+"texture": SubResource("W_left_1")
+}, {
+"duration": 500.0,
+"texture": SubResource("W_left_2")
+}],
+"loop": 0,
+"name": &"water_left",
+"speed": 1000.0
+}, {
+"frames": [{
+"duration": 75.0,
+"texture": SubResource("W_right_0")
+}, {
+"duration": 100.0,
+"texture": SubResource("W_right_1")
+}, {
+"duration": 500.0,
+"texture": SubResource("W_right_2")
+}],
+"loop": 0,
+"name": &"water_right",
+"speed": 1000.0
+}, {
+"frames": [{
+"duration": 75.0,
+"texture": SubResource("W_up_0")
+}, {
+"duration": 100.0,
+"texture": SubResource("W_up_1")
+}, {
+"duration": 500.0,
+"texture": SubResource("W_up_2")
+}],
+"loop": 0,
+"name": &"water_up",
+"speed": 1000.0
 }]

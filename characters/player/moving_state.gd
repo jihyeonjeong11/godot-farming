@@ -43,10 +43,10 @@ func _unhandled_input(event: InputEvent) -> void :
 		get_viewport().set_input_as_handled()
 		input_vector = Vector2.ZERO
 		# right click: object target is filled
-		if is_instance_valid(SessionState.nearest_actionable):
-			var actionable: Actionable = SessionState.nearest_actionable
-			animation_director.look_in_direction_of(actionable.get_look_at_position())
-			actionable.actioned.emit()
+		#if is_instance_valid(SessionState.nearest_actionable):
+			#var actionable: Actionable = SessionState.nearest_actionable
+			#animation_director.look_in_direction_of(actionable.get_look_at_position())
+			#actionable.actioned.emit()
 
 	elif event.is_action_pressed(&"ui_inventory"):
 		get_viewport().set_input_as_handled()

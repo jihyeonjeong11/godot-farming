@@ -52,6 +52,7 @@ hframes = 10
 vframes = 12
 frame = 76
 region_enabled = true
+region_filter_clip_enabled = true
 region_rect = Rect2(0, 0, 320, 384)
 
 [node name="LegsClothing" type="Sprite2D" parent="Sprite" unique_id=1813816778]
@@ -61,6 +62,7 @@ hframes = 10
 vframes = 12
 frame = 76
 region_enabled = true
+region_filter_clip_enabled = true
 region_rect = Rect2(1600, 0, 320, 384)
 
 [node name="TorsoClothing" type="Sprite2D" parent="Sprite" unique_id=1211802822]
@@ -70,6 +72,7 @@ hframes = 10
 vframes = 12
 frame = 76
 region_enabled = true
+region_filter_clip_enabled = true
 region_rect = Rect2(1280, 0, 320, 384)
 
 [node name="Hair" type="Sprite2D" parent="Sprite" unique_id=881465333]
@@ -80,6 +83,7 @@ hframes = 10
 vframes = 12
 frame = 76
 region_enabled = true
+region_filter_clip_enabled = true
 region_rect = Rect2(0, 0, 320, 384)
 
 [node name="Range" type="Sprite2D" parent="Sprite" unique_id=595933521]
@@ -89,6 +93,7 @@ hframes = 10
 vframes = 12
 frame = 76
 region_enabled = true
+region_filter_clip_enabled = true
 region_rect = Rect2(0, 384, 320, 384)
 
 [node name="Tool" type="Sprite2D" parent="Sprite" unique_id=1224842278]
@@ -98,6 +103,7 @@ texture = ExtResource("4_tex")
 centered = false
 hframes = 5
 region_enabled = true
+region_filter_clip_enabled = true
 region_rect = Rect2(768, 0, 160, 32)
 
 [node name="Weapon" type="Sprite2D" parent="Sprite" unique_id=307616705]
@@ -110,6 +116,7 @@ texture = ExtResource("6_club")
 centered = false
 offset = Vector2(-2, -30)
 region_enabled = true
+region_filter_clip_enabled = true
 region_rect = Rect2(0, 0, 32, 32)
 
 [node name="AttackBox" type="Area2D" parent="Sprite/Weapon" unique_id=1122221829]

@@ -15,6 +15,25 @@ func _ready() -> void:
 	InventoryManager.stack_selected.connect(show_selected)
 	refresh()
 	show_selected(GameState.selected_slot)
+	
+func _unhandled_input(event: InputEvent) -> void:
+	if not is_visible_in_tree():
+		return
+	if not (event is InputEventKey and event.pressed and not event.echo):
+		return
+	var key: Key = event.keycode
+	var digit := -1
+	if key >= KEY_0 and key <= KEY_9:
+		digit = key - KEY_0
+	elif key >= KEY_KP_0 and key <= KEY_KP_9:
+		digit = key - KEY_KP_0
+	if digit < 0:
+		return
+	var index := wrapi(digit - 1, 0, 10)
+	if index >= slot_container.get_child_count():
+		return
+	InventoryActions.quickbar_select(index)
+	get_viewport().set_input_as_handled()
 
 func on_slot_clicked(button: MouseButton, _shift: bool, index: int) -> void:
 	if button == MOUSE_BUTTON_LEFT:

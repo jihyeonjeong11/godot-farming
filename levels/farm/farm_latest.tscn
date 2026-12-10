@@ -28,6 +28,11 @@ level_key = 3
 
 [node name="HomeSteader" parent="." index="0" unique_id=407296808]
 position = Vector2(1130, 660)
+max_speed = 100
+acceleration = 500
+friction = 800
+speed_multiplier = 1.0
+initial_direction = Vector2(0, 1)
 
 [node name="CameraComponent" parent="." index="1" unique_id=1459419885]
 zoom = Vector2(3, 3)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfsexvoljc1l2"
-path="res://.godot/imported/zombie_dog.png-8ab96e1a93e7bf5368c7e0e667087e04.ctex"
+uid="uid://cefn05cs4rfga"
+path="res://.godot/imported/ant_brown.png-cdc6ec989a6212dfa6dbc8154e1cb106.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ai_generated/zombie_dog.png"
-dest_files=["res://.godot/imported/zombie_dog.png-8ab96e1a93e7bf5368c7e0e667087e04.ctex"]
+source_file="res://characters/monsters/ant/ant_brown.png"
+dest_files=["res://.godot/imported/ant_brown.png-cdc6ec989a6212dfa6dbc8154e1cb106.ctex"]
 
 [params]
 

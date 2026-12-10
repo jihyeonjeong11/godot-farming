@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dq7v3n1ka8myx" path="res://scenes/components/hurt_component.gd" id="1_hrt01"]
 [ext_resource type="Texture2D" uid="uid://pgf5jv0epfju" path="res://assets/effects/hit_effect.png" id="2_14mft"]
-[ext_resource type="AudioStream" uid="uid://y160pherkmhe" path="res://assets/sounds/hit.wav" id="3_hitsn"]
+[ext_resource type="AudioStream" uid="uid://y160pherkmhe" path="res://characters/player/hit.wav" id="3_hitsn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3dicn"]
 atlas = ExtResource("2_14mft")

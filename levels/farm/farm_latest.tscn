@@ -18,7 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://cmohgq1ifasls" path="res://helpers/location_trigger/location_trigger.tscn" id="17_alped"]
 [ext_resource type="PackedScene" uid="uid://bd6v6f5ql6ux1" path="res://helpers/spawn_point/spawn_point.tscn" id="18_402bs"]
 [ext_resource type="PackedScene" uid="uid://buv2b6w1dp2gs" path="res://buildings/houses/tent/tent.tscn" id="18_gotrd"]
-[ext_resource type="PackedScene" path="res://characters/player/test_player.tscn" id="19_testpl"]
+[ext_resource type="PackedScene" uid="uid://dgmj8atdw76dw" path="res://characters/monsters/zombie/zombie.tscn" id="19_zombie"]
 
 [node name="Farm_latest" unique_id=711204178 instance=ExtResource("1_gotrd")]
 y_sort_enabled = true
@@ -26,14 +26,11 @@ script = ExtResource("2_id87t")
 level_id = &"farm"
 level_key = 3
 
-[node name="Player" parent="." index="0" unique_id=407296808]
-process_mode = 4
-visible = false
-position = Vector2(489, 961)
+[node name="HomeSteader" parent="." index="0" unique_id=407296808]
+position = Vector2(1130, 660)
 
-[node name="CameraComponent" parent="." index="1" unique_id=1459419885 node_paths=PackedStringArray("target")]
+[node name="CameraComponent" parent="." index="1" unique_id=1459419885]
 zoom = Vector2(3, 3)
-target = NodePath("../TestPlayer")
 
 [node name="Tilemap" type="Node2D" parent="." index="3" unique_id=2140072009]
 y_sort_enabled = true
@@ -8658,6 +8655,23 @@ target_scene = "uid://t8ui0e3uomio"
 [node name="Tent" parent="." index="11" unique_id=844149854 instance=ExtResource("18_gotrd")]
 position = Vector2(1041, 653)
 
-[node name="TestPlayer" parent="." index="12" unique_id=1736621215 instance=ExtResource("19_testpl")]
-position = Vector2(489, 961)
-scale = Vector2(2, 2)
+[node name="Zombies" type="Node2D" parent="." index="12" unique_id=1960000000]
+y_sort_enabled = true
+
+[node name="Spot1" type="Node2D" parent="Zombies" index="0" unique_id=1960000011]
+y_sort_enabled = true
+position = Vector2(1210, 620)
+
+[node name="Zombie" parent="Zombies/Spot1" index="0" unique_id=1960000001 instance=ExtResource("19_zombie")]
+
+[node name="Spot2" type="Node2D" parent="Zombies" index="1" unique_id=1960000012]
+y_sort_enabled = true
+position = Vector2(1240, 680)
+
+[node name="Zombie" parent="Zombies/Spot2" index="0" unique_id=1960000002 instance=ExtResource("19_zombie")]
+
+[node name="Spot3" type="Node2D" parent="Zombies" index="2" unique_id=1960000013]
+y_sort_enabled = true
+position = Vector2(1200, 740)
+
+[node name="Zombie" parent="Zombies/Spot3" index="0" unique_id=1960000003 instance=ExtResource("19_zombie")]

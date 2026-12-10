@@ -8,6 +8,12 @@ static func change_stamina(amount: int) -> void:
 		return
 	stats.stamina += amount
 
+static func change_health(amount: int) -> void:
+	var stats := GameState.player_stat
+	if stats == null:
+		return
+	stats.health += amount
+
 static func apply_equipment() -> void:
 	var stats := GameState.player_stat
 	if stats == null:

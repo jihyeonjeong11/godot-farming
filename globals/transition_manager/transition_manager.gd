@@ -19,6 +19,11 @@ var next_spawn_id: StringName = &""
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 
+func _ready() -> void:
+	await get_tree().process_frame
+	transition_finished.emit()
+
+
 func fade_to_color(color: Color = Color.BLACK, duration: float = 1.0) -> void:
 	is_transitioning = true
 	transition_started.emit()

@@ -8,7 +8,7 @@ extends BaseLevel
 
 @export var pan_delay: float = 1.0
 @export var pan_duration: float = 6.0
-@onready var player: Player = $Player
+@onready var player: Player = $HomeSteader
 
 @onready var title: Node2D = $CanvasLayer/Title
 @onready var canvas_layer: CanvasLayer = $CanvasLayer

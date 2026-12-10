@@ -173,8 +173,8 @@
 #@onready var walls: TileMapLayer = $Tilemap/Walls
 #@onready var furniture: TileMapLayer = $Tilemap/Furniture
 #@onready var roofs: TileMapLayer = $Tilemap/Roofs
-#@onready var player: CharacterBody2D = $Player
-#@onready var camera: Camera2D = $Player/Camera2D
+#@onready var player: CharacterBody2D = $HomeSteader
+#@onready var camera: Camera2D = $HomeSteader/Camera2D
 #
 #var rng := RandomNumberGenerator.new()
 #var tile_rng := RandomNumberGenerator.new()

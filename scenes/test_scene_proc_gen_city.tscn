@@ -288,5 +288,5 @@ position = Vector2(377, 165)
 visible = false
 navigation_polygon = SubResource("NavigationPolygon_4kxuq")
 
-[node name="Player" parent="." unique_id=523926272 instance=ExtResource("10_rlsjh")]
+[node name="HomeSteader" parent="." unique_id=523926272 instance=ExtResource("10_rlsjh")]
 position = Vector2(280, 255)

@@ -50,7 +50,7 @@ spawn_id = &"house_entrance"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnPoint" unique_id=593152625]
 shape = SubResource("CircleShape2D_spawn")
 
-[node name="Player" parent="." unique_id=589539476 instance=ExtResource("4_player")]
+[node name="HomeSteader" parent="." unique_id=589539476 instance=ExtResource("4_player")]
 position = Vector2(256, 400)
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1097429093]
+[node name="Camera2D" type="Camera2D" parent="HomeSteader" unique_id=1097429093]

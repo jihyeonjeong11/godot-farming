@@ -43,6 +43,7 @@ func _ready() -> void :
 	##dev_fill_inventory()
 	##dev_give_wearables()
 	dev_give_tools()
+	dev_give_melee()
 	#dev_give_seed()
 	##dev_give_recipe_materials(&"campfire")
 	#dev_give_recipe_materials(&"water_collector")
@@ -161,6 +162,10 @@ const DEV_WEARABLES := [&"gas_mask", &"bulletproof_vest", &"military_boots"]
 
 func dev_give_tools() -> void:
 		InventoryActions.obtain(ItemStack.new(ItemDB.get_item("scrap_axe"), 1))
+
+
+func dev_give_melee() -> void:
+	InventoryActions.obtain(ItemStack.new(ItemDB.get_item(&"wooden_club"), 1))
 
 
 func dev_give_seed() -> void:

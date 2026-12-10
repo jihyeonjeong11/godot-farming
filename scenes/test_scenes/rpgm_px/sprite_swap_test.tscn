@@ -26,7 +26,7 @@ offset_right = 400.0
 offset_bottom = 300.0
 color = Color(0.36, 0.45, 0.3, 1)
 
-[node name="Player" parent="." unique_id=1326455465 instance=ExtResource("2_player")]
+[node name="HomeSteader" parent="." unique_id=1326455465 instance=ExtResource("2_player")]
 
 [node name="PxCharacter" type="CharacterBody2D" parent="." unique_id=2056427035]
 motion_mode = 1

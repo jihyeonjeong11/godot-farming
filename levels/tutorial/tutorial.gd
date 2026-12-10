@@ -73,7 +73,7 @@ func _on_horde_gate_body_entered(body: Node2D) -> void:
 	dialogue("zombie_horde")
 	SessionState.change_camera_target(zombie_2)
 	await DialogueManager.dialogue_ended
-	SessionState.change_camera_target($Player)
+	SessionState.change_camera_target($HomeSteader)
 
 
 func _on_anomaly_gate_body_entered(body: Node2D) -> void:
@@ -120,7 +120,7 @@ func _check_weapon() -> void:
 		dialogue("obtained_sword")
 		SessionState.change_camera_target(zombie)
 		await DialogueManager.dialogue_ended
-		SessionState.change_camera_target($Player)
+		SessionState.change_camera_target($HomeSteader)
 	
 
 func _on_weapon_gate_body_entered(body: Node2D) -> void:

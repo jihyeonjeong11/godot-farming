@@ -100,10 +100,13 @@ func from_dict(data: Dictionary) -> void:
 	hunger = int(data.get("hunger", current_max_hunger))
 	thirst = int(data.get("thirst", current_max_thirst))
 	gold = int(data.get("gold", base_gold))
+	radiation = int(data.get("radiation", 0))
 
 
 func setup_stats() -> void:
 	is_initialized = true
+	experience = 0
+	radiation = 0
 	recalculate_stats()
 	health = current_max_health
 	hunger = current_max_hunger

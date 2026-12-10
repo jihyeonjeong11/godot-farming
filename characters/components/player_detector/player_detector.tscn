@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://characters/components/player_detector/player_detector.gd" id="1"]
+
+[node name="PlayerDetector" type="Area2D" unique_id=2040563068]
+collision_layer = 0
+input_pickable = false
+script = ExtResource("1")
+
+[node name="Container" type="Node" parent="." unique_id=1634961262]
+
+[node name="RayCast" type="RayCast2D" parent="Container" unique_id=723190651]
+collision_mask = 128
+hit_from_inside = true
+
+[node name="DebugLine" type="Line2D" parent="Container" unique_id=1483370066]
+visible = false
+width = 3.0
+default_color = Color(1, 0.945098, 0.0196078, 0.611765)
+
+[node name="DebugPolygon" type="Polygon2D" parent="." unique_id=1930810303]
+visible = false
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

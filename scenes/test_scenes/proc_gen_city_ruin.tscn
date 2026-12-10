@@ -45,6 +45,6 @@ navigation_polygon = SubResource("NavigationPolygon_city")
 
 [node name="MobSpawnerComponent" parent="." unique_id=1186729794 instance=ExtResource("5_spawner")]
 
-[node name="Player" parent="." unique_id=1080784849 instance=ExtResource("3_player")]
+[node name="HomeSteader" parent="." unique_id=1080784849 instance=ExtResource("3_player")]
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=2061470451]
+[node name="Camera2D" type="Camera2D" parent="HomeSteader" unique_id=2061470451]

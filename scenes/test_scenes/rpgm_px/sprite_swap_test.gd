@@ -1,6 +1,6 @@
 extends Node2D
 
-@onready var characters: Array[CharacterBody2D] = [$Player, $PxCharacter]
+@onready var characters: Array[CharacterBody2D] = [$HomeSteader, $PxCharacter]
 @onready var camera: Camera2D = $Camera2D
 @onready var info: Label = $CanvasLayer/Info
 

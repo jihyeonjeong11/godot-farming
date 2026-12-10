@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dtci15ouu00bu" path="res://ui/hud/stats/player_stats_menu_new.gd" id="1_script"]
 [ext_resource type="FontFile" uid="uid://dbqpd5n6rxc5h" path="res://assets/fonts/gmarket/GmarketSansTTFBold.ttf" id="2_font"]
-[ext_resource type="Texture2D" uid="uid://bo5k8csiengg7" path="res://assets/Objects/items/items_atlas.png" id="3_atlas"]
+[ext_resource type="Texture2D" uid="uid://bo5k8csiengg7" path="res://assets/objects/items/items_atlas.png" id="3_atlas"]
 [ext_resource type="Texture2D" uid="uid://bt0sy7rpjnkqd" path="res://ui/hud/stats/icons/hunger.svg" id="4_hunger"]
 [ext_resource type="Texture2D" uid="uid://mewgpqlifgrg" path="res://ui/hud/stats/icons/thirst.svg" id="5_thirst"]
 [ext_resource type="Texture2D" uid="uid://o2uun2ogmxr5" path="res://ui/hud/stats/icons/stats.png" id="6_bars"]

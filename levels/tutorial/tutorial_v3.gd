@@ -3,7 +3,7 @@ extends "res://levels/base_level.gd"
 const LONGSWORD = preload("uid://cc468nspnvreg")
 const ARROW_MARGIN := 56.0
 
-@onready var player: Player = $Player
+@onready var player: Player = $HomeSteader
 @onready var corpse: Node2D = $CorpseSoldier
 @onready var pen_zombie: CharacterBody2D = $PenZombie
 @onready var horde_zombie: CharacterBody2D = $Horde/Zombie

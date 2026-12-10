@@ -9,6 +9,7 @@ func _ready() -> void:
 		slot.toggle_mode = true
 		slot.button_group = group
 		slot.clicked.connect(on_slot_clicked.bind(i))
+		slot.focus_mode = Control.FOCUS_NONE
 
 	InventoryManager.updated_inventory.connect(refresh)
 	InventoryManager.stack_selected.connect(show_selected)

@@ -43,7 +43,7 @@ region = Rect2(3, 706, 60, 113)
 [node name="MainFarm" unique_id=457676691 instance=ExtResource("0_base")]
 script = ExtResource("1_65wv7")
 
-[node name="Player" parent="." index="0" unique_id=407296808]
+[node name="HomeSteader" parent="." index="0" unique_id=407296808]
 position = Vector2(469, 270)
 
 [node name="CameraComponent" parent="." index="1" unique_id=1459419885]

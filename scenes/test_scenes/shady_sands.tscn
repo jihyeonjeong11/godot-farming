@@ -695,7 +695,7 @@ sprite_frames = SubResource("SpriteFrames_flag")
 autoplay = "default"
 offset = Vector2(0, -44)
 
-[node name="Player" parent="." instance=ExtResource("2_player")]
+[node name="HomeSteader" parent="." instance=ExtResource("2_player")]
 position = Vector2(240, 752)
 
-[node name="Camera2D" type="Camera2D" parent="Player"]
+[node name="Camera2D" type="Camera2D" parent="HomeSteader"]

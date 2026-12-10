@@ -27,10 +27,10 @@ script = ExtResource("2_spawn")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TileMapLayer/SpawnPoint" unique_id=2070976295]
 shape = SubResource("CircleShape2D_4kxuq")
 
-[node name="Player" parent="." unique_id=523926272 instance=ExtResource("3_playr")]
+[node name="HomeSteader" parent="." unique_id=523926272 instance=ExtResource("3_playr")]
 position = Vector2(291, 259)
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1878920121]
+[node name="Camera2D" type="Camera2D" parent="HomeSteader" unique_id=1878920121]
 position = Vector2(-2, 4)
 
 [node name="Objects" type="Node2D" parent="." unique_id=79467847]

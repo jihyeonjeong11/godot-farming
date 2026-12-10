@@ -1,0 +1,181 @@
+[gd_scene format=3 uid="uid://d3txebxechuyk"]
+
+[ext_resource type="Script" uid="uid://j5yobjgyhkmy" path="res://characters/player/homesteader.gd" id="1_script"]
+[ext_resource type="AnimationLibrary" uid="uid://b5gwi0rb8hwbt" path="res://characters/player/homesteader_anims.tres" id="2_anims"]
+[ext_resource type="AnimationLibrary" uid="uid://banj5nuyrhyok" path="res://characters/player/tool_swing_anims.tres" id="3_tool"]
+[ext_resource type="Texture2D" uid="uid://do7khvhxtgb6g" path="res://characters/player/homesteader.png" id="4_tex"]
+[ext_resource type="AnimationLibrary" uid="uid://dxuyemtktq1yl" path="res://characters/player/melee_swing_anims.tres" id="5_melee"]
+[ext_resource type="Texture2D" uid="uid://vx5tjdr8rr5g" path="res://assets/temp/tools.png" id="6_club"]
+[ext_resource type="Texture2D" uid="uid://cbpa7jpy3xs36" path="res://characters/player/homesteader_hair.png" id="8_hair"]
+[ext_resource type="Script" uid="uid://mpy8asfh0kbg" path="res://characters/components/animation_director/animation_director.gd" id="9_director"]
+[ext_resource type="Script" uid="uid://k5k2na36xjuy" path="res://characters/components/state_machine/state_machine.gd" id="9_on558"]
+[ext_resource type="PackedScene" uid="uid://dgy51e5kn5ej3" path="res://characters/components/hitbox/hitbox.tscn" id="9_rpf03"]
+[ext_resource type="Script" uid="uid://c2f8urghrtp7d" path="res://characters/components/attackbox/attackbox.gd" id="9_sfkrt"]
+[ext_resource type="Script" uid="uid://da0i76s6ltxbu" path="res://characters/player/moving_state.gd" id="10_d2agh"]
+[ext_resource type="PackedScene" uid="uid://wwaermwsw5re" path="res://world_objects/components/impact/impact.tscn" id="10_x5dtk"]
+[ext_resource type="AudioStream" uid="uid://y160pherkmhe" path="res://characters/player/hit.wav" id="11_3t07l"]
+[ext_resource type="Script" uid="uid://bk4qrup2x6d0g" path="res://characters/player/tool_state.gd" id="11_fpo3a"]
+[ext_resource type="Script" uid="uid://dxh7546t1pl1n" path="res://characters/player/melee_state.gd" id="12_kyfeq"]
+[ext_resource type="Script" uid="uid://bj7gp7u1vhxmv" path="res://characters/player/range_state.gd" id="13_5mkjs"]
+[ext_resource type="AudioStream" uid="uid://mf05ysr2gow2" path="res://assets/sounds/interactions/swing.mp3" id="14_dxoim"]
+[ext_resource type="Script" uid="uid://df5n20tdl64vm" path="res://characters/player/hurting_state.gd" id="14_yybc7"]
+[ext_resource type="Script" uid="uid://b8wr4peqdckun" path="res://characters/player/acting_state.gd" id="15_lv4bx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_feet"]
+radius = 6.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mti6b"]
+size = Vector2(9, 20)
+
+[node name="HomeSteader" type="CharacterBody2D" unique_id=26301031 node_paths=PackedStringArray("state_machine", "animation_director", "sprite")]
+scale = Vector2(2, 2)
+collision_layer = 2
+collision_mask = 385
+motion_mode = 1
+script = ExtResource("1_script")
+max_speed = null
+acceleration = null
+friction = null
+speed_multiplier = null
+state_machine = NodePath("StateMachine")
+animation_director = NodePath("AnimationDirector")
+initial_direction = null
+sprite = NodePath("Sprite")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1393812076]
+texture_filter = 1
+position = Vector2(0, -14)
+texture = ExtResource("4_tex")
+hframes = 10
+vframes = 12
+frame = 76
+region_enabled = true
+region_rect = Rect2(0, 0, 320, 384)
+
+[node name="LegsClothing" type="Sprite2D" parent="Sprite" unique_id=1813816778]
+texture_filter = 1
+texture = ExtResource("4_tex")
+hframes = 10
+vframes = 12
+frame = 76
+region_enabled = true
+region_rect = Rect2(1600, 0, 320, 384)
+
+[node name="TorsoClothing" type="Sprite2D" parent="Sprite" unique_id=1211802822]
+texture_filter = 1
+texture = ExtResource("4_tex")
+hframes = 10
+vframes = 12
+frame = 76
+region_enabled = true
+region_rect = Rect2(1280, 0, 320, 384)
+
+[node name="Hair" type="Sprite2D" parent="Sprite" unique_id=881465333]
+modulate = Color(0.62, 0.4, 0.25, 1)
+texture_filter = 1
+texture = ExtResource("8_hair")
+hframes = 10
+vframes = 12
+frame = 76
+region_enabled = true
+region_rect = Rect2(0, 0, 320, 384)
+
+[node name="Range" type="Sprite2D" parent="Sprite" unique_id=595933521]
+texture_filter = 1
+texture = ExtResource("4_tex")
+hframes = 10
+vframes = 12
+frame = 76
+region_enabled = true
+region_rect = Rect2(0, 384, 320, 384)
+
+[node name="Tool" type="Sprite2D" parent="Sprite" unique_id=1224842278]
+visible = false
+texture_filter = 1
+texture = ExtResource("4_tex")
+centered = false
+hframes = 5
+region_enabled = true
+region_rect = Rect2(768, 0, 160, 32)
+
+[node name="Weapon" type="Sprite2D" parent="Sprite" unique_id=307616705]
+show_behind_parent = true
+texture_filter = 1
+position = Vector2(7.5, -2.5)
+rotation = 0.3926991
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_club")
+centered = false
+offset = Vector2(-2, -30)
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="AttackBox" type="Area2D" parent="Sprite/Weapon" unique_id=1122221829]
+position = Vector2(18, -16)
+collision_layer = 1024
+collision_mask = 0
+script = ExtResource("9_sfkrt")
+metadata/_custom_type_script = "uid://c2f8urghrtp7d"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite/Weapon/AttackBox" unique_id=1519341528]
+shape = SubResource("RectangleShape2D_4kxuq")
+disabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite" unique_id=1276865537]
+callback_mode_process = 0
+libraries/ = ExtResource("2_anims")
+libraries/melee = ExtResource("5_melee")
+libraries/tool = ExtResource("3_tool")
+autoplay = &"idle_down"
+
+[node name="AnimationDirector" type="Node2D" parent="." unique_id=775216364 node_paths=PackedStringArray("animation_player")]
+script = ExtResource("9_director")
+animation_player = NodePath("../Sprite/AnimationPlayer")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1937496659]
+visible = false
+shape = SubResource("CircleShape2D_feet")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1767235855]
+script = ExtResource("9_on558")
+
+[node name="MovingState" type="Node" parent="StateMachine" unique_id=791686901 node_paths=PackedStringArray("animation_director")]
+script = ExtResource("10_d2agh")
+animation_director = NodePath("../../AnimationDirector")
+
+[node name="ToolState" type="Node" parent="StateMachine" unique_id=656855508]
+script = ExtResource("11_fpo3a")
+
+[node name="MeleeState" type="Node" parent="StateMachine" unique_id=1200408008 node_paths=PackedStringArray("animation_director")]
+script = ExtResource("12_kyfeq")
+attack_sound = ExtResource("14_dxoim")
+animation_director = NodePath("../../AnimationDirector")
+
+[node name="RangeState" type="Node" parent="StateMachine" unique_id=319712255]
+script = ExtResource("13_5mkjs")
+
+[node name="HurtingState" type="Node" parent="StateMachine" unique_id=73029436 node_paths=PackedStringArray("animation_director")]
+script = ExtResource("14_yybc7")
+animation_director = NodePath("../../AnimationDirector")
+
+[node name="ActingState" type="Node" parent="StateMachine" unique_id=513705020]
+script = ExtResource("15_lv4bx")
+
+[node name="Hitbox" parent="." unique_id=106976505 node_paths=PackedStringArray("invulnerability_blinking_sprite") instance=ExtResource("9_rpf03")]
+collision_layer = 0
+collision_mask = 2
+impact_scene = ExtResource("10_x5dtk")
+invulnerability_seconds = 0.8
+invulnerability_blinking_sprite = NodePath("../Sprite")
+sound = ExtResource("11_3t07l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1214603636]
+position = Vector2(0.5, -8)
+shape = SubResource("RectangleShape2D_mti6b")
+
+[connection signal="melee" from="StateMachine/MovingState" to="." method="_on_moving_meleeing"]
+[connection signal="finished" from="StateMachine/MeleeState" to="." method="_on_melee_finished"]
+[connection signal="finished" from="StateMachine/HurtingState" to="." method="_on_hurting_finished"]
+[connection signal="attacked" from="Hitbox" to="." method="_on_hit_box_attacked"]

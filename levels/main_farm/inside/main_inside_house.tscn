@@ -42,7 +42,7 @@ tile_set = ExtResource("1_tiles")
 [node name="Level" type="Node2D" parent="." unique_id=1769921065]
 y_sort_enabled = true
 
-[node name="Player" parent="Level" unique_id=1433995120 instance=ExtResource("4_player")]
+[node name="HomeSteader" parent="Level" unique_id=1433995120 instance=ExtResource("4_player")]
 position = Vector2(256, 400)
 scale = Vector2(2, 2)
 

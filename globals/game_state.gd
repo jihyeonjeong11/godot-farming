@@ -72,6 +72,9 @@ func _ready() -> void:
 	_ensure_player_stat()
 	_ensure_equipment_slots()
 	
+func get_selected_slot() -> ItemStack:
+	return inventory[selected_slot]
+	
 func has_tutorial_flag(key: String) -> bool:
 	return tutorial_flags.get(key, false)
 
@@ -112,11 +115,11 @@ func _deserialize_property(property: String, value: Variant) -> Variant:
 	_ensure_player_stat()
 	match property:
 		"player_stat":
-			if value is not Dictionary:
-				return null
-			var stats: BaseCharacterStats = SessionState.PLAYER_STAT_BASE.duplicate()
-			stats.from_dict(value)
-			return stats
+			if value is Dictionary:
+				player_stat.from_dict(value)
+			else:
+				player_stat.setup_stats()
+			return player_stat
 		"inventory", "armor", "boots", "equipments":
 			var stacks: Array[ItemStack] = []
 			for data in value:

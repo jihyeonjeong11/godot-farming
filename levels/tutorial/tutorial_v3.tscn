@@ -50,7 +50,7 @@ y_sort_enabled = true
 script = ExtResource("v3_script")
 dialogue_resource = ExtResource("v3_dialogue")
 
-[node name="Player" parent="." index="0" unique_id=407296808]
+[node name="HomeSteader" parent="." index="0" unique_id=407296808]
 position = Vector2(1117.744, 4113.8)
 
 [node name="CameraComponent" parent="." index="1" unique_id=1459419885]

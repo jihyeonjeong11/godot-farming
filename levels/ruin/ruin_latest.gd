@@ -76,7 +76,7 @@ func _blocked_rects() -> Array[Rect2]:
 
 func _keep_away_points() -> Array[Vector2]:
 	var points: Array[Vector2] = []
-	for path in [^"Player", ^"SpawnFromFarm", ^"ToFarm"]:
+	for path in [^"HomeSteader", ^"SpawnFromFarm", ^"ToFarm"]:
 		var node := get_node_or_null(path) as Node2D
 		if node != null:
 			points.append(node.global_position)

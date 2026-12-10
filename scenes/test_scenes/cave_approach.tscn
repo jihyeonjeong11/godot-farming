@@ -28,7 +28,7 @@ y_sort_enabled = true
 tile_map_data = PackedByteArray("AAAXAA0AAQAQABMAAAAoAA0AAQAYAA8AAAAtAA0AAQAaACkAAAAKAA4AAQAkACoAAAAPAA4AAQAhAA8AAAAfAA4AAQAbAA8AAAAsABEAAgAVACQAAAAjABMAAQAlAAwAAAAIABQAAQAdAA4AAAArABYAAQAhAA8AAAAfABcAAgAVACQAAAAmABcAAgATABwAAAAtABkAAQAJAA8AAAAFABoAAgATABwAAAAgABsAAQAYAA8AAAAHAB0AAQAbAA8AAAAVAB0AAQALACYAAAAiAB4AAgAVACQAAAAqAB4AAQAaACkAAAA=")
 tile_set = ExtResource("1_tiles")
 
-[node name="Player" parent="." instance=ExtResource("2_player")]
+[node name="HomeSteader" parent="." instance=ExtResource("2_player")]
 position = Vector2(464, 944)
 
-[node name="Camera2D" type="Camera2D" parent="Player"]
+[node name="Camera2D" type="Camera2D" parent="HomeSteader"]

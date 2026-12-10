@@ -712,7 +712,7 @@ energy = 1.4
 texture = SubResource("GradientTexture2D_light")
 texture_scale = 1.6
 
-[node name="Player" parent="." unique_id=1106287125 instance=ExtResource("2_player")]
+[node name="HomeSteader" parent="." unique_id=1106287125 instance=ExtResource("2_player")]
 position = Vector2(1296, 784)
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1094604417]
+[node name="Camera2D" type="Camera2D" parent="HomeSteader" unique_id=1094604417]

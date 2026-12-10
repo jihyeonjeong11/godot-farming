@@ -89,7 +89,7 @@ func pause_game() -> void:
 
 # possible performance issue
 func get_player() -> Player:
-	return get_tree().current_scene.find_child("Player")
+	return get_tree().current_scene.find_child("HomeSteader")
 
 	
 func set_all_monsters_paused(is_paused: bool) -> void :
@@ -142,8 +142,6 @@ func disable_all_interactables() -> void:
 		#Camera.get_current().base_trauma = 0
 
 func new_game() -> void :
-	var stats: BaseCharacterStats = GameState.PLAYER_STAT_BASE.duplicate()
-	stats.setup_stats()
-	GameState.player_stat = stats
+	GameState.player_stat.setup_stats()
 	SaveManager.save_current_game()
 	

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://characters/components/attackbox/attackbox.gd" id="1_script"]
+
+[node name="AttackBox" type="Area2D"]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_script")

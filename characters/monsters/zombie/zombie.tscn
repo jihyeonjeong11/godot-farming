@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://dgmj8atdw76dw"]
+
+[ext_resource type="PackedScene" uid="uid://lvnfn3thugj6" path="res://characters/monsters/monster.tscn" id="1_75x52"]
+[ext_resource type="Script" uid="uid://k5k2na36xjuy" path="res://characters/components/state_machine/state_machine.gd" id="2_m6imh"]
+[ext_resource type="Texture2D" uid="uid://be7yt0381kg52" path="res://characters/monsters/zombie/zombie.png" id="3_tex"]
+[ext_resource type="AnimationLibrary" uid="uid://dsy3wpjc1rml" path="res://characters/monsters/zombie/zombie_anims.tres" id="4_anims"]
+[ext_resource type="PackedScene" uid="uid://dgy51e5kn5ej3" path="res://characters/components/hitbox/hitbox.tscn" id="5_hitbox"]
+[ext_resource type="PackedScene" path="res://characters/components/attackbox/attackbox.tscn" id="6_attackbox"]
+[ext_resource type="Script" uid="uid://mpy8asfh0kbg" path="res://characters/components/animation_director/animation_director.gd" id="7_director"]
+[ext_resource type="Script" uid="uid://bpa6yeoc6r216" path="res://characters/monsters/zombie/zombie.gd" id="8_zombie"]
+[ext_resource type="PackedScene" path="res://characters/components/player_detector/player_detector.tscn" id="9_detector"]
+[ext_resource type="Script" uid="uid://bxkgl5slskn8" path="res://characters/components/behaviours/wandering_state.gd" id="10_wander"]
+[ext_resource type="Script" uid="uid://cm5vxusjl5i60" path="res://characters/components/behaviours/chasing_state.gd" id="11_chase"]
+[ext_resource type="Script" uid="uid://dif0gn44i5214" path="res://characters/components/behaviours/attacking_state.gd" id="12_attack"]
+[ext_resource type="Script" uid="uid://ddgpfte7p11yb" path="res://characters/components/health/health.gd" id="13_health"]
+[ext_resource type="Script" uid="uid://df5n20tdl64vm" path="res://characters/player/hurting_state.gd" id="14_hurting"]
+[ext_resource type="Script" uid="uid://b10xsiiq815s3" path="res://characters/components/behaviours/defeated_state.gd" id="15_defeated"]
+[ext_resource type="AudioStream" uid="uid://y160pherkmhe" path="res://characters/player/hit.wav" id="15_yilhq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_feet"]
+radius = 4.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_detect"]
+radius = 70.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_attack"]
+radius = 6.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hitbox"]
+size = Vector2(9, 20)
+
+[node name="Zombie" unique_id=56678707 node_paths=PackedStringArray("state_machine", "navigation_agent", "animation_director", "sprite") instance=ExtResource("1_75x52")]
+scale = Vector2(2, 2)
+collision_layer = 64
+collision_mask = 387
+motion_mode = 1
+script = ExtResource("8_zombie")
+attack_range = 160.0
+max_speed = 20
+state_machine = NodePath("StateMachine")
+navigation_agent = NodePath("NavAgent")
+animation_director = NodePath("AnimationDirector")
+sprite = NodePath("Sprite")
+
+[node name="StatCalculator" type="Node" parent="." index="0" unique_id=462338098]
+
+[node name="Shadow" type="Sprite2D" parent="." index="1" unique_id=1179556436]
+
+[node name="Sprite" type="Sprite2D" parent="." index="2" unique_id=2093345106]
+texture_filter = 1
+position = Vector2(0, -14)
+texture = ExtResource("3_tex")
+hframes = 9
+vframes = 5
+frame = 3
+
+[node name="Collision" type="CollisionShape2D" parent="." index="3" unique_id=1514887964]
+shape = SubResource("CircleShape2D_feet")
+
+[node name="NavAgent" type="NavigationAgent2D" parent="." index="4" unique_id=1719540336]
+path_desired_distance = 4.0
+target_desired_distance = 8.0
+
+[node name="Audio" type="AudioListener2D" parent="." index="5" unique_id=957075674]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="6" unique_id=1886330911]
+libraries/ = ExtResource("4_anims")
+
+[node name="AnimationDirector" type="Node2D" parent="." index="7" unique_id=1762491876 node_paths=PackedStringArray("animation_player")]
+position = Vector2(0, -8)
+script = ExtResource("7_director")
+animation_player = NodePath("../AnimationPlayer")
+
+[node name="PlayerDetector" parent="AnimationDirector" index="0" unique_id=290865020 instance=ExtResource("9_detector")]
+collision_mask = 2
+
+[node name="CollisionShape" type="CollisionShape2D" parent="AnimationDirector/PlayerDetector" index="2" unique_id=2048554698]
+position = Vector2(30, 0)
+shape = SubResource("CircleShape2D_detect")
+
+[node name="AttackBox" parent="AnimationDirector" index="1" unique_id=1776323970 instance=ExtResource("6_attackbox")]
+position = Vector2(8, 0)
+collision_layer = 2
+disabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimationDirector/AttackBox" index="0" unique_id=1302958841]
+shape = SubResource("CircleShape2D_attack")
+
+[node name="StateMachine" type="Node" parent="." index="8" unique_id=498293064 node_paths=PackedStringArray("default_state")]
+script = ExtResource("2_m6imh")
+default_state = NodePath("WanderingState")
+
+[node name="WanderingState" type="Node" parent="StateMachine" index="0" unique_id=868497421 node_paths=PackedStringArray("animation_director", "player_detector", "navigation_agent")]
+script = ExtResource("10_wander")
+animation_director = NodePath("../../AnimationDirector")
+player_detector = NodePath("../../AnimationDirector/PlayerDetector")
+navigation_agent = NodePath("../../NavAgent")
+wander_distance = 40.0
+min_seconds_to_wait = 1.0
+max_seconds_to_wait = 2.0
+speed = 15.0
+
+[node name="ChasingState" type="Node" parent="StateMachine" index="1" unique_id=442872482 node_paths=PackedStringArray("navigation_agent", "player_detector", "animation_director")]
+script = ExtResource("11_chase")
+navigation_agent = NodePath("../../NavAgent")
+player_detector = NodePath("../../AnimationDirector/PlayerDetector")
+animation_director = NodePath("../../AnimationDirector")
+
+[node name="AttackingState" type="Node" parent="StateMachine" index="2" unique_id=1845518389 node_paths=PackedStringArray("animation_director")]
+script = ExtResource("12_attack")
+animation_director = NodePath("../../AnimationDirector")
+
+[node name="HurtingState" type="Node" parent="StateMachine" index="3" unique_id=1093847261 node_paths=PackedStringArray("animation_director", "hit_box")]
+script = ExtResource("14_hurting")
+animation_director = NodePath("../../AnimationDirector")
+hit_box = NodePath("../../HitBox")
+
+[node name="DefeatedState" type="Node" parent="StateMachine" index="4" unique_id=1382746590 node_paths=PackedStringArray("animation_director", "hit_box")]
+script = ExtResource("15_defeated")
+animation_director = NodePath("../../AnimationDirector")
+hit_box = NodePath("../../HitBox")
+
+[node name="HitBox" parent="." index="9" unique_id=1164133386 node_paths=PackedStringArray("invulnerability_blinking_sprite") instance=ExtResource("5_hitbox")]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 1024
+invulnerability_seconds = 0.5
+invulnerability_blinking_sprite = NodePath("../Sprite")
+sound = ExtResource("15_yilhq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" index="2" unique_id=1584930276]
+position = Vector2(0.5, -8)
+shape = SubResource("RectangleShape2D_hitbox")
+
+[node name="RandomPickupDropper" type="Node" parent="." index="10" unique_id=1954874980]
+
+[node name="Health" type="Node" parent="." index="11" unique_id=1730215508]
+script = ExtResource("13_health")
+hit_points = 15
+
+[connection signal="found_player" from="StateMachine/WanderingState" to="." method="_on_wandering_state_found_player"]
+[connection signal="lost_player" from="StateMachine/ChasingState" to="." method="_on_chasing_state_lost_player"]
+[connection signal="finished" from="StateMachine/AttackingState" to="." method="_on_attacking_state_finished"]
+[connection signal="on_entered" from="StateMachine/AttackingState" to="." method="_on_attacking_state_entered"]
+[connection signal="on_exited" from="StateMachine/AttackingState" to="." method="_on_attacking_state_exited"]
+[connection signal="finished" from="StateMachine/HurtingState" to="." method="_on_hurting_state_finished"]
+[connection signal="finished" from="StateMachine/DefeatedState" to="." method="_on_defeated_state_finished"]
+[connection signal="attacked" from="HitBox" to="." method="_on_hit_box_attacked"]

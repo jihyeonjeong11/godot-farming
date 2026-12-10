@@ -93,4 +93,4 @@ func dialogue(key: String) -> void :
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_READY:
-		move_child(get_node(^"Player"), -1)
+		move_child(get_node(^"HomeSteader"), -1)

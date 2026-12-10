@@ -10,35 +10,10 @@ extends MarginContainer
 @onready var day_label: Label = $HBoxContainer/DayLabel
 @onready var time_label: Label = $HBoxContainer/TimeLabel
 
-var _stats: BaseCharacterStats
-
 
 func _ready() -> void:
-	SignalBus.level_loaded.connect(bind_player)
 	TimeManager.time_tick.connect(on_time_tick)
-	bind_player()
-	var tm := TimeManager.find(get_tree())
-	if tm != null:
-		on_time_tick(tm.today(), int(tm.current_time["hour"]), int(tm.current_time["minute"]))
-
-
-func bind_player() -> void:
-	var player := get_tree().get_first_node_in_group(&"player") as Player
-	bind_stats(player.stats if player != null else null)
-
-
-func bind_stats(stats: BaseCharacterStats) -> void:
-	if stats == null or stats == _stats:
-		return
-
-	if _stats != null:
-		_stats.health_changed.disconnect(on_health_changed)
-		_stats.stamina_changed.disconnect(on_stamina_changed)
-		_stats.hunger_changed.disconnect(on_hunger_changed)
-		_stats.thirst_changed.disconnect(on_thirst_changed)
-		_stats.gold_changed.disconnect(on_gold_changed)
-	_stats = stats
-
+	var stats := GameState.player_stat
 	on_health_changed(stats.health, stats.current_max_health)
 	on_stamina_changed(stats.stamina, stats.current_max_stamina)
 	on_hunger_changed(stats.hunger, stats.current_max_hunger)
@@ -49,6 +24,9 @@ func bind_stats(stats: BaseCharacterStats) -> void:
 	stats.hunger_changed.connect(on_hunger_changed)
 	stats.thirst_changed.connect(on_thirst_changed)
 	stats.gold_changed.connect(on_gold_changed)
+	var tm := TimeManager.find(get_tree())
+	if tm != null:
+		on_time_tick(tm.today(), int(tm.current_time["hour"]), int(tm.current_time["minute"]))
 
 
 func on_health_changed(new_health: int, max_health: int) -> void:

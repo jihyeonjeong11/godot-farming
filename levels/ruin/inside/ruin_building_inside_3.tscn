@@ -9,7 +9,7 @@
 y_sort_enabled = true
 level_id = &"inside_ruin_3"
 
-[node name="Player" parent="." index="0" unique_id=407296808]
+[node name="HomeSteader" parent="." index="0" unique_id=407296808]
 position = Vector2(95, 655)
 
 [node name="Tilemap" type="TileMapLayer" parent="." index="5" unique_id=81906397]

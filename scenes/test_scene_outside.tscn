@@ -51,5 +51,5 @@ navigation_polygon = SubResource("NavigationPolygon_4kxuq")
 
 [node name="MobSpawnerComponent" parent="." unique_id=1186729793 instance=ExtResource("10_mspwn")]
 
-[node name="Player" parent="." unique_id=523926272 instance=ExtResource("13_4d0tx")]
+[node name="HomeSteader" parent="." unique_id=523926272 instance=ExtResource("13_4d0tx")]
 position = Vector2(299, 190)

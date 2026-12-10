@@ -44,11 +44,11 @@ theme_override_font_sizes/font_size = 6
 text = "몸 시트"
 horizontal_alignment = 1
 
-[node name="Player" parent="." instance=ExtResource("2_player")]
+[node name="HomeSteader" parent="." instance=ExtResource("2_player")]
 position = Vector2(40, -29)
 
 
-[node name="Tag" type="Label" parent="Player"]
+[node name="Tag" type="Label" parent="HomeSteader"]
 offset_left = -20.0
 offset_top = -46.0
 offset_right = 20.0

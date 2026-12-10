@@ -16,5 +16,5 @@ func _process(delta: float) -> void:
 	pass
 "
 
-[node name="Player" type="Node2D" unique_id=921075523]
+[node name="HomeSteader" type="Node2D" unique_id=921075523]
 script = SubResource("GDScript_6p3mc")

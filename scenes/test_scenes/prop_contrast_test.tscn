@@ -30,7 +30,7 @@ region = Rect2(1098, 592, 70, 40)
 [node name="PropContrastTest" unique_id=1297791240 instance=ExtResource("1_base")]
 y_sort_enabled = true
 
-[node name="Player" parent="." index="0" unique_id=407296808]
+[node name="HomeSteader" parent="." index="0" unique_id=407296808]
 position = Vector2(400, 400)
 
 [node name="CameraComponent" parent="." index="1" unique_id=1459419885]

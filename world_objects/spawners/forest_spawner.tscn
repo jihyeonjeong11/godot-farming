@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bay2q2yc4adwc"]
+
+[ext_resource type="PackedScene" uid="uid://cvle266g113el" path="res://world_objects/world_object.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://cmyt2y88sfayn" path="res://world_objects/spawners/forest_spawner.gd" id="1_vuivm"]
+
+[node name="ForestSpawner" unique_id=1675439045 instance=ExtResource("1_base")]
+script = ExtResource("1_vuivm")
+persistent = false

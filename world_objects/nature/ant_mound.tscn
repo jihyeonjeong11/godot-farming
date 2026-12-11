@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://cvsoa2lgor1hw"]
+
+[ext_resource type="PackedScene" uid="uid://cvle266g113el" path="res://world_objects/world_object.tscn" id="1_jkl5q"]
+[ext_resource type="Script" uid="uid://fes2arqp6xe" path="res://world_objects/nature/ant_mound.gd" id="2_scdur"]
+[ext_resource type="Resource" uid="uid://bydi5nu23ncrk" path="res://world_objects/tres/nest/ant_mound.tres" id="3_jkl5q"]
+[ext_resource type="AudioStream" uid="uid://b4bramp10vmn1" path="res://assets/sounds/interactions/firing_pistol.mp3" id="3_xmbsc"]
+[ext_resource type="Texture2D" uid="uid://vx5tjdr8rr5g" path="res://assets/temp/tools.png" id="4_scdur"]
+[ext_resource type="PackedScene" uid="uid://dgy51e5kn5ej3" path="res://characters/components/hitbox/hitbox.tscn" id="5_scdur"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xmbsc"]
+atlas = ExtResource("4_scdur")
+region = Rect2(192, 137, 32, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(32, 32.333336)
+
+[node name="AntMound" unique_id=2091819444 instance=ExtResource("1_jkl5q")]
+scale = Vector2(3, 3)
+script = ExtResource("2_scdur")
+ant_count = 3
+min_spawn_distance = 56.0
+max_spawn_distance = 88.0
+on_hit_sound = ExtResource("3_xmbsc")
+data = ExtResource("3_jkl5q")
+accepted_tools = Array[int]([1, 2, 3, 6])
+
+[node name="Sprite2D" parent="." index="0" unique_id=999308787]
+texture = SubResource("AtlasTexture_xmbsc")
+offset = Vector2(-16, -26)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." index="1" unique_id=1698940284]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" index="0" unique_id=694938570]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_base")
+
+[node name="InteractArea" type="Area2D" parent="." index="2" unique_id=136864524]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" index="0" unique_id=114616093]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_base")
+
+[node name="Sounds" type="AudioStreamPlayer2D" parent="." index="3" unique_id=1643788831]
+
+[node name="Hitbox" parent="." index="5" unique_id=106976505 instance=ExtResource("5_scdur")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" index="2" unique_id=789168916]
+position = Vector2(0, -12.166667)
+shape = SubResource("RectangleShape2D_4kxuq")
+debug_color = Color(0.92575693, 0.25504738, 0.25550762, 0.41960785)

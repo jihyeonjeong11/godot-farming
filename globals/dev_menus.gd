@@ -161,7 +161,8 @@ func dev_fill_inventory() -> void:
 const DEV_WEARABLES := [&"gas_mask", &"bulletproof_vest", &"military_boots"]
 
 func dev_give_tools() -> void:
-		InventoryActions.obtain(ItemStack.new(ItemDB.get_item("scrap_axe"), 1))
+	for id in [&"hoe", &"axe", &"pickaxe", &"watering_can"]:
+		InventoryActions.obtain(ItemStack.new(ItemDB.get_item(id), 1))
 
 
 func dev_give_melee() -> void:

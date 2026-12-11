@@ -73,6 +73,6 @@ func _on_hit_box_area_entered(attack_box: AttackBox) -> void :
 		SoundManager.play_sound(sound)
 #
 	attacked.emit(attack_box)
-	#attack_box.attacked.emit(self)
+	attack_box.attacked.emit(self)
 	if invulnerability_seconds > 0:
 		make_temporarily_invulnerable()

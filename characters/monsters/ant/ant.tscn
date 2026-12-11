@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://q047jsj1vtb2"]
 
 [ext_resource type="PackedScene" uid="uid://lvnfn3thugj6" path="res://characters/monsters/monster.tscn" id="1_base"]
 [ext_resource type="Script" uid="uid://k5k2na36xjuy" path="res://characters/components/state_machine/state_machine.gd" id="2_sm"]
-[ext_resource type="Texture2D" path="res://characters/monsters/ant/ant_red.png" id="3_tex"]
-[ext_resource type="AnimationLibrary" path="res://characters/monsters/ant/ant_anims.tres" id="4_anims"]
+[ext_resource type="Texture2D" uid="uid://bjo2h46oq5gx4" path="res://characters/monsters/ant/ant_red.png" id="3_tex"]
+[ext_resource type="AnimationLibrary" uid="uid://c4hacyxx8pwlf" path="res://characters/monsters/ant/ant_anims.tres" id="4_anims"]
 [ext_resource type="PackedScene" uid="uid://dgy51e5kn5ej3" path="res://characters/components/hitbox/hitbox.tscn" id="5_hitbox"]
 [ext_resource type="PackedScene" path="res://characters/components/attackbox/attackbox.tscn" id="6_attackbox"]
 [ext_resource type="Script" uid="uid://mpy8asfh0kbg" path="res://characters/components/animation_director/animation_director.gd" id="7_director"]
@@ -15,7 +15,7 @@
 [ext_resource type="Script" uid="uid://ddgpfte7p11yb" path="res://characters/components/health/health.gd" id="13_health"]
 [ext_resource type="Script" uid="uid://df5n20tdl64vm" path="res://characters/player/hurting_state.gd" id="14_hurting"]
 [ext_resource type="Script" uid="uid://b10xsiiq815s3" path="res://characters/components/behaviours/defeated_state.gd" id="15_defeated"]
-[ext_resource type="AudioStream" uid="uid://y160pherkmhe" path="res://characters/player/hit.wav" id="16_hit"]
+[ext_resource type="AudioStream" uid="uid://c66c2k57atpjv" path="res://characters/monsters/bug/bug_screech.mp3" id="15_pexpf"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_feet"]
 radius = 4.0
@@ -29,7 +29,7 @@ radius = 6.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hitbox"]
 size = Vector2(14, 12)
 
-[node name="Ant" node_paths=PackedStringArray("state_machine", "navigation_agent", "animation_director", "sprite") instance=ExtResource("1_base")]
+[node name="Ant" unique_id=557370373 node_paths=PackedStringArray("state_machine", "navigation_agent", "animation_director", "sprite") instance=ExtResource("1_base")]
 scale = Vector2(2, 2)
 collision_layer = 64
 collision_mask = 387
@@ -42,49 +42,49 @@ navigation_agent = NodePath("NavAgent")
 animation_director = NodePath("AnimationDirector")
 sprite = NodePath("Sprite")
 
-[node name="Sprite" type="Sprite2D" parent="."]
+[node name="Sprite" type="Sprite2D" parent="." index="0" unique_id=1649706705]
 texture_filter = 1
 position = Vector2(0, -14)
 texture = ExtResource("3_tex")
 hframes = 3
 vframes = 8
 
-[node name="Collision" type="CollisionShape2D" parent="."]
+[node name="Collision" type="CollisionShape2D" parent="." index="1" unique_id=1489104629]
 shape = SubResource("CircleShape2D_feet")
 
-[node name="NavAgent" type="NavigationAgent2D" parent="."]
+[node name="NavAgent" type="NavigationAgent2D" parent="." index="2" unique_id=976066921]
 path_desired_distance = 4.0
 target_desired_distance = 8.0
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="3" unique_id=1674259136]
 libraries/ = ExtResource("4_anims")
 
-[node name="AnimationDirector" type="Node2D" parent="." node_paths=PackedStringArray("animation_player")]
+[node name="AnimationDirector" type="Node2D" parent="." index="4" unique_id=649643642 node_paths=PackedStringArray("animation_player")]
 position = Vector2(0, -6)
 script = ExtResource("7_director")
 animation_player = NodePath("../AnimationPlayer")
 
-[node name="PlayerDetector" parent="AnimationDirector" instance=ExtResource("9_detector")]
+[node name="PlayerDetector" parent="AnimationDirector" index="0" unique_id=1436530432 instance=ExtResource("9_detector")]
 collision_mask = 2
 
-[node name="CollisionShape" type="CollisionShape2D" parent="AnimationDirector/PlayerDetector" index="2"]
+[node name="CollisionShape" type="CollisionShape2D" parent="AnimationDirector/PlayerDetector" index="2" unique_id=1477004797]
 position = Vector2(30, 0)
 shape = SubResource("CircleShape2D_detect")
 
-[node name="AttackBox" parent="AnimationDirector" instance=ExtResource("6_attackbox")]
+[node name="AttackBox" parent="AnimationDirector" index="1" unique_id=634710543 instance=ExtResource("6_attackbox")]
 position = Vector2(8, 0)
 collision_layer = 2
 damage = 3
 disabled = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimationDirector/AttackBox" index="0"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimationDirector/AttackBox" index="0" unique_id=1274851529]
 shape = SubResource("CircleShape2D_attack")
 
-[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("default_state")]
+[node name="StateMachine" type="Node" parent="." index="5" unique_id=243679132 node_paths=PackedStringArray("default_state")]
 script = ExtResource("2_sm")
 default_state = NodePath("WanderingState")
 
-[node name="WanderingState" type="Node" parent="StateMachine" node_paths=PackedStringArray("animation_director", "player_detector", "navigation_agent")]
+[node name="WanderingState" type="Node" parent="StateMachine" index="0" unique_id=2081224248 node_paths=PackedStringArray("animation_director", "player_detector", "navigation_agent")]
 script = ExtResource("10_wander")
 animation_director = NodePath("../../AnimationDirector")
 player_detector = NodePath("../../AnimationDirector/PlayerDetector")
@@ -94,39 +94,39 @@ min_seconds_to_wait = 0.5
 max_seconds_to_wait = 1.5
 speed = 20.0
 
-[node name="ChasingState" type="Node" parent="StateMachine" node_paths=PackedStringArray("navigation_agent", "player_detector", "animation_director")]
+[node name="ChasingState" type="Node" parent="StateMachine" index="1" unique_id=1886863028 node_paths=PackedStringArray("navigation_agent", "player_detector", "animation_director")]
 script = ExtResource("11_chase")
 navigation_agent = NodePath("../../NavAgent")
 player_detector = NodePath("../../AnimationDirector/PlayerDetector")
 animation_director = NodePath("../../AnimationDirector")
 
-[node name="AttackingState" type="Node" parent="StateMachine" node_paths=PackedStringArray("animation_director")]
+[node name="AttackingState" type="Node" parent="StateMachine" index="2" unique_id=257453484 node_paths=PackedStringArray("animation_director")]
 script = ExtResource("12_attack")
 animation_director = NodePath("../../AnimationDirector")
 
-[node name="HurtingState" type="Node" parent="StateMachine" node_paths=PackedStringArray("animation_director", "hit_box")]
+[node name="HurtingState" type="Node" parent="StateMachine" index="3" unique_id=838390637 node_paths=PackedStringArray("animation_director", "hit_box")]
 script = ExtResource("14_hurting")
 animation_director = NodePath("../../AnimationDirector")
 hit_box = NodePath("../../HitBox")
 
-[node name="DefeatedState" type="Node" parent="StateMachine" node_paths=PackedStringArray("animation_director", "hit_box")]
+[node name="DefeatedState" type="Node" parent="StateMachine" index="4" unique_id=721332670 node_paths=PackedStringArray("animation_director", "hit_box")]
 script = ExtResource("15_defeated")
 animation_director = NodePath("../../AnimationDirector")
 hit_box = NodePath("../../HitBox")
 
-[node name="HitBox" parent="." node_paths=PackedStringArray("invulnerability_blinking_sprite") instance=ExtResource("5_hitbox")]
+[node name="HitBox" parent="." index="6" unique_id=1035387266 node_paths=PackedStringArray("invulnerability_blinking_sprite") instance=ExtResource("5_hitbox")]
 unique_name_in_owner = true
 collision_layer = 0
 collision_mask = 1024
 invulnerability_seconds = 0.3
 invulnerability_blinking_sprite = NodePath("../Sprite")
-sound = ExtResource("16_hit")
+sound = ExtResource("15_pexpf")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" index="2"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" index="2" unique_id=1879050160]
 position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_hitbox")
 
-[node name="Health" type="Node" parent="."]
+[node name="Health" type="Node" parent="." index="7" unique_id=1003757652]
 script = ExtResource("13_health")
 hit_points = 6
 

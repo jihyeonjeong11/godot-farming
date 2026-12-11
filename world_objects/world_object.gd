@@ -1,6 +1,7 @@
 @tool
 class_name WorldObject extends Node2D
 
+@export var on_hit_sound: AudioStream
 
 @export var data: WorldObjectData:
 	set(value):

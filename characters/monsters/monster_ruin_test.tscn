@@ -151,13 +151,13 @@ position = Vector2(1520, 1000)
 [node name="Bug3" parent="Bugs" index="2" unique_id=1352900803 instance=ExtResource("np_bug")]
 position = Vector2(1460, 1020)
 
-[node name="ZombieDogs" type="Node2D" parent="." index="11"]
+[node name="ZombieDogs" type="Node2D" parent="." index="11" unique_id=1679381479]
 y_sort_enabled = true
 
-[node name="ZombieDog1" parent="ZombieDogs" instance=ExtResource("np_zdog")]
+[node name="ZombieDog1" parent="ZombieDogs" index="0" unique_id=350659598 instance=ExtResource("np_zdog")]
 position = Vector2(1250, 560)
 
-[node name="ZombieDog2" parent="ZombieDogs" instance=ExtResource("np_zdog")]
+[node name="ZombieDog2" parent="ZombieDogs" index="1" unique_id=358132047 instance=ExtResource("np_zdog")]
 position = Vector2(1300, 620)
 
 [node name="Camera2D" type="Camera2D" parent="." index="12" unique_id=27000047]

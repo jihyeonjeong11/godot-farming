@@ -14,8 +14,7 @@ var small_ledge_seconds: float = 0.0
 var can_move: bool = false
 
 
-func _ready() -> void :
-	pass
+func _ready() -> void :	
 	#Events.game_paused.connect( func(): input_vector = Vector2.ZERO)
 	#Events.inventory_opened.connect( func(): input_vector = Vector2.ZERO)
 	#Events.dialogue_requested.connect( func(_resource, _title, _node): input_vector = Vector2.ZERO)

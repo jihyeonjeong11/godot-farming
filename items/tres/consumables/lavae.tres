@@ -1,7 +1,19 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://uvv2ljnn3amr"]
 
 [ext_resource type="Script" uid="uid://dmr7h44k3q6t2" path="res://items/item.gd" id="1_sdvy0"]
+[ext_resource type="Texture2D" uid="uid://vx5tjdr8rr5g" path="res://assets/temp/tools.png" id="2_tools"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("2_tools")
+region = Rect2(100, 105, 22, 17)
 
 [resource]
 script = ExtResource("1_sdvy0")
+item_id = "lavae"
+item_type = 2
+item_name = "Larva"
+item_texture = SubResource("AtlasTexture_icon")
+hunger = 3
+description = "A plump, wriggling larva."
+value = 3
 metadata/_custom_type_script = "uid://dmr7h44k3q6t2"

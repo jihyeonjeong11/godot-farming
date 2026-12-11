@@ -8,6 +8,7 @@ signal defeated()
 
 @export var is_actor: bool = false
 @export var knockback_multiplier: float = 1.0
+@export var loot_pool: Array[LootData]
 
 var attacked_from_direction: Vector2 = Vector2.INF
 
@@ -37,4 +38,5 @@ func _on_hit_box_attacked(attack_box: AttackBox) -> void:
 
 
 func _on_defeated_state_finished() -> void:
+	LootActions.drop_loot(loot_pool, global_position)
 	defeated.emit()

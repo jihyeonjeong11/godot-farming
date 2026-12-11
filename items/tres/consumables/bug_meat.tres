@@ -1,7 +1,19 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://x6hbbaxxjg55"]
 
 [ext_resource type="Script" uid="uid://dmr7h44k3q6t2" path="res://items/item.gd" id="1_s4iat"]
+[ext_resource type="Texture2D" uid="uid://vx5tjdr8rr5g" path="res://assets/temp/tools.png" id="2_tools"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("2_tools")
+region = Rect2(68, 104, 25, 19)
 
 [resource]
 script = ExtResource("1_s4iat")
+item_id = "bug_meat"
+item_type = 2
+item_name = "Bug Meat"
+item_texture = SubResource("AtlasTexture_icon")
+hunger = 5
+description = "Raw meat from a giant bug. Better cooked."
+value = 5
 metadata/_custom_type_script = "uid://dmr7h44k3q6t2"

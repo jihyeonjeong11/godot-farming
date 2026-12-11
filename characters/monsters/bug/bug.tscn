@@ -16,6 +16,8 @@
 [ext_resource type="Script" uid="uid://df5n20tdl64vm" path="res://characters/player/hurting_state.gd" id="14_hurting"]
 [ext_resource type="AudioStream" uid="uid://c66c2k57atpjv" path="res://characters/monsters/bug/bug_screech.mp3" id="15_485ov"]
 [ext_resource type="Script" uid="uid://b10xsiiq815s3" path="res://characters/components/behaviours/defeated_state.gd" id="15_defeated"]
+[ext_resource type="Script" uid="uid://cu6u0yvr4eaxi" path="res://items/loot/loot.gd" id="16_loot"]
+[ext_resource type="Resource" uid="uid://x6hbbaxxjg55" path="res://items/tres/consumables/bug_meat.tres" id="17_bug_meat"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_feet"]
 radius = 4.0
@@ -29,6 +31,13 @@ radius = 6.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hitbox"]
 size = Vector2(14, 12)
 
+[sub_resource type="Resource" id="LootData_meat"]
+script = ExtResource("16_loot")
+item = ExtResource("17_bug_meat")
+amount = 1
+chance = 1.0
+metadata/_custom_type_script = "uid://cu6u0yvr4eaxi"
+
 [node name="Bug" unique_id=143335140 node_paths=PackedStringArray("state_machine", "navigation_agent", "animation_director", "sprite") instance=ExtResource("1_base")]
 scale = Vector2(2, 2)
 collision_layer = 64
@@ -41,6 +50,7 @@ state_machine = NodePath("StateMachine")
 navigation_agent = NodePath("NavAgent")
 animation_director = NodePath("AnimationDirector")
 sprite = NodePath("Sprite")
+loot_pool = Array[ExtResource("16_loot")]([SubResource("LootData_meat")])
 
 [node name="Sprite" type="Sprite2D" parent="." index="0" unique_id=426729964]
 texture_filter = 1

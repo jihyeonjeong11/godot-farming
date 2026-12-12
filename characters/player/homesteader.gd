@@ -48,6 +48,9 @@ func _on_hit_box_attacked(attack_box: AttackBox) -> void:
 	state_machine.enter("hurting_state")
 	knockback = attack_box.get_knockback(self)
 	StatActions.change_health(-attack_box.damage)
+	var camera := Camera.get_current()
+	if camera != null:
+		camera.add_small_shake()
 
 
 func _on_hurting_finished() -> void:

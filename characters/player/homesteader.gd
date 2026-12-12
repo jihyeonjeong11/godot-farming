@@ -34,6 +34,10 @@ func _on_tool_finished() -> void:
 	var stack := GameState.get_selected_slot()
 	if is_instance_valid(stack) and CursorActions.use_tool(stack.item):
 		CursorActions.update_farm_tilemap()
+	stack = GameState.get_selected_slot()
+	if Input.is_action_pressed(&"hit") and is_instance_valid(stack) and stack.item.item_type == DataTypes.ItemType.Tool:
+		tool_state._enter_state()
+		return
 	state_machine.enter("moving_state")
 
 func _process(_delta: float) -> void:

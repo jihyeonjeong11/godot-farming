@@ -15,6 +15,7 @@ const FALLING = preload("uid://clcu8s6iv48xq")
 
 var shake_tween: Tween
 var is_falling := false
+var is_shaking = false
 
 @onready var collision_shape_2d: CollisionShape2D = $StaticBody2D/CollisionShape2D
 @onready var sounds: AudioStreamPlayer2D = $Sounds
@@ -91,12 +92,15 @@ func play_shake() -> void:
 	var shake_material := sprite.material as ShaderMaterial
 	if shake_material == null:
 		return
+	is_shaking = true
 	if shake_tween != null and shake_tween.is_valid():
 		shake_tween.kill()
 	shake_material.set_shader_parameter("shake_intensity", SHAKE_INTENSITY)
 	shake_tween = create_tween()
 	shake_tween.tween_property(shake_material, "shader_parameter/shake_intensity", 0.0, SHAKE_DURATION).set_ease(Tween.EASE_OUT)
-
+	await shake_tween.finished
+	is_shaking = false
+	
 
 func play_fall() -> void:
 	is_falling = true

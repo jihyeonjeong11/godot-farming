@@ -15,6 +15,7 @@ const FADE_DURATION := 0.25
 @export var ant_count := 3
 @export var min_spawn_distance := 56.0
 @export var max_spawn_distance := 88.0
+@export_range(0.0, 1.0) var hit_spawn_chance := 0.1
 
 @onready var sounds: AudioStreamPlayer2D = $Sounds
 @onready var collision_shape_2d: CollisionShape2D = $StaticBody2D/CollisionShape2D
@@ -47,6 +48,8 @@ func on_hit(tool: DataTypes.Tools, damage: int) -> void:
 	if on_hit_sound != null:
 		sounds.stream = on_hit_sound
 		sounds.play()
+	if randf() < hit_spawn_chance:
+		spawn_ant(randf() * TAU)
 	if damage >= state["health"]:
 		destroy()
 	else:
@@ -106,10 +109,13 @@ func _setup_shake() -> void:
 
 
 func spawn_ants() -> void:
-	var parent := get_parent() as Node2D
 	for i in ant_count:
-		var ant := ANT_SCENE.instantiate() as Node2D
-		var angle := TAU * (i + randf_range(0.2, 0.8)) / ant_count
-		var offset := Vector2.from_angle(angle) * randf_range(min_spawn_distance, max_spawn_distance)
-		ant.position = parent.to_local(global_position + offset)
-		parent.add_child(ant)
+		spawn_ant(TAU * (i + randf_range(0.2, 0.8)) / ant_count)
+
+
+func spawn_ant(angle: float) -> void:
+	var parent := get_parent() as Node2D
+	var ant := ANT_SCENE.instantiate() as Node2D
+	var offset := Vector2.from_angle(angle) * randf_range(min_spawn_distance, max_spawn_distance)
+	ant.position = parent.to_local(global_position + offset)
+	parent.add_child.call_deferred(ant)

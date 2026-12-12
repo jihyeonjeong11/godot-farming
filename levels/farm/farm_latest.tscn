@@ -27,11 +27,6 @@ level_key = 3
 
 [node name="HomeSteader" parent="." index="0" unique_id=407296808]
 position = Vector2(1130, 660)
-max_speed = 100
-acceleration = 500
-friction = 800
-speed_multiplier = 1.0
-initial_direction = Vector2(0, 1)
 
 [node name="CameraComponent" parent="." index="1" unique_id=1459419885]
 zoom = Vector2(3, 3)
@@ -8651,10 +8646,15 @@ target_spawn = &"from_farm"
 position = Vector2(80, 560)
 spawn_id = &"from_ruin"
 
-[node name="ToArroyo" parent="." index="8" unique_id=957397102 instance=ExtResource("17_alped")]
+[node name="ToForest" parent="." index="8" unique_id=957397102 instance=ExtResource("17_alped")]
 position = Vector2(1440, 16)
 rotation = 1.5707964
-target_scene = "uid://t8ui0e3uomio"
+target_scene = "uid://b8xfmk2jc2e3m"
+target_spawn = &"from_farm"
 
 [node name="Tent" parent="." index="11" unique_id=844149854 instance=ExtResource("18_gotrd")]
 position = Vector2(1041, 653)
+
+[node name="SpawnFromForest" parent="." index="12" unique_id=957397103 instance=ExtResource("18_402bs")]
+position = Vector2(1440, 112)
+spawn_id = &"from_forest"

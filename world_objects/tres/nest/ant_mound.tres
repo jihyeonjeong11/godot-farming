@@ -6,30 +6,27 @@
 [ext_resource type="Resource" uid="uid://x6hbbaxxjg55" path="res://items/tres/consumables/bug_meat.tres" id="4_meat"]
 [ext_resource type="Resource" uid="uid://uvv2ljnn3amr" path="res://items/tres/consumables/lavae.tres" id="5_lavae"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_lwplk"]
-atlas = ExtResource("3_pjb0j")
-region = Rect2(192, 137, 32, 23)
-
 [sub_resource type="Resource" id="LootData_meat"]
 script = ExtResource("1_5ih0d")
 item = ExtResource("4_meat")
-amount = 1
-chance = 1.0
 metadata/_custom_type_script = "uid://cu6u0yvr4eaxi"
 
 [sub_resource type="Resource" id="LootData_lavae"]
 script = ExtResource("1_5ih0d")
 item = ExtResource("5_lavae")
 amount = 2
-chance = 1.0
 metadata/_custom_type_script = "uid://cu6u0yvr4eaxi"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lwplk"]
+atlas = ExtResource("3_pjb0j")
+region = Rect2(192, 137, 32, 23)
 
 [resource]
 script = ExtResource("2_pjb0j")
 id = &"ant_mound"
 name = &"And Mound"
 texture = SubResource("AtlasTexture_lwplk")
+loot_pool = Array[ExtResource("1_5ih0d")]([SubResource("LootData_meat"), SubResource("LootData_lavae")])
 initial_scale = Vector2(3, 3)
 max_health = 5
-loot_pool = Array[ExtResource("1_5ih0d")]([SubResource("LootData_meat"), SubResource("LootData_lavae")])
 metadata/_custom_type_script = "uid://df33bawivqev2"

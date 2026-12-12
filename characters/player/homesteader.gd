@@ -2,6 +2,7 @@ class_name HomeSteader extends CharacterBody
 
 
 @onready var melee_state: StateMachineState = $StateMachine/MeleeState
+@onready var tool_state: StateMachineState = $StateMachine/ToolState
 
 var swinging := false
 var armed := false

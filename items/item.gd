@@ -79,6 +79,9 @@ const STAT_COLOR_NEGATIVE := Color(0.75, 0.3, 0.3)
 
 @export var tool_action: String
 
+@export var range_cooldown: float
+@export var reload_cooldown: float
+
 
 
 

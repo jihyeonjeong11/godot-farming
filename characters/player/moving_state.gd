@@ -7,8 +7,10 @@ signal tool()
 signal range()
 
 @export var animation_director: AnimationDirector
+@export var reload_sound: AudioStream
 
 @onready var player: HomeSteader = owner as HomeSteader
+@onready var timer: Timer = $"../../Timer"
 
 const FOOTSTEP_INTERVAL := 0.42
 const FOOTSTEP = preload("uid://bhcyvr82bqnal")
@@ -51,6 +53,11 @@ func _unhandled_input(event: InputEvent) -> void :
 			if type == DataTypes.ItemType.Melee:
 				melee.emit()
 			if type == DataTypes.ItemType.Ranged:
+				if not timer.is_stopped():
+					return
+				if stack.current_ammo <= 0:
+					reload(stack)
+					return
 				range.emit()
 
 
@@ -70,6 +77,15 @@ func _unhandled_input(event: InputEvent) -> void :
 
 	else:
 		input_vector = Input.get_vector(&"ui_left", &"ui_right", &"ui_up", &"ui_down")
+
+
+func reload(stack: ItemStack) -> void :
+	timer.start(stack.item.reload_cooldown)
+	if reload_sound != null:
+		SoundManager.play_sound(reload_sound)
+	await timer.timeout
+	stack.current_ammo = stack.item.max_ammo
+	InventoryManager.updated_inventory.emit()
 
 
 func _enter_state() -> void :

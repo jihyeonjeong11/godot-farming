@@ -16,4 +16,6 @@ item_texture = SubResource("AtlasTexture_doop5")
 melee_damage = 2
 melee_knockback = 3
 max_ammo = 6
+range_cooldown = 1
+reload_cooldown = 1.056
 metadata/_custom_type_script = "uid://dmr7h44k3q6t2"

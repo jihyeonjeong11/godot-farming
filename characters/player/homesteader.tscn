@@ -5,6 +5,7 @@
 [ext_resource type="AnimationLibrary" uid="uid://banj5nuyrhyok" path="res://characters/player/tool_swing_anims.tres" id="3_tool"]
 [ext_resource type="Texture2D" uid="uid://do7khvhxtgb6g" path="res://characters/player/homesteader.png" id="4_tex"]
 [ext_resource type="AnimationLibrary" uid="uid://dxuyemtktq1yl" path="res://characters/player/melee_swing_anims.tres" id="5_melee"]
+[ext_resource type="AnimationLibrary" path="res://characters/player/range_anims.tres" id="5_range"]
 [ext_resource type="Texture2D" uid="uid://vx5tjdr8rr5g" path="res://assets/temp/tools.png" id="6_club"]
 [ext_resource type="Texture2D" uid="uid://cbpa7jpy3xs36" path="res://characters/player/homesteader_hair.png" id="8_hair"]
 [ext_resource type="Script" uid="uid://mpy8asfh0kbg" path="res://characters/components/animation_director/animation_director.gd" id="9_director"]
@@ -22,6 +23,7 @@
 [ext_resource type="Script" uid="uid://b8wr4peqdckun" path="res://characters/player/acting_state.gd" id="15_lv4bx"]
 [ext_resource type="Script" uid="uid://okktrwxq6von" path="res://characters/player/tool_sprite.gd" id="16_toolspr"]
 [ext_resource type="AudioStream" uid="uid://b4bramp10vmn1" path="res://assets/sounds/interactions/firing_pistol.mp3" id="17_pistol"]
+[ext_resource type="AudioStream" uid="uid://d2joe0nck87kj" path="res://assets/sounds/interactions/reloading_pistol.mp3" id="17_reload"]
 [ext_resource type="PackedScene" path="res://scenes/effects/projectile.tscn" id="18_projectile"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
@@ -132,6 +134,7 @@ disabled = true
 callback_mode_process = 0
 libraries/ = ExtResource("2_anims")
 libraries/melee = ExtResource("5_melee")
+libraries/range = ExtResource("5_range")
 libraries/tool = ExtResource("3_tool")
 autoplay = &"idle_down"
 
@@ -149,6 +152,7 @@ script = ExtResource("9_on558")
 [node name="MovingState" type="Node" parent="StateMachine" unique_id=791686901 node_paths=PackedStringArray("animation_director")]
 script = ExtResource("10_d2agh")
 animation_director = NodePath("../../AnimationDirector")
+reload_sound = ExtResource("17_reload")
 
 [node name="ToolState" type="Node" parent="StateMachine" unique_id=656855508 node_paths=PackedStringArray("animation_director")]
 script = ExtResource("11_fpo3a")
@@ -184,11 +188,14 @@ sound = ExtResource("11_3t07l")
 position = Vector2(0.5, -8)
 shape = SubResource("RectangleShape2D_mti6b")
 
+[node name="Timer" type="Timer" parent="." unique_id=1395600882]
+one_shot = true
+
 [connection signal="melee" from="StateMachine/MovingState" to="." method="_on_moving_meleeing"]
-[connection signal="tool" from="StateMachine/MovingState" to="." method="_on_moving_tool"]
 [connection signal="range" from="StateMachine/MovingState" to="." method="_on_moving_range"]
-[connection signal="finished" from="StateMachine/RangeState" to="." method="_on_range_finished"]
+[connection signal="tool" from="StateMachine/MovingState" to="." method="_on_moving_tool"]
 [connection signal="finished" from="StateMachine/ToolState" to="." method="_on_tool_finished"]
 [connection signal="finished" from="StateMachine/MeleeState" to="." method="_on_melee_finished"]
+[connection signal="finished" from="StateMachine/RangeState" to="." method="_on_range_finished"]
 [connection signal="finished" from="StateMachine/HurtingState" to="." method="_on_hurting_finished"]
 [connection signal="attacked" from="Hitbox" to="." method="_on_hit_box_attacked"]

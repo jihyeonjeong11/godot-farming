@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://b8xfmk2jc2e3m"]
+[gd_scene format=4 uid="uid://jwfr583etulk"]
 
 [ext_resource type="TileSet" uid="uid://cgmxl6k3v47j5" path="res://tilesets/v2/tileset_back.tres" id="1_back"]
 [ext_resource type="PackedScene" uid="uid://cdko42eau68xt" path="res://levels/base_level.tscn" id="2_base"]

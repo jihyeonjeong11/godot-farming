@@ -9,7 +9,7 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xmbsc"]
 atlas = ExtResource("4_scdur")
-region = Rect2(192, 137, 32, 26)
+region = Rect2(0, 361, 32, 26)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
 size = Vector2(32, 32)

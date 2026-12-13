@@ -1,7 +1,19 @@
 [gd_resource type="Resource" script_class="Item" format=3 uid="uid://bus30u6e12bxo"]
 
+[ext_resource type="Texture2D" uid="uid://vx5tjdr8rr5g" path="res://assets/temp/tools.png" id="1_5x1fq"]
 [ext_resource type="Script" uid="uid://dmr7h44k3q6t2" path="res://items/item.gd" id="1_g4q77"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_doop5"]
+atlas = ExtResource("1_5x1fq")
+region = Rect2(158, 133, 35, 25)
 
 [resource]
 script = ExtResource("1_g4q77")
+item_id = "revolver"
+item_type = 10
+item_name = "Rusty Revolver"
+item_texture = SubResource("AtlasTexture_doop5")
+melee_damage = 2
+melee_knockback = 3
+max_ammo = 6
 metadata/_custom_type_script = "uid://dmr7h44k3q6t2"

@@ -4,6 +4,7 @@ extends StateMachineState
 signal melee()
 signal dodging()
 signal tool()
+signal range()
 
 @export var animation_director: AnimationDirector
 
@@ -50,7 +51,7 @@ func _unhandled_input(event: InputEvent) -> void :
 			if type == DataTypes.ItemType.Melee:
 				melee.emit()
 			if type == DataTypes.ItemType.Ranged:
-				pass
+				range.emit()
 
 
 	elif event.is_action_pressed(&"ui_accept"):
@@ -77,8 +78,11 @@ func _enter_state() -> void :
 
 
 func _physics_process(delta: float) -> void :
+	if player.carrying_range:
+		animation_director.direction = player.aim
 	if input_vector != Vector2.ZERO:
-		animation_director.direction = input_vector
+		if not player.carrying_range:
+			animation_director.direction = input_vector
 		player.velocity = player.velocity.move_toward(input_vector * GameState.player_stat.base_speed, player.acceleration * delta)
 		animation_director.play(&"walk")
 		_tick_footstep(delta)

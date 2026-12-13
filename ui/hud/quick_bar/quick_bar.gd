@@ -1,4 +1,4 @@
-extends Control
+class_name Quickbar extends Control
 
 @onready var slot_container: HBoxContainer = $CenterContainer/MarginContainer/HBoxContainer
 

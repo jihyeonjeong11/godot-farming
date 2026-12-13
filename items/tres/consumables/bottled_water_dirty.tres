@@ -5,7 +5,7 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bottled_water"]
 atlas = ExtResource("1_bgaqo")
-region = Rect2(170, 67, 12, 28)
+region = Rect2(170, 227, 12, 28)
 
 [resource]
 script = ExtResource("2_66kgt")

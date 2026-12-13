@@ -5,7 +5,7 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jar_of_pickles"]
 atlas = ExtResource("2_tools")
-region = Rect2(104, 65, 16, 31)
+region = Rect2(104, 225, 16, 31)
 
 [resource]
 script = ExtResource("1_5n0c6")

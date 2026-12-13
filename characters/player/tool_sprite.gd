@@ -1,6 +1,6 @@
 extends Sprite2D
 
-const STRIP_X := 768
+const STRIP_X := 0
 const CELL := 32
 
 @export var tool_index: int = 0:

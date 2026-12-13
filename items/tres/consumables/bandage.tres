@@ -5,7 +5,7 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bandage"]
 atlas = ExtResource("2_tools")
-region = Rect2(5, 67, 23, 28)
+region = Rect2(5, 227, 23, 28)
 
 [resource]
 script = ExtResource("1_sy4m5")

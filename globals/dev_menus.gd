@@ -44,6 +44,7 @@ func _ready() -> void :
 	##dev_give_wearables()
 	dev_give_tools()
 	dev_give_melee()
+	dev_give_ranged()
 	#dev_give_seed()
 	##dev_give_recipe_materials(&"campfire")
 	#dev_give_recipe_materials(&"water_collector")
@@ -167,6 +168,10 @@ func dev_give_tools() -> void:
 
 func dev_give_melee() -> void:
 	InventoryActions.obtain(ItemStack.new(ItemDB.get_item(&"wooden_club"), 1))
+
+
+func dev_give_ranged() -> void:
+	InventoryActions.obtain(ItemStack.new(ItemDB.get_item(&"revolver"), 1))
 
 
 func dev_give_seed() -> void:

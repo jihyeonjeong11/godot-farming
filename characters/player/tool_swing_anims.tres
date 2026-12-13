@@ -148,7 +148,7 @@ tracks/11/keys = {
 }
 tracks/12/type = "value"
 tracks/12/imported = false
-tracks/12/enabled = true
+tracks/12/enabled = false
 tracks/12/path = NodePath("Range:frame_coords")
 tracks/12/interp = 0
 tracks/12/loop_wrap = true
@@ -307,7 +307,7 @@ tracks/11/keys = {
 }
 tracks/12/type = "value"
 tracks/12/imported = false
-tracks/12/enabled = true
+tracks/12/enabled = false
 tracks/12/path = NodePath("Range:frame_coords")
 tracks/12/interp = 0
 tracks/12/loop_wrap = true
@@ -466,7 +466,7 @@ tracks/11/keys = {
 }
 tracks/12/type = "value"
 tracks/12/imported = false
-tracks/12/enabled = true
+tracks/12/enabled = false
 tracks/12/path = NodePath("Range:frame_coords")
 tracks/12/interp = 0
 tracks/12/loop_wrap = true
@@ -625,7 +625,7 @@ tracks/11/keys = {
 }
 tracks/12/type = "value"
 tracks/12/imported = false
-tracks/12/enabled = true
+tracks/12/enabled = false
 tracks/12/path = NodePath("Range:frame_coords")
 tracks/12/interp = 0
 tracks/12/loop_wrap = true
@@ -784,7 +784,7 @@ tracks/11/keys = {
 }
 tracks/12/type = "value"
 tracks/12/imported = false
-tracks/12/enabled = true
+tracks/12/enabled = false
 tracks/12/path = NodePath("Range:frame_coords")
 tracks/12/interp = 0
 tracks/12/loop_wrap = true
@@ -943,7 +943,7 @@ tracks/11/keys = {
 }
 tracks/12/type = "value"
 tracks/12/imported = false
-tracks/12/enabled = true
+tracks/12/enabled = false
 tracks/12/path = NodePath("Range:frame_coords")
 tracks/12/interp = 0
 tracks/12/loop_wrap = true
@@ -1102,7 +1102,7 @@ tracks/11/keys = {
 }
 tracks/12/type = "value"
 tracks/12/imported = false
-tracks/12/enabled = true
+tracks/12/enabled = false
 tracks/12/path = NodePath("Range:frame_coords")
 tracks/12/interp = 0
 tracks/12/loop_wrap = true
@@ -1261,7 +1261,7 @@ tracks/11/keys = {
 }
 tracks/12/type = "value"
 tracks/12/imported = false
-tracks/12/enabled = true
+tracks/12/enabled = false
 tracks/12/path = NodePath("Range:frame_coords")
 tracks/12/interp = 0
 tracks/12/loop_wrap = true

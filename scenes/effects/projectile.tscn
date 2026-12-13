@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/effects/projectile.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bf2rmksas7ipx" path="res://assets/effects/bullet_effect.png" id="2_tex"]
+[ext_resource type="Script" uid="uid://c2f8urghrtp7d" path="res://characters/components/attackbox/attackbox.gd" id="3_attackbox"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 2.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_attack"]
+radius = 4.0
+
+[node name="Projectile" type="CharacterBody2D"]
+z_index = 1
+collision_layer = 0
+collision_mask = 384
+motion_mode = 1
+script = ExtResource("1_script")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_tex")
+flip_h = true
+
+[node name="CollisionShape" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="AttackBox" type="Area2D" parent="."]
+collision_layer = 1024
+collision_mask = 0
+script = ExtResource("3_attackbox")
+
+[node name="CollisionShape" type="CollisionShape2D" parent="AttackBox"]
+shape = SubResource("CircleShape2D_attack")
+
+[node name="ScreenNotifier" type="VisibleOnScreenNotifier2D" parent="."]

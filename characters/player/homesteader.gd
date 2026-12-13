@@ -3,15 +3,44 @@ class_name HomeSteader extends CharacterBody
 
 @onready var melee_state: StateMachineState = $StateMachine/MeleeState
 @onready var tool_state: StateMachineState = $StateMachine/ToolState
+@onready var range_sprite: Sprite2D = $Sprite/Range
+@onready var attack_box: AttackBox = $Sprite/Weapon/AttackBox
 
 var swinging := false
 var armed := false
-var carrying := false
 var dead := false
-
+var aim := Vector2.DOWN
+var carrying_range: bool
 
 func _after_ready() -> void:
 	GameState.player_stat.health_depleted.connect(_on_health_depleted)
+	InventoryManager.stack_selected.connect(_on_selected_changed.unbind(1))
+	InventoryManager.updated_inventory.connect(_on_selected_changed)
+	_on_selected_changed()
+
+func _on_selected_changed() -> void:
+	var stack := GameState.get_selected_slot()
+	var carrying_melee = stack.item.item_type == DataTypes.ItemType.Melee
+	carrying_range = is_instance_valid(stack) and stack.item.item_type == DataTypes.ItemType.Ranged
+	range_sprite.visible = carrying_range
+	if carrying_range:
+		range_sprite.texture = stack.item.item_texture
+		range_sprite.position = Vector2(5, 0)
+	elif carrying_melee:
+		attack_box.damage = stack.item.melee_damage
+		attack_box.knockbox_power = stack.item.melee_knockback
+
+func _update_aim() -> void:
+	var v: Vector2
+	if InputHelper.device == InputHelper.DEVICE_KEYBOARD:
+		v = get_global_mouse_position() - range_sprite.global_position
+	else:
+		v = Input.get_vector(&"aim_left", &"aim_right", &"aim_up", &"aim_down")
+	if v != Vector2.ZERO:
+		aim = v.normalized()
+	range_sprite.rotation = aim.angle()
+	range_sprite.flip_v = aim.x < 0
+	range_sprite.show_behind_parent = aim.y < 0
 
 func _on_health_depleted() -> void:
 	if dead:
@@ -27,6 +56,12 @@ func _on_moving_meleeing() -> void :
 func _on_melee_finished() -> void:
 	state_machine.enter("moving_state")
 	
+func _on_moving_range() -> void:
+	state_machine.enter("range_state")
+
+func _on_range_finished() -> void:
+	state_machine.enter("moving_state")
+
 func _on_moving_tool() -> void:
 	state_machine.enter("tool_state")
 		
@@ -41,6 +76,8 @@ func _on_tool_finished() -> void:
 	state_machine.enter("moving_state")
 
 func _process(_delta: float) -> void:
+	if carrying_range:
+		_update_aim()
 	if SessionState.cursor_freeze == false:
 		CursorActions.set_target_dict($CollisionShape2D.global_position)
 

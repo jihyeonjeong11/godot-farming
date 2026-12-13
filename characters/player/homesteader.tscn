@@ -21,6 +21,8 @@
 [ext_resource type="Script" uid="uid://df5n20tdl64vm" path="res://characters/player/hurting_state.gd" id="14_yybc7"]
 [ext_resource type="Script" uid="uid://b8wr4peqdckun" path="res://characters/player/acting_state.gd" id="15_lv4bx"]
 [ext_resource type="Script" uid="uid://okktrwxq6von" path="res://characters/player/tool_sprite.gd" id="16_toolspr"]
+[ext_resource type="AudioStream" uid="uid://b4bramp10vmn1" path="res://assets/sounds/interactions/firing_pistol.mp3" id="17_pistol"]
+[ext_resource type="PackedScene" path="res://scenes/effects/projectile.tscn" id="18_projectile"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
 
@@ -84,24 +86,21 @@ region_filter_clip_enabled = true
 
 [node name="Range" type="Sprite2D" parent="Sprite" unique_id=595933521]
 texture_filter = 1
-texture = ExtResource("4_tex")
-hframes = 10
-vframes = 12
-frame = 43
-region_enabled = true
-region_rect = Rect2(0, 384, 320, 384)
-region_filter_clip_enabled = true
+position = Vector2(-3, 1)
+scale = Vector2(0.5, 0.5)
+centered = false
+offset = Vector2(-6, -15)
 
 [node name="Tool" type="Sprite2D" parent="Sprite" unique_id=1224842278]
 texture_filter = 1
 position = Vector2(0.5, 2.5)
-texture = ExtResource("4_tex")
+texture = ExtResource("6_club")
 centered = false
 offset = Vector2(-16, -17)
 hframes = 5
 frame = 1
 region_enabled = true
-region_rect = Rect2(768, 0, 160, 32)
+region_rect = Rect2(0, 0, 160, 32)
 region_filter_clip_enabled = true
 script = ExtResource("16_toolspr")
 
@@ -115,7 +114,7 @@ texture = ExtResource("6_club")
 centered = false
 offset = Vector2(-2, -30)
 region_enabled = true
-region_rect = Rect2(0, 0, 32, 32)
+region_rect = Rect2(0, 160, 32, 32)
 region_filter_clip_enabled = true
 
 [node name="AttackBox" type="Area2D" parent="Sprite/Weapon" unique_id=1122221829]
@@ -160,8 +159,11 @@ script = ExtResource("12_kyfeq")
 attack_sound = ExtResource("14_dxoim")
 animation_director = NodePath("../../AnimationDirector")
 
-[node name="RangeState" type="Node" parent="StateMachine" unique_id=319712255]
+[node name="RangeState" type="Node" parent="StateMachine" unique_id=319712255 node_paths=PackedStringArray("animation_director")]
 script = ExtResource("13_5mkjs")
+projectile_scene = ExtResource("18_projectile")
+animation_director = NodePath("../../AnimationDirector")
+shooting_sound = ExtResource("17_pistol")
 
 [node name="HurtingState" type="Node" parent="StateMachine" unique_id=73029436 node_paths=PackedStringArray("animation_director")]
 script = ExtResource("14_yybc7")
@@ -184,6 +186,8 @@ shape = SubResource("RectangleShape2D_mti6b")
 
 [connection signal="melee" from="StateMachine/MovingState" to="." method="_on_moving_meleeing"]
 [connection signal="tool" from="StateMachine/MovingState" to="." method="_on_moving_tool"]
+[connection signal="range" from="StateMachine/MovingState" to="." method="_on_moving_range"]
+[connection signal="finished" from="StateMachine/RangeState" to="." method="_on_range_finished"]
 [connection signal="finished" from="StateMachine/ToolState" to="." method="_on_tool_finished"]
 [connection signal="finished" from="StateMachine/MeleeState" to="." method="_on_melee_finished"]
 [connection signal="finished" from="StateMachine/HurtingState" to="." method="_on_hurting_finished"]

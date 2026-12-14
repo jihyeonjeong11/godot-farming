@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CraftRecipe" format=3 uid="uid://dag7abgba3daa"]
+
+[ext_resource type="Script" uid="uid://c7xk2mvbqjy4n" path="res://recipes/craft_recipe.gd" id="1_2nwa5"]
+
+[resource]
+script = ExtResource("1_2nwa5")
+id = &"recipe_bandage"
+result_id = &"bandage"
+ingredients = Dictionary[StringName, int]({
+&"fiber": 2
+})
+recipe_name = "Bandage"
+metadata/_custom_type_script = "uid://c7xk2mvbqjy4n"

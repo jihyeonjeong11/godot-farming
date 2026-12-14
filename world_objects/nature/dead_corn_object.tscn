@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://y4c0odgny8ij"]
+
+[ext_resource type="PackedScene" uid="uid://cvle266g113el" path="res://world_objects/world_object.tscn" id="1_base"]
+[ext_resource type="Script" path="res://world_objects/nature/dead_corn_object.gd" id="2_script"]
+[ext_resource type="Resource" uid="uid://tclfk21kdkl3r" path="res://world_objects/tres/dead_corn.tres" id="3_data"]
+[ext_resource type="Texture2D" uid="uid://vx5tjdr8rr5g" path="res://assets/temp/tools.png" id="4_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stalk"]
+atlas = ExtResource("4_sheet")
+region = Rect2(0, 512, 32, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
+size = Vector2(32, 32)
+
+[node name="DeadCornObject" unique_id=1318175884 instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+data = ExtResource("3_data")
+accepted_tools = Array[int]([1, 2, 3])
+
+[node name="Sprite2D" parent="." index="0" unique_id=999308787]
+texture = SubResource("AtlasTexture_stalk")
+offset = Vector2(-16, -64)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." index="1" unique_id=759560728]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" index="0" unique_id=1631251839]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_base")
+
+[node name="InteractArea" type="Area2D" parent="." index="2" unique_id=676065545]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" index="0" unique_id=16831]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_base")
+
+[node name="Sounds" type="AudioStreamPlayer2D" parent="." index="3" unique_id=1749476630]

@@ -17,6 +17,16 @@ func _after_ready() -> void:
 	InventoryManager.stack_selected.connect(_on_selected_changed.unbind(1))
 	InventoryManager.updated_inventory.connect(_on_selected_changed)
 	_on_selected_changed()
+	
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"hit"):
+		var stack = GameState.get_selected_slot()
+		if is_instance_valid(stack.item) and stack.item.item_type == DataTypes.ItemType.Placeable:
+			CursorActions.place_object(stack.item)
+
+	if event.is_action_pressed(&"interact"):
+		if is_instance_valid(SessionState.target_dict.object):
+			InteractActions.interact()
 
 func _on_selected_changed() -> void:
 	var stack := GameState.get_selected_slot()

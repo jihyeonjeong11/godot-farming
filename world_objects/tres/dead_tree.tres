@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="TreeObjectData" format=3 uid="uid://biehkaify6ygm"]
+[gd_resource type="Resource" script_class="TreeObjectData" format=3 uid="uid://xftd2752mdhj"]
 
 [ext_resource type="Script" uid="uid://tvxtsiwblcji" path="res://world_objects/tree_object_data.gd" id="1_tree"]
 [ext_resource type="Script" uid="uid://cu6u0yvr4eaxi" path="res://items/loot/loot.gd" id="2_loot"]

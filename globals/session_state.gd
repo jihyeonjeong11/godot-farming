@@ -88,7 +88,7 @@ func pause_game() -> void:
 
 
 # possible performance issue
-func get_player() -> Player:
+func get_player() -> HomeSteader:
 	return get_tree().current_scene.find_child("HomeSteader")
 
 	

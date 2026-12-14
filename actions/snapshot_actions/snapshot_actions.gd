@@ -123,13 +123,16 @@ static func spread_tree(cell: Vector2i, slot: Dictionary, data: TreeObjectData) 
 
 
 static func spawn_nature(mature: bool) -> void:
-	for cell: Vector2i in MapManager.farm_map:
-		var table: Dictionary = MapManager.farm_map[cell].get("spawner", {})
-		if table.is_empty() or not is_spawnable(cell):
-			continue
-		var entry := roll_nature(table, mature)
-		if not entry.is_empty():
-			set_slot(cell, OBJECT, entry)
+	for level_id: String in MapManager.maps:
+		var map: Dictionary = MapManager.maps[level_id]
+		var snapshot: Dictionary = GameState.snapshots.get_or_add(level_id, {})
+		for cell: Vector2i in map:
+			var table: Dictionary = map[cell].get("spawner", {})
+			if table.is_empty() or not is_spawnable(cell, level_id):
+				continue
+			var entry := roll_nature(table, mature)
+			if not entry.is_empty():
+				snapshot.get_or_add(cell, {})[OBJECT] = entry
 
 
 static func roll_nature(table: Dictionary, mature: bool) -> Dictionary:
@@ -149,6 +152,8 @@ static func roll_nature(table: Dictionary, mature: bool) -> Dictionary:
 			return nature_entry(table["morel"])
 		6:
 			return nature_entry(table["chanterelle"])
+		8:
+			return nature_entry(table["dead_corn"])
 	return {}
 
 
@@ -183,10 +188,10 @@ static func has_mature_tree_near(cell: Vector2i) -> bool:
 	return false
 
 
-static func is_spawnable(cell: Vector2i) -> bool:
-	if not farm_snapshot().get(cell, {}).is_empty():
+static func is_spawnable(cell: Vector2i, level_id: String = GameState.FARM_LEVEL_ID) -> bool:
+	if not GameState.snapshots.get(level_id, {}).get(cell, {}).is_empty():
 		return false
-	var tile: Dictionary = MapManager.farm_map.get(cell, {})
+	var tile: Dictionary = MapManager.maps.get(level_id, {}).get(cell, {})
 	if tile.is_empty() or tile["building"]:
 		return false
 	var layers: Array = tile["layers"]

@@ -5,7 +5,7 @@
 [ext_resource type="TileSet" uid="uid://sprbaxmhi3h1" path="res://tilesets/water.tres" id="3_3ue5n"]
 [ext_resource type="PackedScene" uid="uid://bay2q2yc4adwc" path="res://world_objects/spawners/forest_spawner.tscn" id="4_forestspawner"]
 [ext_resource type="Script" uid="uid://df33bawivqev2" path="res://world_objects/world_object_data.gd" id="5_440nd"]
-[ext_resource type="Resource" uid="uid://biehkaify6ygm" path="res://world_objects/tres/dead_tree.tres" id="6_wpju0"]
+[ext_resource type="Resource" uid="uid://biehkaify6ygm" path="res://world_objects/tres/red_pine_tree.tres" id="6_wpju0"]
 [ext_resource type="Resource" uid="uid://c0mhjregim588" path="res://world_objects/tres/grass.tres" id="7_kl81d"]
 [ext_resource type="Resource" uid="uid://dhco6tc6c1vqc" path="res://world_objects/tres/rock.tres" id="8_siaaj"]
 [ext_resource type="Resource" uid="uid://drun74ojrfntl" path="res://world_objects/tres/sunflower.tres" id="9_rsuov"]
@@ -1602,35 +1602,42 @@ y_sort_enabled = true
 
 [node name="AntMound0" parent="AntMounds" index="0" unique_id=1960000001 instance=ExtResource("13_antmound")]
 position = Vector2(1072, 1456)
+hit_spawn_chance = 0.1
 
 [node name="AntMound1" parent="AntMounds" index="1" unique_id=1960000002 instance=ExtResource("13_antmound")]
 position = Vector2(1488, 2000)
+hit_spawn_chance = 0.1
 
 [node name="AntMound2" parent="AntMounds" index="2" unique_id=1960000003 instance=ExtResource("13_antmound")]
 position = Vector2(1680, 624)
+hit_spawn_chance = 0.1
 
 [node name="AntMound3" parent="AntMounds" index="3" unique_id=1960000004 instance=ExtResource("13_antmound")]
 position = Vector2(1936, 2448)
+hit_spawn_chance = 0.1
 
 [node name="AntMound4" parent="AntMounds" index="4" unique_id=1960000005 instance=ExtResource("13_antmound")]
 position = Vector2(2064, 1424)
+hit_spawn_chance = 0.1
 
 [node name="AntMound5" parent="AntMounds" index="5" unique_id=1960000006 instance=ExtResource("13_antmound")]
 position = Vector2(2320, 3536)
+hit_spawn_chance = 0.1
 
 [node name="AntMound6" parent="AntMounds" index="6" unique_id=1960000007 instance=ExtResource("13_antmound")]
 position = Vector2(2448, 1360)
+hit_spawn_chance = 0.1
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." index="8" unique_id=1970000000]
 visible = false
 navigation_polygon = SubResource("NavigationPolygon_forest")
 
-[node name="ToFarm" parent="." unique_id=1980000001 instance=ExtResource("14_trigger")]
+[node name="ToFarm" parent="." index="9" unique_id=1980000001 instance=ExtResource("14_trigger")]
 position = Vector2(2064, 3824)
 rotation = 1.5707964
 target_scene = "uid://deds4mbi0mofn"
 target_spawn = &"from_forest"
 
-[node name="SpawnFromFarm" parent="." unique_id=1980000002 instance=ExtResource("15_spawn")]
+[node name="SpawnFromFarm" parent="." index="10" unique_id=1980000002 instance=ExtResource("15_spawn")]
 position = Vector2(2064, 3728)
 spawn_id = &"from_farm"

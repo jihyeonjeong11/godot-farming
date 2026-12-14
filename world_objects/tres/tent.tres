@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WorldObjectData" format=3 uid="uid://c0x03nilm33le"]
+
+[ext_resource type="Script" uid="uid://df33bawivqev2" path="res://world_objects/world_object_data.gd" id="1_data"]
+[ext_resource type="Texture2D" uid="uid://b3fax0nemrmbb" path="res://assets/camp/Camp_Graves.png" id="2_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tent"]
+atlas = ExtResource("2_sheet")
+region = Rect2(0, 372, 128, 94)
+
+[resource]
+script = ExtResource("1_data")
+id = &"tent"
+name = &"Tent"
+description = "A tent to rest."
+texture = SubResource("AtlasTexture_tent")
+type = 1
+metadata/_custom_type_script = "uid://df33bawivqev2"

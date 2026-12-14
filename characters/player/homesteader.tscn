@@ -5,7 +5,7 @@
 [ext_resource type="AnimationLibrary" uid="uid://banj5nuyrhyok" path="res://characters/player/tool_swing_anims.tres" id="3_tool"]
 [ext_resource type="Texture2D" uid="uid://do7khvhxtgb6g" path="res://characters/player/homesteader.png" id="4_tex"]
 [ext_resource type="AnimationLibrary" uid="uid://dxuyemtktq1yl" path="res://characters/player/melee_swing_anims.tres" id="5_melee"]
-[ext_resource type="AnimationLibrary" path="res://characters/player/range_anims.tres" id="5_range"]
+[ext_resource type="AnimationLibrary" uid="uid://cu37evp2at85l" path="res://characters/player/range_anims.tres" id="5_range"]
 [ext_resource type="Texture2D" uid="uid://vx5tjdr8rr5g" path="res://assets/temp/tools.png" id="6_club"]
 [ext_resource type="Texture2D" uid="uid://cbpa7jpy3xs36" path="res://characters/player/homesteader_hair.png" id="8_hair"]
 [ext_resource type="Script" uid="uid://mpy8asfh0kbg" path="res://characters/components/animation_director/animation_director.gd" id="9_director"]

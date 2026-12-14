@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cuwensltniicq"]
+
+[ext_resource type="PackedScene" uid="uid://cvle266g113el" path="res://world_objects/world_object.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://clkyigppbnvma" path="res://world_objects/furniture/bed.gd" id="2_sleep"]
+[ext_resource type="Resource" uid="uid://8w7ys3ul5p3ni" path="res://world_objects/tres/tent.tres" id="3_data"]
+[ext_resource type="Texture2D" uid="uid://b3fax0nemrmbb" path="res://assets/camp/Camp_Graves.png" id="4_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tent"]
+atlas = ExtResource("4_sheet")
+region = Rect2(0, 372, 128, 94)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tent"]
+size = Vector2(120, 74)
+
+[node name="Tent" unique_id=412109625 instance=ExtResource("1_base")]
+script = ExtResource("2_sleep")
+data = ExtResource("3_data")
+persistent = false
+
+[node name="Sprite2D" parent="." index="0" unique_id=999308787]
+texture = SubResource("AtlasTexture_tent")
+offset = Vector2(-64, -94)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." index="1" unique_id=375532938]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" index="0" unique_id=101985898]
+position = Vector2(3, -46)
+shape = SubResource("RectangleShape2D_tent")

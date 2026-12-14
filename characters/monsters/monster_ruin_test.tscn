@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bv47whbqish4n" path="res://buildings/ruins/ruin_building_5.tscn" id="b5_ruin"]
 [ext_resource type="PackedScene" uid="uid://cdko42eau68xt" path="res://levels/base_level.tscn" id="base_level"]
 [ext_resource type="PackedScene" path="res://characters/monsters/ant/ant.tscn" id="np_ant"]
+[ext_resource type="PackedScene" path="res://characters/monsters/ant_shooter/ant_shooter.tscn" id="np_ant_shooter"]
 [ext_resource type="PackedScene" path="res://characters/monsters/bug/bug.tscn" id="np_bug"]
 [ext_resource type="PackedScene" path="res://characters/monsters/zombie_dog/zombie_dog.tscn" id="np_zdog"]
 [ext_resource type="PackedScene" uid="uid://dgmj8atdw76dw" path="res://characters/monsters/zombie/zombie.tscn" id="np_zombie"]
@@ -138,6 +139,12 @@ position = Vector2(1000, 950)
 
 [node name="Ant3" parent="Ants" index="2" unique_id=1451470268 instance=ExtResource("np_ant")]
 position = Vector2(920, 960)
+
+[node name="AntShooter1" parent="Ants" index="3" instance=ExtResource("np_ant_shooter")]
+position = Vector2(1040, 900)
+
+[node name="AntShooter2" parent="Ants" index="4" instance=ExtResource("np_ant_shooter")]
+position = Vector2(880, 920)
 
 [node name="Bugs" type="Node2D" parent="." index="10" unique_id=459140307]
 y_sort_enabled = true

@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://clg07fpvjnxhq" path="res://scenes/effects/projectile.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://characters/monsters/ant_shooter/acid_projectile.png" id="2_tex"]
+[ext_resource type="Script" uid="uid://c2f8urghrtp7d" path="res://characters/components/attackbox/attackbox.gd" id="3_attackbox"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 2.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_attack"]
+radius = 4.0
+
+[node name="AcidProjectile" type="CharacterBody2D"]
+z_index = 1
+collision_layer = 0
+collision_mask = 384
+motion_mode = 1
+script = ExtResource("1_script")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="AttackBox" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_attackbox")
+type = "Projectile"
+damage = 2
+knockbox_power = 0.8
+
+[node name="CollisionShape" type="CollisionShape2D" parent="AttackBox"]
+shape = SubResource("CircleShape2D_attack")
+
+[node name="ScreenNotifier" type="VisibleOnScreenNotifier2D" parent="."]

@@ -1,34 +1,49 @@
 extends Node
 
-const FARM_SCENE := "res://levels/farm/farm_latest.tscn"
-
-var farm_map: Dictionary = {}
+var maps: Dictionary = {}
 
 
 func _ready() -> void:
-	build_farm_map()
-	seed_farm()
+	build_maps()
+	seed_levels()
 
 
-func build_farm_map() -> void:
-	var root := (load(FARM_SCENE) as PackedScene).instantiate()
-	var back := root.get_node_or_null(NodePath("Tilemap/%s" % CursorActions.BACK_LAYER)) as TileMapLayer
-	farm_map.clear()
-	if back == null:
+func level_scenes() -> Array[String]:
+	return [
+		"res://levels/farm/farm_latest.tscn",
+		"res://levels/forest/forest_latest.tscn",
+		"res://levels/ruin/ruin_latest.tscn",
+	]
+
+
+func build_maps() -> void:
+	maps.clear()
+	for path in level_scenes():
+		var root := (load(path) as PackedScene).instantiate()
+		if root is BaseLevel and not String(root.level_id).is_empty():
+			maps[String(root.level_id)] = _build_map(root)
 		root.free()
-		return
+
+
+func _build_map(root: Node) -> Dictionary:
+	var map: Dictionary = {}
+	var back := root.get_node_or_null(NodePath("Tilemap/%s" % CursorActions.BACK_LAYER)) as TileMapLayer
+	if back == null:
+		return map
 	var tile_layers: Array[TileMapLayer] = []
 	for layer_name in CursorActions.TILE_LAYERS:
 		var layer := root.get_node_or_null(NodePath("Tilemap/%s" % layer_name)) as TileMapLayer
 		if layer != null:
 			tile_layers.append(layer)
 	var building_rects: Array[Rect2] = []
-	var spawners: Array[NatureSpawner] = []
+	var spawners: Array[Node2D] = []
 	for node in root.find_children("*", "", true, false):
 		if node is Building:
 			building_rects.append_array(_building_rects(node, root))
-		elif node is NatureSpawner:
+		elif node is NatureSpawner or node is ForestSpawner:
 			spawners.append(node)
+		elif node is WorldObject:
+			building_rects.append_array(_object_rects(node, root))
 	var size := Vector2.ONE * Constants.tile_size
 	var back_xform := _to_root(back, root)
 	for cell in back.get_used_cells():
@@ -39,23 +54,26 @@ func build_farm_map() -> void:
 				layers.append(String(layer.name))
 		var map_cell := SnapshotActions.get_cell_from_pos(pos)
 		var area := Rect2(Vector2(map_cell) * Constants.tile_size, size)
-		farm_map[map_cell] = {
+		map[map_cell] = {
 			"terrain": _terrain_name(back, cell),
 			"layers": layers,
 			"building": building_rects.any(func(rect: Rect2) -> bool: return rect.intersects(area)),
 		}
 	for spawner in spawners:
 		var cell := SnapshotActions.get_cell_from_pos(_to_root(spawner, root).origin)
-		if farm_map.has(cell):
-			farm_map[cell]["spawner"] = spawner.spawn_table()
-	root.free()
+		if map.has(cell):
+			map[cell]["spawner"] = spawner.spawn_table()
+	return map
 
 
-func seed_farm() -> void:
-	GameState.snapshots[GameState.FARM_LEVEL_ID] = {}
-	for cell: Vector2i in farm_map:
-		if String(CursorActions.TILLED_LAYER) in farm_map[cell]["layers"]:
-			SnapshotActions.set_slot(cell, SnapshotActions.SOIL, {"watered": false})
+func seed_levels() -> void:
+	for level_id: String in maps:
+		var snapshot: Dictionary = {}
+		GameState.snapshots[level_id] = snapshot
+		var map: Dictionary = maps[level_id]
+		for cell: Vector2i in map:
+			if String(CursorActions.TILLED_LAYER) in map[cell]["layers"]:
+				snapshot[cell] = {SnapshotActions.SOIL: {"watered": false}}
 	SnapshotActions.spawn_nature(true)
 
 
@@ -75,6 +93,18 @@ func _building_rects(building: Building, root: Node) -> Array[Rect2]:
 		var rect: Rect2 = _to_root(shape_node, root) * Rect2(-rect_shape.size * 0.5, rect_shape.size)
 		if rect.has_area():
 			rects.append(rect)
+	return rects
+
+
+func _object_rects(object: WorldObject, root: Node) -> Array[Rect2]:
+	var rects: Array[Rect2] = []
+	var shape_node := object.get_node_or_null(^"StaticBody2D/CollisionShape2D") as CollisionShape2D
+	var rect_shape := (shape_node.shape if shape_node != null else null) as RectangleShape2D
+	if rect_shape == null:
+		return rects
+	var rect: Rect2 = _to_root(shape_node, root) * Rect2(-rect_shape.size * 0.5, rect_shape.size)
+	if rect.has_area():
+		rects.append(rect)
 	return rects
 
 

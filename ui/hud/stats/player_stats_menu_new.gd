@@ -10,7 +10,6 @@ extends MarginContainer
 @onready var day_label: Label = $HBoxContainer/DayLabel
 @onready var time_label: Label = $HBoxContainer/TimeLabel
 
-
 func _ready() -> void:
 	TimeManager.time_tick.connect(on_time_tick)
 	var stats := GameState.player_stat
@@ -27,6 +26,10 @@ func _ready() -> void:
 	var tm := TimeManager.find(get_tree())
 	if tm != null:
 		on_time_tick(tm.today(), int(tm.current_time["hour"]), int(tm.current_time["minute"]))
+	
+	# 이거 제대로 서바이벌 요소 생각하기 전까지 그냥 없애기
+	hunger_icon.visible = false
+	thirst_icon.visible = false
 
 
 func on_health_changed(new_health: int, max_health: int) -> void:

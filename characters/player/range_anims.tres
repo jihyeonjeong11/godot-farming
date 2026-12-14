@@ -1,4 +1,4 @@
-[gd_resource type="AnimationLibrary" format=3]
+[gd_resource type="AnimationLibrary" format=3 uid="uid://cu37evp2at85l"]
 
 [sub_resource type="Animation" id="Animation_range_shoot"]
 length = 0.1

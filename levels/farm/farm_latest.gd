@@ -5,6 +5,11 @@ func _enter() -> void:
 	GameState.current_scene = DataTypes.Levels.Farm
 	restore_snapshot_tiles()
 	restore_snapshot_objects()
+	TimeManager.day_passed.connect(_on_day_passed)
+
+
+func _on_day_passed(_day: int) -> void:
+	restore_snapshot_objects()
 
 
 func restore_snapshot_tiles() -> void:

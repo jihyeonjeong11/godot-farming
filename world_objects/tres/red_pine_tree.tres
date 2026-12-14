@@ -1,0 +1,102 @@
+[gd_resource type="Resource" script_class="TreeObjectData" format=3 uid="uid://biehkaify6ygm"]
+
+[ext_resource type="Script" uid="uid://65g3cvf0oetp" path="res://world_objects/growth_stage_loot.gd" id="2_3u4ar"]
+[ext_resource type="Script" uid="uid://cu6u0yvr4eaxi" path="res://items/loot/loot.gd" id="3_gthiy"]
+[ext_resource type="Resource" uid="uid://f56b1jph4cua" path="res://items/tres/item/pickables/log.tres" id="4_oohej"]
+[ext_resource type="Script" uid="uid://tvxtsiwblcji" path="res://world_objects/tree_object_data.gd" id="5_t5t4d"]
+[ext_resource type="Texture2D" uid="uid://vx5tjdr8rr5g" path="res://assets/temp/tools.png" id="6_jxfpd"]
+[ext_resource type="Resource" uid="uid://ds547lgqgdlls" path="res://items/tres/tools/seeds/pine_seeds.tres" id="7_seed"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stage0"]
+atlas = ExtResource("6_jxfpd")
+region = Rect2(6, 698, 20, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stage1"]
+atlas = ExtResource("6_jxfpd")
+region = Rect2(32, 670, 32, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stage2"]
+atlas = ExtResource("6_jxfpd")
+region = Rect2(74, 648, 44, 88)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stage3"]
+atlas = ExtResource("6_jxfpd")
+region = Rect2(140, 610, 72, 126)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stage4"]
+atlas = ExtResource("6_jxfpd")
+region = Rect2(230, 589, 84, 147)
+
+[sub_resource type="Resource" id="Loot_log1"]
+script = ExtResource("3_gthiy")
+item = ExtResource("4_oohej")
+metadata/_custom_type_script = "uid://cu6u0yvr4eaxi"
+
+[sub_resource type="Resource" id="StageLoot_0"]
+script = ExtResource("2_3u4ar")
+loot = Array[ExtResource("3_gthiy")]([SubResource("Loot_log1")])
+
+[sub_resource type="Resource" id="Loot_log2"]
+script = ExtResource("3_gthiy")
+item = ExtResource("4_oohej")
+amount = 2
+metadata/_custom_type_script = "uid://cu6u0yvr4eaxi"
+
+[sub_resource type="Resource" id="StageLoot_1"]
+script = ExtResource("2_3u4ar")
+loot = Array[ExtResource("3_gthiy")]([SubResource("Loot_log2")])
+
+[sub_resource type="Resource" id="Loot_log3"]
+script = ExtResource("3_gthiy")
+item = ExtResource("4_oohej")
+amount = 3
+metadata/_custom_type_script = "uid://cu6u0yvr4eaxi"
+
+[sub_resource type="Resource" id="StageLoot_2"]
+script = ExtResource("2_3u4ar")
+loot = Array[ExtResource("3_gthiy")]([SubResource("Loot_log3")])
+
+[sub_resource type="Resource" id="Loot_log4"]
+script = ExtResource("3_gthiy")
+item = ExtResource("4_oohej")
+amount = 4
+metadata/_custom_type_script = "uid://cu6u0yvr4eaxi"
+
+[sub_resource type="Resource" id="StageLoot_3"]
+script = ExtResource("2_3u4ar")
+loot = Array[ExtResource("3_gthiy")]([SubResource("Loot_log4")])
+
+[sub_resource type="Resource" id="Loot_log"]
+script = ExtResource("3_gthiy")
+item = ExtResource("4_oohej")
+amount = 5
+metadata/_custom_type_script = "uid://cu6u0yvr4eaxi"
+
+[sub_resource type="Resource" id="Loot_seed"]
+script = ExtResource("3_gthiy")
+item = ExtResource("7_seed")
+chance = 0.2
+metadata/_custom_type_script = "uid://cu6u0yvr4eaxi"
+
+[sub_resource type="Resource" id="StageLoot_4"]
+script = ExtResource("2_3u4ar")
+loot = Array[ExtResource("3_gthiy")]([SubResource("Loot_log"), SubResource("Loot_seed")])
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_siaaj"]
+atlas = ExtResource("6_jxfpd")
+region = Rect2(222, 583, 98, 153)
+
+[resource]
+script = ExtResource("5_t5t4d")
+health_per_growth_stage = Array[int]([3, 5, 5, 5, 10])
+loot_per_growth_stage = Array[ExtResource("2_3u4ar")]([SubResource("StageLoot_0"), SubResource("StageLoot_1"), SubResource("StageLoot_2"), SubResource("StageLoot_3"), SubResource("StageLoot_4")])
+id = &"red_pine_tree"
+name = &"Red Pine Tree"
+description = "A dead tree."
+texture = SubResource("AtlasTexture_siaaj")
+is_interactable = true
+max_health = 10
+max_growth_stage = 4
+growth_textures = Array[Texture]([SubResource("AtlasTexture_stage0"), SubResource("AtlasTexture_stage1"), SubResource("AtlasTexture_stage2"), SubResource("AtlasTexture_stage3"), SubResource("AtlasTexture_stage4")])
+days_until_harvest = 5
+metadata/_custom_type_script = "uid://tvxtsiwblcji"

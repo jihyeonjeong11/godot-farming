@@ -27,6 +27,9 @@ func _ready() -> void:
 	_build()
 	_sync_with_sound_manager()
 	_refresh()
+	var rng = RandomNumberGenerator.new()
+	var my_random_number = rng.randf_range(0, TRACKS.size() -1)
+	_play_track(my_random_number)
 
 
 func _process(_delta: float) -> void:

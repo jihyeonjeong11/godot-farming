@@ -1,5 +1,9 @@
 class_name HomeSteader extends CharacterBody
 
+const FARM_SCENE := "uid://deds4mbi0mofn"
+const FARM_SPAWN := &"house_door"
+const DEATH_GOLD_PENALTY := 500
+const THIRST = preload("uid://mewgpqlifgrg")
 
 @onready var melee_state: StateMachineState = $StateMachine/MeleeState
 @onready var tool_state: StateMachineState = $StateMachine/ToolState
@@ -64,6 +68,23 @@ func _on_health_depleted() -> void:
 	swinging = false
 	velocity = Vector2.ZERO
 	animation_director.play("die")
+	await animation_director.animation_finished
+	TransitionManager.transition_covered.connect(_on_death_covered, CONNECT_ONE_SHOT)
+	TransitionManager.go_to_scene(FARM_SCENE, FARM_SPAWN)
+
+func _on_death_covered() -> void:
+	GameState.player_stat.health = GameState.player_stat.current_max_health
+	GameState.player_stat.gold -= DEATH_GOLD_PENALTY
+	
+func consume_stamina() -> bool:
+	var cost = 1
+	if GameState.player_stat.stamina < cost:
+		SoundManager.play_sound(preload("uid://bfn8rb5h0rk32"))
+		SignalBus.toast_requested.emit(THIRST, "You need stamina!")
+		return false
+	else:
+		GameState.player_stat.stamina -= cost
+		return true
 
 func _on_moving_meleeing() -> void :
 	state_machine.enter("melee_state")
@@ -86,8 +107,9 @@ func _on_tool_finished() -> void:
 		CursorActions.update_farm_tilemap()
 	stack = GameState.get_selected_slot()
 	if Input.is_action_pressed(&"hit") and is_instance_valid(stack) and stack.item.item_type == DataTypes.ItemType.Tool:
-		tool_state._enter_state()
-		return
+		if consume_stamina():
+			tool_state._enter_state()
+			return
 	state_machine.enter("moving_state")
 
 func _process(_delta: float) -> void:
@@ -101,6 +123,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _on_hit_box_attacked(attack_box: AttackBox) -> void:
+	if dead:
+		return
 	state_machine.enter("hurting_state")
 	knockback = attack_box.get_knockback(self)
 	StatActions.change_health(-attack_box.damage)

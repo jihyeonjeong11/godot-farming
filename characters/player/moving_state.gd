@@ -49,7 +49,8 @@ func _unhandled_input(event: InputEvent) -> void :
 		if is_instance_valid(stack):
 			var type = stack.item.item_type
 			if type == DataTypes.ItemType.Tool:
-				tool.emit()
+				if player.consume_stamina():
+					tool.emit()
 			if type == DataTypes.ItemType.Melee:
 				melee.emit()
 			if type == DataTypes.ItemType.Ranged:

@@ -55,6 +55,7 @@ func pass_time() -> void:
 func advance_day() -> void:
 	if TransitionManager.is_transitioning:
 		return
+	GameState.player_stat.stamina = GameState.player_stat.current_max_stamina
 	await TransitionManager.fade_to_color(Color.BLACK)
 	if int(current_time["hour"]) >= WAKE_HOUR:
 		current_time["day"] = today() + 1

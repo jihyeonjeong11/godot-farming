@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="WorldObjectData" format=3 uid="uid://c0x03nilm33le"]
 
 [ext_resource type="Script" uid="uid://df33bawivqev2" path="res://world_objects/world_object_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://cu6u0yvr4eaxi" path="res://items/loot/loot.gd" id="1_xnvag"]
 [ext_resource type="Texture2D" uid="uid://b3fax0nemrmbb" path="res://assets/camp/Camp_Graves.png" id="2_sheet"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tent"]

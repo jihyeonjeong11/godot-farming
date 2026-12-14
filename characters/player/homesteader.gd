@@ -25,11 +25,16 @@ func _unhandled_input(event: InputEvent) -> void:
 			CursorActions.place_object(stack.item)
 
 	if event.is_action_pressed(&"interact"):
+		var stack = GameState.get_selected_slot()
+		if is_instance_valid(stack) and stack.item.item_type == DataTypes.ItemType.Consumable:
+			InventoryActions.consume(GameState.selected_slot)
 		if is_instance_valid(SessionState.target_dict.object):
 			InteractActions.interact()
 
 func _on_selected_changed() -> void:
 	var stack := GameState.get_selected_slot()
+	if is_instance_valid(stack) == false:
+		return
 	var carrying_melee = stack.item.item_type == DataTypes.ItemType.Melee
 	carrying_range = is_instance_valid(stack) and stack.item.item_type == DataTypes.ItemType.Ranged
 	range_sprite.visible = carrying_range

@@ -4,11 +4,7 @@
 [ext_resource type="Script" uid="uid://cu6u0yvr4eaxi" path="res://items/loot/loot.gd" id="2_loot"]
 [ext_resource type="Texture2D" uid="uid://vx5tjdr8rr5g" path="res://assets/temp/tools.png" id="3_sheet"]
 [ext_resource type="Resource" uid="uid://b7ncxvq4td2ma" path="res://items/tres/item/seeds/corn_seeds.tres" id="4_seed"]
-[ext_resource type="Resource" path="res://items/tres/consumables/corn.tres" id="5_corn"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_sheet"]
-atlas = ExtResource("3_sheet")
-region = Rect2(0, 512, 32, 64)
+[ext_resource type="Resource" uid="uid://cowkgfaeimdu6" path="res://items/tres/consumables/corn.tres" id="5_corn"]
 
 [sub_resource type="Resource" id="Loot_seed"]
 script = ExtResource("2_loot")
@@ -21,6 +17,10 @@ script = ExtResource("2_loot")
 item = ExtResource("5_corn")
 chance = 0.3
 metadata/_custom_type_script = "uid://cu6u0yvr4eaxi"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sheet"]
+atlas = ExtResource("3_sheet")
+region = Rect2(0, 512, 32, 64)
 
 [resource]
 script = ExtResource("1_data")

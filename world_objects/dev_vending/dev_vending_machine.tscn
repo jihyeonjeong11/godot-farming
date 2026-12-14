@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dmps3uutqbt2v"]
+
+[ext_resource type="PackedScene" uid="uid://cvle266g113el" path="res://world_objects/world_object.tscn" id="1_wm7qq"]
+[ext_resource type="Resource" uid="uid://clwuydwhfnydn" path="res://world_objects/tres/dev_merchant/dev_vending.tres" id="2_1ry2r"]
+[ext_resource type="Texture2D" uid="uid://vx5tjdr8rr5g" path="res://assets/temp/tools.png" id="3_6rwef"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2auqm"]
+atlas = ExtResource("3_6rwef")
+region = Rect2(3, 741, 57, 111)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wm7qq"]
+size = Vector2(56, 20)
+
+[node name="DevVendingMachine" unique_id=412109625 instance=ExtResource("1_wm7qq")]
+data = ExtResource("2_1ry2r")
+
+[node name="Sprite2D" parent="." index="0" unique_id=999308787]
+texture = SubResource("AtlasTexture_2auqm")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." index="2" unique_id=1580843924]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" index="0" unique_id=1555046653]
+position = Vector2(32, 105)
+shape = SubResource("RectangleShape2D_wm7qq")

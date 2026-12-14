@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WorldObjectData" format=3 uid="uid://clwuydwhfnydn"]
+
+[ext_resource type="Script" uid="uid://cu6u0yvr4eaxi" path="res://items/loot/loot.gd" id="1_t6snh"]
+[ext_resource type="Script" uid="uid://df33bawivqev2" path="res://world_objects/world_object_data.gd" id="2_ceok2"]
+[ext_resource type="Texture2D" uid="uid://vx5tjdr8rr5g" path="res://assets/temp/tools.png" id="3_ceok2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2auqm"]
+atlas = ExtResource("3_ceok2")
+region = Rect2(3, 741, 57, 111)
+
+[resource]
+script = ExtResource("2_ceok2")
+id = &"dev_vending"
+name = &"Dev Vending Machine"
+description = "."
+texture = SubResource("AtlasTexture_2auqm")
+is_interactable = true
+max_health = -1
+metadata/_custom_type_script = "uid://df33bawivqev2"

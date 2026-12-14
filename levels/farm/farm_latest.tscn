@@ -19,8 +19,8 @@
 [ext_resource type="Resource" uid="uid://duxw7udj3q32p" path="res://world_objects/tres/dead_corn.tres" id="16_sdjqb"]
 [ext_resource type="PackedScene" uid="uid://cmohgq1ifasls" path="res://helpers/location_trigger/location_trigger.tscn" id="17_alped"]
 [ext_resource type="PackedScene" uid="uid://bd6v6f5ql6ux1" path="res://helpers/spawn_point/spawn_point.tscn" id="18_402bs"]
-[ext_resource type="PackedScene" uid="uid://dk62jl7qt5jod" path="res://world_objects/furniture/crafting/building_desk.tscn" id="18_desk"]
 [ext_resource type="PackedScene" uid="uid://cuwensltniicq" path="res://world_objects/furniture/tent.tscn" id="18_gotrd"]
+[ext_resource type="PackedScene" uid="uid://dmps3uutqbt2v" path="res://world_objects/dev_vending/dev_vending_machine.tscn" id="21_byd45"]
 
 [node name="Farm_latest" unique_id=711204178 instance=ExtResource("1_gotrd")]
 y_sort_enabled = true
@@ -9614,5 +9614,5 @@ position = Vector2(1041, 653)
 position = Vector2(1440, 112)
 spawn_id = &"from_forest"
 
-[node name="BuildingDesk" parent="." index="13" unique_id=436432004 instance=ExtResource("18_desk")]
-position = Vector2(988, 658)
+[node name="DevVendingMachine" parent="." index="13" unique_id=412109625 instance=ExtResource("21_byd45")]
+position = Vector2(908, 740)

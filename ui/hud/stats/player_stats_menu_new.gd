@@ -7,8 +7,8 @@ extends MarginContainer
 @onready var hunger_icon: TextureProgressBar = $HBoxContainer/HungerIcon
 @onready var thirst_icon: TextureProgressBar = $HBoxContainer/ThirstIcon
 @onready var gold_label: Label = $HBoxContainer/GoldLabel
-@onready var day_label: Label = $HBoxContainer/DayLabel
-@onready var time_label: Label = $HBoxContainer/TimeLabel
+@onready var day_label: Label = $HBoxContainer/Clock/DayLabel
+@onready var time_label: Label = $HBoxContainer/Clock/TimeRow/TimeLabel
 
 func _ready() -> void:
 	TimeManager.time_tick.connect(on_time_tick)

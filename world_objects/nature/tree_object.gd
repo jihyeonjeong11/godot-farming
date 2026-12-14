@@ -85,7 +85,6 @@ func destroy() -> void:
 	LootActions.drop_loot(tree_data().loot_at(int(state["growth_stage"])), global_position)
 	SnapshotActions.remove(self)
 	remove_from_group(&"object")
-	collision_shape_2d.set_deferred("disabled", true)
 
 
 func play_shake() -> void:
@@ -104,6 +103,7 @@ func play_shake() -> void:
 
 func play_fall() -> void:
 	is_falling = true
+	collision_shape_2d.set_deferred("disabled", true)
 	if shake_tween != null and shake_tween.is_valid():
 		shake_tween.kill()
 	var fall_material := ShaderMaterial.new()

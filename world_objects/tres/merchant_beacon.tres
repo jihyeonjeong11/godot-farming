@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WorldObjectData" format=3 uid="uid://rork7sdlgp77"]
+
+[ext_resource type="Script" uid="uid://cu6u0yvr4eaxi" path="res://items/loot/loot.gd" id="1_dy6c3"]
+[ext_resource type="Script" uid="uid://df33bawivqev2" path="res://world_objects/world_object_data.gd" id="2_etbb3"]
+
+[resource]
+script = ExtResource("2_etbb3")
+id = &"merchant_beacon"
+name = &"Dron Landing pad"
+metadata/_custom_type_script = "uid://df33bawivqev2"

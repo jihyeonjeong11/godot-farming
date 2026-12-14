@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bt0sy7rpjnkqd" path="res://ui/hud/stats/icons/hunger.svg" id="4_hunger"]
 [ext_resource type="Texture2D" uid="uid://mewgpqlifgrg" path="res://ui/hud/stats/icons/thirst.svg" id="5_thirst"]
 [ext_resource type="Texture2D" uid="uid://o2uun2ogmxr5" path="res://ui/hud/stats/icons/stats.png" id="6_bars"]
+[ext_resource type="Texture2D" uid="uid://c5htajqpeofnu" path="res://ui/hud/sun.svg" id="7_sun"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_frame"]
 atlas = ExtResource("6_bars")
@@ -180,14 +181,54 @@ layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="DayLabel" type="Label" parent="HBoxContainer" unique_id=1178229914]
+[node name="Clock" type="VBoxContainer" parent="HBoxContainer" unique_id=1178229914]
+custom_minimum_size = Vector2(280, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 64
-text = "Day 0"
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 6
 
-[node name="TimeLabel" type="Label" parent="HBoxContainer" unique_id=1494210681]
+[node name="DayLabel" type="Label" parent="HBoxContainer/Clock" unique_id=1178229915]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 64
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 44
+text = "Day 0"
+horizontal_alignment = 1
+
+[node name="TopLine" type="ColorRect" parent="HBoxContainer/Clock" unique_id=1178229916]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TimeRow" type="HBoxContainer" parent="HBoxContainer/Clock" unique_id=1494210682]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="TimeLabel" type="Label" parent="HBoxContainer/Clock/TimeRow" unique_id=1494210681]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 52
 text = "00:00"
+vertical_alignment = 1
+
+[node name="SunIcon" type="TextureRect" parent="HBoxContainer/Clock/TimeRow" unique_id=1494210683]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("7_sun")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BottomLine" type="ColorRect" parent="HBoxContainer/Clock" unique_id=1178229917]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+mouse_filter = 2

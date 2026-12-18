@@ -39,11 +39,15 @@ func _ready() -> void:
 
 	sell_slots.resize(sell_slots_count)
 	buy_slots.resize(buy_slot_count)
-	for item in ItemDB.get_barter_items():
-		shop_slots.append(ItemStack.new(item, 1))
 
 	_sell_cells = _build_cells(sell_grid, sell_slots.size(), _on_sell_clicked)
 	_buy_cells = _build_cells(buy_grid, buy_slots.size(), _on_buy_clicked)
+	_shop_cells = _build_cells(shop_grid, shop_slots.size(), _on_shop_clicked)
+	refresh()
+
+
+func setup(stacks: Array) -> void:
+	shop_slots = stacks
 	_shop_cells = _build_cells(shop_grid, shop_slots.size(), _on_shop_clicked)
 	refresh()
 

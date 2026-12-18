@@ -57,11 +57,15 @@ func show_crafting(recipe_type: DataTypes.RecipeType) -> void:
 	add_child(crafting_menu)
 	crafting_menu.setup(recipe_type)
 
-func show_shop(_slots: Array) -> void:
+func show_shop() -> void:
 	if is_instance_valid(shop_menu):
 		return
+	var stacks: Array = []
+	for id in ItemDB.all_ids():
+		stacks.append(ItemStack.new(ItemDB.get_item(id), 1))
 	shop_menu = shop_scene.instantiate()
 	add_child(shop_menu)
+	shop_menu.setup(stacks)
 
 func show_settings() -> void:
 	var settings_menu: SettingsMenu = settings_scene.instantiate()

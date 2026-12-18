@@ -155,6 +155,7 @@ static func roll_nature(table: Dictionary, mature: bool) -> Dictionary:
 		8:
 			return nature_entry(table["dead_corn"])
 	return {}
+	
 
 
 static func tree_entry(id: StringName, mature: bool) -> Dictionary:

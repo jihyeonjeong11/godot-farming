@@ -191,6 +191,13 @@ static func is_piaxeable() -> bool:
 static func use_tool(item: Item) -> bool:
 	if item == null or item.item_type != DataTypes.ItemType.Tool:
 		return false
+	if not _apply_tool(item):
+		return false
+	ToolEffects.spawn(item.tool_type, SessionState.target_dict["pos"])
+	return true
+
+
+static func _apply_tool(item: Item) -> bool:
 	match item.tool_type:
 		DataTypes.Tools.AxeWood:
 			if is_axeable():

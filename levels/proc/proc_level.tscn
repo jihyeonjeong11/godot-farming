@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bq3gyysyptyya"]
+
+[ext_resource type="PackedScene" uid="uid://cdko42eau68xt" path="res://levels/base_level.tscn" id="1_emdv7"]
+[ext_resource type="Script" uid="uid://blrwjpktp4dyg" path="res://levels/proc/proc_level.gd" id="2_xn61p"]
+
+[node name="ProcLevel" unique_id=711204178 instance=ExtResource("1_emdv7")]
+script = ExtResource("2_xn61p")
+camera_zoom = Vector2(0.15, 0.15)
+
+[node name="CameraComponent" parent="." index="1" unique_id=1459419885]
+zoom = Vector2(0.15, 0.15)

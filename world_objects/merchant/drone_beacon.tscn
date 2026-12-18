@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dut0dv5qipoax"]
+
+[ext_resource type="PackedScene" uid="uid://cvle266g113el" path="res://world_objects/world_object.tscn" id="1_base"]
+[ext_resource type="Resource" uid="uid://cgq21gqesda4e" path="res://world_objects/tres/drone_beacon.tres" id="2_data"]
+[ext_resource type="Script" uid="uid://ibkyww22lfy3" path="res://world_objects/merchant/drone_beacon.gd" id="2_m1v6l"]
+[ext_resource type="Texture2D" uid="uid://vx5tjdr8rr5g" path="res://assets/temp/tools.png" id="3_ceivb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tltmg"]
+atlas = ExtResource("3_ceivb")
+region = Rect2(0, 862, 103, 162)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pad"]
+size = Vector2(90, 32)
+
+[node name="DroneBeacon" unique_id=153967123 instance=ExtResource("1_base")]
+script = ExtResource("2_m1v6l")
+data = ExtResource("2_data")
+
+[node name="Sprite2D" parent="." index="0" unique_id=999308787]
+texture = SubResource("AtlasTexture_tltmg")
+offset = Vector2(-48, -160)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." index="2" unique_id=1225569527]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" index="0" unique_id=1672182979]
+position = Vector2(0, -18)
+shape = SubResource("RectangleShape2D_pad")

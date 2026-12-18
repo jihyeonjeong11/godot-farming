@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://44vl7fwvft2"]
+
+[ext_resource type="Script" uid="uid://s4rb7m62mrdc" path="res://levels/proc/room.gd" id="1_vf4g7"]
+
+[node name="Room" type="RigidBody2D" unique_id=289001384]
+gravity_scale = 0.0
+lock_rotation = true
+script = ExtResource("1_vf4g7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1477213273]

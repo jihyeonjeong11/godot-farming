@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b4sie8xef2r8g"]
+
+[ext_resource type="Script" uid="uid://dj0pch7jiyfs0" path="res://levels/proc/v2/proc_scene.gd" id="1_proc"]
+
+[node name="ProcScene" type="Node2D" unique_id=690045877]
+script = ExtResource("1_proc")

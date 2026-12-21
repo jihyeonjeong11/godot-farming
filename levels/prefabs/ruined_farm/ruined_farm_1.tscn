@@ -1,0 +1,204 @@
+[gd_scene format=4 uid="uid://0hbkfshkd53t"]
+
+[ext_resource type="TileSet" uid="uid://dp3o646scff7p" path="res://levels/prefabs/tileset_prefab.tres" id="1_tiles"]
+[ext_resource type="PackedScene" uid="uid://sry2kiy0so5m" path="res://world_objects/spawners/nature_spawner.tscn" id="2_spawner"]
+[ext_resource type="Script" uid="uid://df33bawivqev2" path="res://world_objects/world_object_data.gd" id="3_yn27u"]
+[ext_resource type="Resource" uid="uid://xftd2752mdhj" path="res://world_objects/tres/dead_tree.tres" id="4_fe2jm"]
+[ext_resource type="Resource" uid="uid://biehkaify6ygm" path="res://world_objects/tres/red_pine_tree.tres" id="5_78rui"]
+[ext_resource type="Resource" uid="uid://c0mhjregim588" path="res://world_objects/tres/grass.tres" id="6_eecso"]
+[ext_resource type="Resource" uid="uid://dhco6tc6c1vqc" path="res://world_objects/tres/rock.tres" id="7_mevv7"]
+[ext_resource type="Resource" uid="uid://drun74ojrfntl" path="res://world_objects/tres/sunflower.tres" id="8_b10bb"]
+[ext_resource type="Resource" uid="uid://bq4m7x2kdw8ue" path="res://world_objects/tres/blueberry.tres" id="9_bj62s"]
+[ext_resource type="Resource" uid="uid://bd7r3x1vn6gpa" path="res://world_objects/tres/morel.tres" id="10_iwrse"]
+[ext_resource type="Resource" uid="uid://cw1p5g7mt4kvh" path="res://world_objects/tres/chanterelle.tres" id="11_oilwh"]
+[ext_resource type="Resource" uid="uid://duxw7udj3q32p" path="res://world_objects/tres/dead_corn.tres" id="12_otcjo"]
+
+[node name="RuinedFarm1" type="Node2D" unique_id=942582672]
+
+[node name="Tilemap" type="Node2D" parent="." unique_id=983349041]
+
+[node name="Floor" type="TileMapLayer" parent="Tilemap" unique_id=917885350]
+tile_map_data = PackedByteArray("AAAAAAEABAAIAAIAAAAAAAMABAAIAAIAAAABAAAABAAJAAIAAAABAAEABAAIAAIAAAABAAIABAAJAAIAAAABAAMABAAIAAIAAAABAAQABAAJAAIAAAACAAEABAAIAAIAAAACAAMABAAIAAIAAAADAAAABAAJAAIAAAADAAEABAAIAAIAAAADAAIABAAJAAIAAAADAAMABAAIAAIAAAADAAQABAAJAAIAAAAEAAEABAAIAAIAAAAEAAMABAAIAAIAAAA=")
+tile_set = ExtResource("1_tiles")
+
+[node name="NatureSpawners" type="Node2D" parent="." unique_id=1513787518]
+
+[node name="NatureSpawner1" parent="NatureSpawners" unique_id=672839150 instance=ExtResource("2_spawner")]
+position = Vector2(16, 16)
+trees = Array[ExtResource("3_yn27u")]([ExtResource("4_fe2jm"), ExtResource("5_78rui")])
+grass = ExtResource("6_eecso")
+rock = ExtResource("7_mevv7")
+flower = ExtResource("8_b10bb")
+blueberry = ExtResource("9_bj62s")
+morel = ExtResource("10_iwrse")
+chanterelle = ExtResource("11_oilwh")
+dead_corn = ExtResource("12_otcjo")
+tree_weight = 0.0
+grass_weight = 1.0
+rock_weight = 0.0
+flower_weight = 1.0
+blueberry_weight = 1.0
+morel_weight = 0.0
+chanterelle_weight = 0.0
+empty_weight = 0.0
+dead_corn_weight = 2.0
+
+[node name="NatureSpawner2" parent="NatureSpawners" unique_id=1074937088 instance=ExtResource("2_spawner")]
+position = Vector2(80, 16)
+trees = Array[ExtResource("3_yn27u")]([ExtResource("4_fe2jm"), ExtResource("5_78rui")])
+grass = ExtResource("6_eecso")
+rock = ExtResource("7_mevv7")
+flower = ExtResource("8_b10bb")
+blueberry = ExtResource("9_bj62s")
+morel = ExtResource("10_iwrse")
+chanterelle = ExtResource("11_oilwh")
+dead_corn = ExtResource("12_otcjo")
+tree_weight = 0.0
+grass_weight = 1.0
+rock_weight = 0.0
+flower_weight = 1.0
+blueberry_weight = 1.0
+morel_weight = 0.0
+chanterelle_weight = 0.0
+empty_weight = 0.0
+dead_corn_weight = 2.0
+
+[node name="NatureSpawner3" parent="NatureSpawners" unique_id=1719263544 instance=ExtResource("2_spawner")]
+position = Vector2(144, 16)
+trees = Array[ExtResource("3_yn27u")]([ExtResource("4_fe2jm"), ExtResource("5_78rui")])
+grass = ExtResource("6_eecso")
+rock = ExtResource("7_mevv7")
+flower = ExtResource("8_b10bb")
+blueberry = ExtResource("9_bj62s")
+morel = ExtResource("10_iwrse")
+chanterelle = ExtResource("11_oilwh")
+dead_corn = ExtResource("12_otcjo")
+tree_weight = 0.0
+grass_weight = 1.0
+rock_weight = 0.0
+flower_weight = 1.0
+blueberry_weight = 1.0
+morel_weight = 0.0
+chanterelle_weight = 0.0
+empty_weight = 0.0
+dead_corn_weight = 2.0
+
+[node name="NatureSpawner4" parent="NatureSpawners" unique_id=703004243 instance=ExtResource("2_spawner")]
+position = Vector2(16, 80)
+trees = Array[ExtResource("3_yn27u")]([ExtResource("4_fe2jm"), ExtResource("5_78rui")])
+grass = ExtResource("6_eecso")
+rock = ExtResource("7_mevv7")
+flower = ExtResource("8_b10bb")
+blueberry = ExtResource("9_bj62s")
+morel = ExtResource("10_iwrse")
+chanterelle = ExtResource("11_oilwh")
+dead_corn = ExtResource("12_otcjo")
+tree_weight = 0.0
+grass_weight = 1.0
+rock_weight = 0.0
+flower_weight = 1.0
+blueberry_weight = 1.0
+morel_weight = 0.0
+chanterelle_weight = 0.0
+empty_weight = 0.0
+dead_corn_weight = 2.0
+
+[node name="NatureSpawner5" parent="NatureSpawners" unique_id=1135154506 instance=ExtResource("2_spawner")]
+position = Vector2(80, 80)
+trees = Array[ExtResource("3_yn27u")]([ExtResource("4_fe2jm"), ExtResource("5_78rui")])
+grass = ExtResource("6_eecso")
+rock = ExtResource("7_mevv7")
+flower = ExtResource("8_b10bb")
+blueberry = ExtResource("9_bj62s")
+morel = ExtResource("10_iwrse")
+chanterelle = ExtResource("11_oilwh")
+dead_corn = ExtResource("12_otcjo")
+tree_weight = 0.0
+grass_weight = 1.0
+rock_weight = 0.0
+flower_weight = 1.0
+blueberry_weight = 1.0
+morel_weight = 0.0
+chanterelle_weight = 0.0
+empty_weight = 0.0
+dead_corn_weight = 2.0
+
+[node name="NatureSpawner6" parent="NatureSpawners" unique_id=1535927472 instance=ExtResource("2_spawner")]
+position = Vector2(144, 80)
+trees = Array[ExtResource("3_yn27u")]([ExtResource("4_fe2jm"), ExtResource("5_78rui")])
+grass = ExtResource("6_eecso")
+rock = ExtResource("7_mevv7")
+flower = ExtResource("8_b10bb")
+blueberry = ExtResource("9_bj62s")
+morel = ExtResource("10_iwrse")
+chanterelle = ExtResource("11_oilwh")
+dead_corn = ExtResource("12_otcjo")
+tree_weight = 0.0
+grass_weight = 1.0
+rock_weight = 0.0
+flower_weight = 1.0
+blueberry_weight = 1.0
+morel_weight = 0.0
+chanterelle_weight = 0.0
+empty_weight = 0.0
+dead_corn_weight = 2.0
+
+[node name="NatureSpawner7" parent="NatureSpawners" unique_id=1347900572 instance=ExtResource("2_spawner")]
+position = Vector2(16, 144)
+trees = Array[ExtResource("3_yn27u")]([ExtResource("4_fe2jm"), ExtResource("5_78rui")])
+grass = ExtResource("6_eecso")
+rock = ExtResource("7_mevv7")
+flower = ExtResource("8_b10bb")
+blueberry = ExtResource("9_bj62s")
+morel = ExtResource("10_iwrse")
+chanterelle = ExtResource("11_oilwh")
+dead_corn = ExtResource("12_otcjo")
+tree_weight = 0.0
+grass_weight = 1.0
+rock_weight = 0.0
+flower_weight = 1.0
+blueberry_weight = 1.0
+morel_weight = 0.0
+chanterelle_weight = 0.0
+empty_weight = 0.0
+dead_corn_weight = 2.0
+
+[node name="NatureSpawner8" parent="NatureSpawners" unique_id=1717580957 instance=ExtResource("2_spawner")]
+position = Vector2(80, 144)
+trees = Array[ExtResource("3_yn27u")]([ExtResource("4_fe2jm"), ExtResource("5_78rui")])
+grass = ExtResource("6_eecso")
+rock = ExtResource("7_mevv7")
+flower = ExtResource("8_b10bb")
+blueberry = ExtResource("9_bj62s")
+morel = ExtResource("10_iwrse")
+chanterelle = ExtResource("11_oilwh")
+dead_corn = ExtResource("12_otcjo")
+tree_weight = 0.0
+grass_weight = 1.0
+rock_weight = 0.0
+flower_weight = 1.0
+blueberry_weight = 1.0
+morel_weight = 0.0
+chanterelle_weight = 0.0
+empty_weight = 0.0
+dead_corn_weight = 2.0
+
+[node name="NatureSpawner9" parent="NatureSpawners" unique_id=1423088650 instance=ExtResource("2_spawner")]
+position = Vector2(144, 144)
+trees = Array[ExtResource("3_yn27u")]([ExtResource("4_fe2jm"), ExtResource("5_78rui")])
+grass = ExtResource("6_eecso")
+rock = ExtResource("7_mevv7")
+flower = ExtResource("8_b10bb")
+blueberry = ExtResource("9_bj62s")
+morel = ExtResource("10_iwrse")
+chanterelle = ExtResource("11_oilwh")
+dead_corn = ExtResource("12_otcjo")
+tree_weight = 0.0
+grass_weight = 1.0
+rock_weight = 0.0
+flower_weight = 1.0
+blueberry_weight = 1.0
+morel_weight = 0.0
+chanterelle_weight = 0.0
+empty_weight = 0.0
+dead_corn_weight = 2.0

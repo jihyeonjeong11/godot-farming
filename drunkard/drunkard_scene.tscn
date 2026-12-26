@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bncovxpki6o6p"]
+
+[ext_resource type="Script" uid="uid://dv0smeip2lp2r" path="res://drunkard/drunkard_scene.gd" id="1_s8vek"]
+
+[node name="DrunkardScene" type="Node2D" unique_id=1883556274]
+script = ExtResource("1_s8vek")

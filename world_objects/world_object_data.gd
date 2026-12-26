@@ -20,8 +20,13 @@ extends Resource
 # nature
 @export var max_growth_stage: int
 @export var growth_textures: Array[Texture]
+@export var spawn_terrains: Array[FarmPos.CellTerrains] = []
 
 # crops
 @export var days_until_harvest: int
 @export var regrow_days: int
 @export var is_raised: bool
+
+
+func can_spawn_on(terrain: FarmPos.CellTerrains) -> bool:
+	return spawn_terrains.is_empty() or terrain in spawn_terrains

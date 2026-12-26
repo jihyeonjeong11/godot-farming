@@ -26,12 +26,21 @@ const STAT_CURVES: Dictionary[Buffables, Curve] = {
 }
 
 signal health_depleted
-signal rad_exceeded
+
+
+signal hunger_changed(cur_hunger: int, max_hunger: int)
 signal hunger_halved
+signal hunger_depleted
+
+signal thirst_changed(cur_thirst: int, max_thirst: int)
+signal thirst_halved
+signal thirst_depleted
+
+signal rad_exceeded
+
 signal health_changed(cur_health: int, max_health: int)
 signal stamina_changed(cur_stamina: int, max_stamina: int)
-signal hunger_changed(cur_hunger: int, max_hunger: int)
-signal thirst_changed(cur_thirst: int, max_thirst: int)
+
 signal gold_changed(cur_gold: int)
 
 @export var base_level = 1
@@ -192,12 +201,19 @@ func _on_hunger_set(new_value: int) -> void:
 	hunger_changed.emit(hunger, current_max_hunger)
 	if hunger <= 50:
 		hunger_halved.emit()
+	if hunger == 0:
+		hunger_depleted.emit()
 
 
 
 func _on_thirst_set(new_value: int) -> void:
 	thirst = clampi(new_value, 0, current_max_thirst)
 	thirst_changed.emit(thirst, current_max_thirst)
+	
+	if thirst <= 50:
+		thirst_halved.emit()
+	if thirst == 0:
+		thirst_depleted.emit()
 
 
 func _on_gold_set(new_value: int) -> void:

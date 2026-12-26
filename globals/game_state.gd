@@ -2,6 +2,8 @@
 extends AbstractGameState
 
 signal lighting_changed()
+signal add_status_effect()
+signal remove_status_effect()
 const PLAYER_STAT_BASE = preload("res://scenes/characters/player/player_stat.tres")
 
 
@@ -43,7 +45,9 @@ var current_time : Dictionary = {
 var player_name: String = ""
 
 var player_stat: BaseCharacterStats
-var player_buffs: Array[StatBuff] = []
+
+var buffs: Array[StatBuff] = []
+var status_effects: Array = []
 var player_vanity: Array[int] = [-1, -1, -1, -1]
 var level_data: Dictionary = {}
 
@@ -52,8 +56,17 @@ var did_kill_first_zombie: bool = false
 
 const FARM_LEVEL_ID := "farm"
 
+var world_seed: int = 0
+
+# {level_farm: [], level_forest: []...}
 var snapshots: Dictionary = {}
 
+## tillable, untillable한 지형만
+var interactable_snapshots: Dictionary = {}
+# 그 외에도 있을 수 있음
+var spawner_shopshots: Dictionary = {}
+# worldobject 좌표
+var object_snapshots: Dictionary = {}
 
 var tutorial_flags: Dictionary = {
 	"startup": false,
@@ -89,7 +102,6 @@ func _after_deserialized() -> void:
 	inventory.resize(InventoryManager.BASE_INVENTORY_LIMIT)
 	_ensure_equipment_slots()
 	StatActions.apply_equipment()
-
 
 func _ensure_equipment_slots() -> void:
 	equipments.resize(3)
@@ -134,10 +146,18 @@ func _deserialize_property(property: String, value: Variant) -> Variant:
 			for key in value:
 				time[key] = int(value[key])
 			return time
-		"snapshots":
+		"snapshots", "object_snapshots":
 			var levels: Dictionary = {}
 			for level_id: String in value:
 				levels[level_id] = _deserialize_cells(value[level_id])
+			return levels
+		"interactable_snapshots", "spawner_shopshots":
+			var levels: Dictionary = {}
+			for level_id: String in value:
+				var cells := _deserialize_cells(value[level_id])
+				for cell: Vector2i in cells:
+					cells[cell] = int(cells[cell])
+				levels[level_id] = cells
 			return levels
 	return value
 

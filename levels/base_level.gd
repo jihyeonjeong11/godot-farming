@@ -11,7 +11,6 @@ class_name BaseLevel extends Node2D
 
 @export var dialogue_resource: DialogueResource
 @export var camera_land_inset := 1
-const UI_MANAGER = preload("uid://bqrbyohvqh031")
 const LIGHTING_COLORS := {
 	GameState.BaseLighting.Day: Color("#ffffff"),
 	GameState.BaseLighting.Dusk: Color("#e8846c"),
@@ -32,7 +31,8 @@ func _ready() -> void :
 	limit_camera_to_land()
 	#SessionState.cinematic_stack_size = 0
 
-	interface = UI_MANAGER.instantiate()
+	# preload로 바꾸면 SessionState → intro → BaseLevel 순환 참조로 빈 씬이 된다.
+	interface = load("res://globals/ui_manager/ui_manager.tscn").instantiate()
 	add_child(interface)
 	dev_info.visible = false
 	if OS.is_debug_build():
@@ -47,7 +47,46 @@ func _ready() -> void :
 	_enter()
 
 func _enter() -> void:
-	pass
+	if level_id.is_empty():
+		return
+	#restore_snapshot_tiles()
+	#restore_snapshot_objects()
+	#TimeManager.day_passed.connect(_on_day_passed)
+
+
+func _on_day_passed(_day: int) -> void:
+	restore_snapshot_objects()
+
+
+func restore_snapshot_tiles() -> void:
+	var tilled := get_node_or_null(^"Tilemap/TilledSoil") as TileMapLayer
+	var watered := get_node_or_null(^"Tilemap/WateredSoil") as WateredSoilLayer
+	if tilled == null or watered == null:
+		return
+	tilled.clear()
+	var soil_cells := SnapshotActions.cells_with(SnapshotActions.SOIL, level_id)
+	tilled.set_cells_terrain_connect(soil_cells, DataTypes.SOIL_TERRAIN_SET, DataTypes.SoilTerrains.TilledDirt, true)
+	for cell in soil_cells:
+		if SnapshotActions.get_slot(cell, SnapshotActions.SOIL, level_id).get("watered", false):
+			watered.water_cell(cell, tilled)
+
+
+func restore_snapshot_objects() -> void:
+	var occupied := {}
+	for node in get_tree().get_nodes_in_group(&"object"):
+		if node is not NatureSpawner:
+			occupied[SnapshotActions.get_cell_from_pos(node.global_position)] = true
+	for cell: Vector2i in SnapshotActions.cells_with(SnapshotActions.OBJECT, level_id):
+		var id: String = SnapshotActions.get_slot(cell, SnapshotActions.OBJECT, level_id).get("id", "")
+		if id.is_empty() or occupied.has(cell):
+			continue
+		var object := WorldObjectDB.create(id)
+		if object == null:
+			continue
+		object.position = SnapshotActions.get_pos_from_cell(cell)
+		if object.data.initial_scale != Vector2.ZERO:
+			object.scale = object.data.initial_scale
+		add_child(object)
 
 
 func _on_lighting_changed() -> void:

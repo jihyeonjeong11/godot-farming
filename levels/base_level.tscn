@@ -8,7 +8,6 @@
 script = ExtResource("1_md458")
 
 [node name="HomeSteader" parent="." unique_id=407296808 instance=ExtResource("2_player")]
-scale = Vector2(2, 2)
 
 [node name="CameraComponent" parent="." unique_id=1459419885 node_paths=PackedStringArray("target") instance=ExtResource("3_camera")]
 target = NodePath("../HomeSteader")

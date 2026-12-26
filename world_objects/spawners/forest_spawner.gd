@@ -29,17 +29,15 @@ func spawn() -> void:
 	var level_id := SnapshotActions.level_id_of(self)
 	if level_id.is_empty():
 		return
-	var snapshot: Dictionary = GameState.snapshots.get_or_add(level_id, {})
+	var objects: Dictionary = GameState.object_snapshots.get_or_add(level_id, {})
 	var cell := SnapshotActions.get_cell_from_pos(global_position)
-	var slot: Dictionary = snapshot.get(cell, {})
-	if not slot.has(SnapshotActions.OBJECT):
+	if not objects.has(cell):
 		var entry := SnapshotActions.roll_nature(spawn_table(), true)
 		if entry.is_empty():
 			queue_free()
 			return
-		slot[SnapshotActions.OBJECT] = entry
-		snapshot[cell] = slot
-	var object := WorldObjectDB.create(slot[SnapshotActions.OBJECT].get("id", &""))
+		objects[cell] = entry
+	var object := WorldObjectDB.create(objects[cell].get("id", &""))
 	if object != null:
 		object.position = position
 		if object.data.initial_scale != Vector2.ZERO:

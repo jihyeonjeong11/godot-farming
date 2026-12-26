@@ -12,7 +12,6 @@
 [ext_resource type="PackedScene" uid="uid://cwj0qv65vmw8o" path="res://buildings/ruins/ruin_building_3.tscn" id="b3_ruin"]
 [ext_resource type="PackedScene" uid="uid://c3gtifaltfvvd" path="res://buildings/ruins/ruin_building_4.tscn" id="b4_ruin"]
 [ext_resource type="PackedScene" uid="uid://bv47whbqish4n" path="res://buildings/ruins/ruin_building_5.tscn" id="b5_ruin"]
-[ext_resource type="PackedScene" path="res://world_objects/salvage/pile_of_plastic.tscn" id="pop_salvage"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tofarm"]
 size = Vector2(49, 160)
@@ -129,37 +128,19 @@ spawn_id = &"from_farm"
 visible = false
 navigation_polygon = SubResource("NavigationPolygon_ruin")
 
-[node name="Salvage" type="Node2D" parent="." index="7" unique_id=1731820610 groups=["nav_source"]]
-y_sort_enabled = true
-
-[node name="PileOfPlastic1" parent="Salvage" index="0" unique_id=1731820611 instance=ExtResource("pop_salvage")]
-position = Vector2(928, 416)
-
-[node name="PileOfPlastic2" parent="Salvage" index="1" unique_id=1731820612 instance=ExtResource("pop_salvage")]
-position = Vector2(1312, 640)
-
-[node name="PileOfPlastic3" parent="Salvage" index="2" unique_id=1731820613 instance=ExtResource("pop_salvage")]
-position = Vector2(1456, 1088)
-
-[node name="PileOfPlastic4" parent="Salvage" index="3" unique_id=1731820614 instance=ExtResource("pop_salvage")]
-position = Vector2(560, 1264)
-
-[node name="PileOfPlastic5" parent="Salvage" index="4" unique_id=1731820615 instance=ExtResource("pop_salvage")]
-position = Vector2(944, 1216)
-
-[node name="SpawnFromRuinBuilding1" parent="." index="10" unique_id=1291767157 instance=ExtResource("13_spawnpt")]
+[node name="SpawnFromRuinBuilding1" parent="." index="9" unique_id=1291767157 instance=ExtResource("13_spawnpt")]
 position = Vector2(546, 530)
 spawn_id = &"from_ruin_building_1"
 
-[node name="SpawnFromRuinBuilding2" parent="." index="11" unique_id=1346394282 instance=ExtResource("13_spawnpt")]
+[node name="SpawnFromRuinBuilding2" parent="." index="10" unique_id=1346394282 instance=ExtResource("13_spawnpt")]
 position = Vector2(1359, 500)
 spawn_id = &"from_ruin_building_2"
 
-[node name="SpawnFromRuinBuilding3" parent="." index="12" unique_id=1197041799 instance=ExtResource("13_spawnpt")]
+[node name="SpawnFromRuinBuilding3" parent="." index="11" unique_id=1197041799 instance=ExtResource("13_spawnpt")]
 position = Vector2(224, 1170)
 spawn_id = &"from_ruin_building_3"
 
-[node name="SpawnFromRuinBuilding4" parent="." index="13" unique_id=50181330 instance=ExtResource("13_spawnpt")]
+[node name="SpawnFromRuinBuilding4" parent="." index="12" unique_id=50181330 instance=ExtResource("13_spawnpt")]
 position = Vector2(1887, 1010)
 spawn_id = &"from_ruin_building_4"
 

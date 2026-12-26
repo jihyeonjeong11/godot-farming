@@ -188,7 +188,7 @@ sound = ExtResource("11_3t07l")
 position = Vector2(0.5, -8)
 shape = SubResource("RectangleShape2D_mti6b")
 
-[node name="Timer" type="Timer" parent="." unique_id=1395600882]
+[node name="Timer" type="Timer" parent="." unique_id=1395600882 groups=["player"]]
 one_shot = true
 
 [connection signal="melee" from="StateMachine/MovingState" to="." method="_on_moving_meleeing"]

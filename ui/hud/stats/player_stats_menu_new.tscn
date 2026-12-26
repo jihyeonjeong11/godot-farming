@@ -164,6 +164,16 @@ texture_under = ExtResource("4_hunger")
 texture_progress = ExtResource("4_hunger")
 tint_under = Color(0, 0, 0, 1)
 
+[node name="HungerLabel" type="Label" parent="HBoxContainer" unique_id=237580541]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 44
+text = "100"
+vertical_alignment = 1
+
 [node name="ThirstIcon" type="TextureProgressBar" parent="HBoxContainer" unique_id=1070100651]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
@@ -175,6 +185,16 @@ nine_patch_stretch = true
 texture_under = ExtResource("5_thirst")
 texture_progress = ExtResource("5_thirst")
 tint_under = Color(0, 0, 0, 1)
+
+[node name="ThirstLabel" type="Label" parent="HBoxContainer" unique_id=1070100652]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 44
+text = "100"
+vertical_alignment = 1
 
 [node name="Spacer" type="Control" parent="HBoxContainer" unique_id=254244330]
 layout_mode = 2

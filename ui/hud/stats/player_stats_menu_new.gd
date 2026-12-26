@@ -5,7 +5,9 @@ extends MarginContainer
 @onready var stamina_bar: TextureProgressBar = $HBoxContainer/Bars/StaminaBar/Frame/Fill
 @onready var stamina_label: Label = $HBoxContainer/Bars/StaminaBar/StaminaLabel
 @onready var hunger_icon: TextureProgressBar = $HBoxContainer/HungerIcon
+@onready var hunger_label: Label = $HBoxContainer/HungerLabel
 @onready var thirst_icon: TextureProgressBar = $HBoxContainer/ThirstIcon
+@onready var thirst_label: Label = $HBoxContainer/ThirstLabel
 @onready var gold_label: Label = $HBoxContainer/GoldLabel
 @onready var day_label: Label = $HBoxContainer/Clock/DayLabel
 @onready var time_label: Label = $HBoxContainer/Clock/TimeRow/TimeLabel
@@ -28,8 +30,8 @@ func _ready() -> void:
 		on_time_tick(tm.today(), int(tm.current_time["hour"]), int(tm.current_time["minute"]))
 	
 	# 이거 제대로 서바이벌 요소 생각하기 전까지 그냥 없애기
-	hunger_icon.visible = false
-	thirst_icon.visible = false
+	#hunger_icon.visible = false
+	#thirst_icon.visible = false
 
 
 func on_health_changed(new_health: int, max_health: int) -> void:
@@ -47,12 +49,14 @@ func on_stamina_changed(new_stamina: int, max_stamina: int) -> void:
 func on_hunger_changed(new_hunger: int, max_hunger: int) -> void:
 	hunger_icon.max_value = max_hunger
 	hunger_icon.value = new_hunger
+	hunger_label.text = str(new_hunger)
 	hunger_icon.tooltip_text = "허기 %d / %d" % [new_hunger, max_hunger]
 
 
 func on_thirst_changed(new_thirst: int, max_thirst: int) -> void:
 	thirst_icon.max_value = max_thirst
 	thirst_icon.value = new_thirst
+	thirst_label.text = str(new_thirst)
 	thirst_icon.tooltip_text = "갈증 %d / %d" % [new_thirst, max_thirst]
 
 

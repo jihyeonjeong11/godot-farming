@@ -27,12 +27,12 @@ static func populate(obj: WorldObject, state: Dictionary) -> Dictionary:
 	var level_id := level_id_of(obj)
 	if level_id.is_empty():
 		return state
-	var snapshot: Dictionary = GameState.snapshots.get_or_add(level_id, {})
+	var objects: Dictionary = GameState.object_snapshots.get_or_add(level_id, {})
 	var cell := get_cell_from_pos(obj.global_position)
-	var slot: Dictionary = snapshot.get(cell, {}).get(OBJECT, {})
-	if slot.has("state"):
-		return slot["state"]
-	snapshot.get_or_add(cell, {})[OBJECT] = {"id": obj.data.id, "state": state}
+	var entry: Dictionary = objects.get(cell, {})
+	if entry.has("state"):
+		return entry["state"]
+	objects[cell] = {"id": obj.data.id, "state": state}
 	return state
 
 
@@ -40,12 +40,7 @@ static func remove(obj: WorldObject) -> void:
 	var level_id := level_id_of(obj)
 	if level_id.is_empty() or not obj.persistent:
 		return
-	var snapshot: Dictionary = GameState.snapshots.get(level_id, {})
-	var cell := get_cell_from_pos(obj.global_position)
-	var entry: Dictionary = snapshot.get(cell, {})
-	entry.erase(OBJECT)
-	if entry.is_empty():
-		snapshot.erase(cell)
+	GameState.object_snapshots.get(level_id, {}).erase(get_cell_from_pos(obj.global_position))
 
 
 static func level_id_of(node: Node) -> String:
@@ -123,16 +118,49 @@ static func spread_tree(cell: Vector2i, slot: Dictionary, data: TreeObjectData) 
 
 
 static func spawn_nature(mature: bool) -> void:
-	for level_id: String in MapManager.maps:
-		var map: Dictionary = MapManager.maps[level_id]
-		var snapshot: Dictionary = GameState.snapshots.get_or_add(level_id, {})
+	for level_id: String in GameState.interactable_snapshots:
+		var map: Dictionary = GameState.interactable_snapshots[level_id]
+		var objects: Dictionary = GameState.object_snapshots.get_or_add(level_id, {})
+		var tables := nature_tables(level_id)
+		var rng := RandomNumberGenerator.new()
+		var day := int(GameState.current_time["day"])
 		for cell: Vector2i in map:
-			var table: Dictionary = map[cell].get("spawner", {})
-			if table.is_empty() or not is_spawnable(cell, level_id):
+			if not is_spawnable(cell, level_id):
 				continue
-			var entry := roll_nature(table, mature)
+			rng.seed = hash([GameState.world_seed, level_id, day, mature, cell])
+			var entry := roll_table(tables[FarmPos.CellTerrains.find_key(map[cell])], rng, mature)
 			if not entry.is_empty():
-				snapshot.get_or_add(cell, {})[OBJECT] = entry
+				objects[cell] = entry
+
+
+static func nature_tables(level_id: String) -> Dictionary:
+	match level_id:
+		"farm":
+			var dirt := {
+				&"grass": 0.12, &"rock": 0.03, &"dead_tree": 0.015, &"red_pine_tree": 0.015,
+				&"sunflower": 0.002, &"blueberry": 0.002, &"dead_corn": 0.002,
+			}
+			return {"Dirt": dirt, "Red_Dirt": dirt}
+		"forest":
+			return {"Green_Dirt": {
+				&"grass": 0.1, &"red_pine_tree": 0.04, &"dead_tree": 0.01, &"rock": 0.015,
+				&"blueberry": 0.004, &"morel": 0.004, &"chanterelle": 0.004,
+			}}
+		"ruin":
+			return {"Red_Dirt": {
+				&"grass": 0.12, &"rock": 0.03, &"dead_tree": 0.02, &"dead_corn": 0.02,
+			}}
+	return {}
+
+
+static func roll_table(table: Dictionary, rng: RandomNumberGenerator, mature: bool) -> Dictionary:
+	var daily_ratio := 0.02
+	var roll := rng.randf()
+	for id: StringName in table:
+		roll -= table[id] * (1.0 if mature else daily_ratio)
+		if roll < 0.0:
+			return tree_entry(id, mature) if WorldObjectDB.get_data(id) is TreeObjectData else nature_entry(id)
+	return {}
 
 
 static func roll_nature(table: Dictionary, mature: bool) -> Dictionary:
@@ -190,13 +218,10 @@ static func has_mature_tree_near(cell: Vector2i) -> bool:
 
 
 static func is_spawnable(cell: Vector2i, level_id: String = GameState.FARM_LEVEL_ID) -> bool:
-	if not GameState.snapshots.get(level_id, {}).get(cell, {}).is_empty():
+	if not get_slot(cell, OBJECT, level_id).is_empty() or not get_slot(cell, SOIL, level_id).is_empty():
 		return false
-	var tile: Dictionary = MapManager.maps.get(level_id, {}).get(cell, {})
-	if tile.is_empty() or tile["building"]:
-		return false
-	var layers: Array = tile["layers"]
-	return layers.size() == 1 and layers[0] == String(CursorActions.BACK_LAYER) and tile["terrain"] in TileUtils.TILLABLE_TERRAINS
+	var map: Dictionary = GameState.interactable_snapshots.get(level_id, {})
+	return map.has(cell) and nature_tables(level_id).has(FarmPos.CellTerrains.find_key(map[cell]))
 
 
 static func grow_objects() -> void:
@@ -213,23 +238,35 @@ static func grow_objects() -> void:
 			TreeObject.grow(slot["state"], data, not has_mature_tree_near(cell))
 
 
-static func cells_with(slot: String) -> Array[Vector2i]:
+static func cells_with(slot: String, level_id: String = GameState.FARM_LEVEL_ID) -> Array[Vector2i]:
 	var cells: Array[Vector2i] = []
-	for cell: Vector2i in farm_snapshot():
-		if farm_snapshot()[cell].has(slot):
+	if slot == OBJECT:
+		cells.assign(GameState.object_snapshots.get(level_id, {}).keys())
+		return cells
+	var snapshot: Dictionary = GameState.snapshots.get(level_id, {})
+	for cell: Vector2i in snapshot:
+		if snapshot[cell].has(slot):
 			cells.append(cell)
 	return cells
 
 
-static func get_slot(cell: Vector2i, slot: String) -> Dictionary:
-	return farm_snapshot().get(cell, {}).get(slot, {})
+static func get_slot(cell: Vector2i, slot: String, level_id: String = GameState.FARM_LEVEL_ID) -> Dictionary:
+	if slot == OBJECT:
+		return GameState.object_snapshots.get(level_id, {}).get(cell, {})
+	return GameState.snapshots.get(level_id, {}).get(cell, {}).get(slot, {})
 
 
 static func set_slot(cell: Vector2i, slot: String, value: Dictionary) -> void:
+	if slot == OBJECT:
+		GameState.object_snapshots.get_or_add(GameState.FARM_LEVEL_ID, {})[cell] = value
+		return
 	farm_snapshot().get_or_add(cell, {})[slot] = value
 
 
 static func clear_slot(cell: Vector2i, slot: String) -> void:
+	if slot == OBJECT:
+		GameState.object_snapshots.get(GameState.FARM_LEVEL_ID, {}).erase(cell)
+		return
 	var entry: Dictionary = farm_snapshot().get(cell, {})
 	entry.erase(slot)
 	if entry.is_empty():

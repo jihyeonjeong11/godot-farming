@@ -16,11 +16,59 @@ var dead := false
 var aim := Vector2.DOWN
 var carrying_range: bool
 
+var time_passed: float = 0.0
+
+
 func _after_ready() -> void:
+	
+	# 자고 일어났을때 배고픔 목마름 까는거 생각해야함
+	TimeManager.hour_passed.connect(_on_hour_passed)
+	GameState.player_stat.hunger_changed.connect(_on_hunger_changed)
+	GameState.player_stat.thirst_changed.connect(_on_thirst_changed)
+
 	GameState.player_stat.health_depleted.connect(_on_health_depleted)
 	InventoryManager.stack_selected.connect(_on_selected_changed.unbind(1))
 	InventoryManager.updated_inventory.connect(_on_selected_changed)
 	_on_selected_changed()
+	_on_hunger_changed(GameState.player_stat.hunger, 100)
+	
+func _on_hunger_changed(cur_hunger: int, max_hunger: int) -> void:
+	# 50퍼 아래일때 경고메시지
+	# 0퍼일때 주기적으로 체력 닳게	
+	if cur_hunger == 0:
+		var found = false
+		for item in GameState.status_effects:
+			if item["name"] == "Hunger":
+				found = true
+		if found:
+			return
+
+		GameState.status_effects.append({
+			"name": "Hunger",
+			"type": "minus",
+			"affected_stat": "health",
+			"amount": 2,
+			"duration": -1
+		})
+		
+	else: 
+		for item in GameState.status_effects:
+			if item["name"] == "Hunger":
+				GameState.status_effects.erase(item)
+
+func _on_thirst_changed() -> void:
+	# 50퍼 아래일때 경고메시지
+	# 0퍼일때 주기적으로 체력 닳게
+	pass
+	
+func _on_hunger_depleted() -> void:
+	#GameState.player_buffs.append()
+	pass
+	
+func _on_hour_passed() -> void:
+	var stat = GameState.player_stat
+	stat.hunger -= 2
+	stat.thirst -= 4
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"hit"):
@@ -67,13 +115,19 @@ func _on_health_depleted() -> void:
 	dead = true
 	swinging = false
 	velocity = Vector2.ZERO
+	state_machine.enter("acting_state")
 	animation_director.play("die")
+
 	await animation_director.animation_finished
 	TransitionManager.transition_covered.connect(_on_death_covered, CONNECT_ONE_SHOT)
 	TransitionManager.go_to_scene(FARM_SCENE, FARM_SPAWN)
 
 func _on_death_covered() -> void:
 	GameState.player_stat.health = GameState.player_stat.current_max_health
+	GameState.player_stat.stamina = GameState.player_stat.current_max_stamina
+	GameState.player_stat.hunger = GameState.player_stat.current_max_hunger
+	GameState.player_stat.thirst = GameState.player_stat.current_max_thirst
+
 	GameState.player_stat.gold -= DEATH_GOLD_PENALTY
 	
 func consume_stamina() -> bool:
@@ -117,6 +171,12 @@ func _process(_delta: float) -> void:
 		_update_aim()
 	if SessionState.cursor_freeze == false:
 		CursorActions.set_target_dict($CollisionShape2D.global_position)
+	time_passed += _delta
+	if time_passed >= 1.0:
+		time_passed -= 1.0
+		for item in GameState.status_effects:
+			if item["name"] == "Hunger":
+				GameState.player_stat.health -= 1
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)

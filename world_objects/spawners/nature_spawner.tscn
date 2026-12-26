@@ -3,6 +3,16 @@
 [ext_resource type="PackedScene" uid="uid://cvle266g113el" path="res://world_objects/world_object.tscn" id="1_base"]
 [ext_resource type="Script" uid="uid://b65fark1xxlv" path="res://world_objects/spawners/nature_spawner.gd" id="2_script"]
 [ext_resource type="Script" uid="uid://df33bawivqev2" path="res://world_objects/world_object_data.gd" id="3_trj6y"]
+[ext_resource type="Resource" uid="uid://xftd2752mdhj" path="res://world_objects/tres/dead_tree.tres" id="4_1tpxe"]
+[ext_resource type="Resource" uid="uid://biehkaify6ygm" path="res://world_objects/tres/red_pine_tree.tres" id="5_dcjtf"]
+[ext_resource type="Resource" uid="uid://c0mhjregim588" path="res://world_objects/tres/grass.tres" id="6_2ketl"]
+[ext_resource type="Resource" uid="uid://dhco6tc6c1vqc" path="res://world_objects/tres/rock.tres" id="7_qaeiu"]
+[ext_resource type="Resource" uid="uid://drun74ojrfntl" path="res://world_objects/tres/sunflower.tres" id="8_b7tg8"]
+[ext_resource type="Resource" uid="uid://bq4m7x2kdw8ue" path="res://world_objects/tres/blueberry.tres" id="9_btqoc"]
+[ext_resource type="Resource" uid="uid://bd7r3x1vn6gpa" path="res://world_objects/tres/morel.tres" id="10_gnc60"]
+[ext_resource type="Resource" uid="uid://cw1p5g7mt4kvh" path="res://world_objects/tres/chanterelle.tres" id="11_0clay"]
+[ext_resource type="Resource" uid="uid://duxw7udj3q32p" path="res://world_objects/tres/dead_corn.tres" id="12_bckgs"]
+[ext_resource type="Script" uid="uid://cu6u0yvr4eaxi" path="res://items/loot/loot.gd" id="13_b6auq"]
 
 [sub_resource type="Resource" id="Resource_irsmc"]
 script = ExtResource("3_trj6y")
@@ -14,5 +24,22 @@ metadata/_custom_type_script = "uid://df33bawivqev2"
 
 [node name="NatureSpawner" unique_id=1703135462 instance=ExtResource("1_base")]
 script = ExtResource("2_script")
+trees = Array[ExtResource("3_trj6y")]([ExtResource("4_1tpxe"), ExtResource("5_dcjtf")])
+grass = ExtResource("6_2ketl")
+rock = ExtResource("7_qaeiu")
+flower = ExtResource("8_b7tg8")
+blueberry = ExtResource("9_btqoc")
+morel = ExtResource("10_gnc60")
+chanterelle = ExtResource("11_0clay")
+dead_corn = ExtResource("12_bckgs")
+tree_weight = 1.0
+grass_weight = 3.0
+rock_weight = 1.0
+flower_weight = 0.05
+blueberry_weight = 0.05
+morel_weight = 0.05
+chanterelle_weight = 0.05
+empty_weight = 1.0
+dead_corn_weight = 0.05
 data = SubResource("Resource_irsmc")
 persistent = false

@@ -9,6 +9,7 @@ var activation_code_so_far: String = ""
 var is_active: bool = true
 var show_target_info: bool = false
 var dev_start_hour: int = 21
+var dev_seed: int = 1234
 
 const GRID_TOGGLE_KEY := KEY_F9
 const SNAPSHOT_KEY := KEY_F2
@@ -245,7 +246,7 @@ func dev_snapshot_keys() -> Array[String]:
 	if level_ids.is_empty():
 		dev_scan_level_ids("res://levels")
 	var keys: Array[String] = level_ids.duplicate()
-	for key: String in GameState.snapshots:
+	for key: String in GameState.snapshots.keys() + GameState.object_snapshots.keys():
 		if key not in keys:
 			keys.append(key)
 	keys.sort()
@@ -274,7 +275,7 @@ func dev_build_snapshot_tabs(keys: Array[String]) -> void:
 		child.queue_free()
 	for key in keys:
 		var button := Button.new()
-		button.text = "%s (%d)" % [key if not key.is_empty() else "-", GameState.snapshots.get(key, {}).size()]
+		button.text = "%s (%d)" % [key if not key.is_empty() else "-", dev_snapshot_of(key).size()]
 		button.toggle_mode = true
 		button.button_pressed = key == snapshot_key
 		button.focus_mode = Control.FOCUS_NONE
@@ -283,10 +284,18 @@ func dev_build_snapshot_tabs(keys: Array[String]) -> void:
 		snapshot_tabs.add_child(button)
 
 
+func dev_snapshot_of(key: String) -> Dictionary:
+	var merged: Dictionary = GameState.snapshots.get(key, {}).duplicate(true)
+	var objects: Dictionary = GameState.object_snapshots.get(key, {})
+	for cell in objects:
+		merged.get_or_add(cell, {})[SnapshotActions.OBJECT] = objects[cell]
+	return merged
+
+
 func dev_show_snapshot() -> void:
 	var keys := dev_snapshot_keys()
 	dev_build_snapshot_tabs(keys)
-	var snapshot: Dictionary = GameState.snapshots.get(snapshot_key, {})
+	var snapshot: Dictionary = dev_snapshot_of(snapshot_key)
 	var lines := PackedStringArray()
 	lines.append("%s  (%d칸)   PgUp/PgDn: 키 변경" % [snapshot_key if not snapshot_key.is_empty() else "-", snapshot.size()])
 	lines.append("")

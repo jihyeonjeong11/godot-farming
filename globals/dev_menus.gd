@@ -15,6 +15,11 @@ const GRID_TOGGLE_KEY := KEY_F9
 const SNAPSHOT_KEY := KEY_F2
 const RANDOM_NEEDS_KEY := KEY_F3
 const TARGET_INFO_KEY := KEY_F10
+const SAVE_KEY := KEY_K
+const LOAD_KEY := KEY_L
+const TRAVEL_KEY := KEY_J
+const DECO_TEST_SCENE := "uid://c6s3pdfo5v6a2"
+const SAVE_SLOT := 0
 const SNAPSHOT_VIEW_LAYER := 100
 const SNAPSHOT_VIEW_WIDTH := 1200.0
 const SNAPSHOT_FONT_SIZE := 22
@@ -313,6 +318,42 @@ func dev_randomize_needs() -> void:
 	stats.hunger = randi_range(0, stats.current_max_hunger)
 	stats.thirst = randi_range(0, stats.current_max_thirst)
 	prints("[dev] 허기/갈증:", stats.hunger, stats.thirst)
+
+
+func dev_save() -> void:
+	SaveManager.save_game(SAVE_SLOT)
+	print("[dev] 저장: 슬롯 %d" % SAVE_SLOT)
+
+
+func dev_load(level: BaseLevel) -> void:
+	if TransitionManager.is_transitioning:
+		return
+	if SaveManager.get_load_data(SAVE_SLOT).is_empty():
+		print("[dev] 저장된 파일이 없다: 슬롯 %d" % SAVE_SLOT)
+		return
+	SaveManager.load_game(SAVE_SLOT)
+	print("[dev] 로드: 슬롯 %d" % SAVE_SLOT)
+	TransitionManager.go_to_scene(level.scene_file_path)
+
+
+func dev_travel(level: BaseLevel) -> void:
+	var in_farm := level.level_id == GameState.FARM_LEVEL_ID
+	TransitionManager.go_to_scene(DECO_TEST_SCENE if in_farm else SaveManager.FARM_SCENE)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not is_active or event is not InputEventKey or not event.pressed or event.echo:
+		return
+	var level := get_tree().current_scene as BaseLevel
+	if level == null or level.level_id.is_empty():
+		return
+	match event.keycode:
+		SAVE_KEY:
+			dev_save()
+		LOAD_KEY:
+			dev_load(level)
+		TRAVEL_KEY:
+			dev_travel(level)
 
 
 func _input(event: InputEvent) -> void :

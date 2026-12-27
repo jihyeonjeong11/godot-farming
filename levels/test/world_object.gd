@@ -5,7 +5,6 @@ extends Node2D
 
 func _ready() -> void:
 	spawn_objects()
-	# MapManager.world_object_updated.connect
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -14,10 +13,17 @@ func _unhandled_input(event: InputEvent) -> void:
 	# 날짜 지나게
 	pass
 
+func remove_object() -> void:
+	pass
 
 func spawn_objects() -> void:
 	var objects: Dictionary = GameState.object_snapshots.get(SnapshotActions.level_id_of(self), {})
+	var occupied := {}
+	for node: Node2D in get_tree().get_nodes_in_group(&"object"):
+		occupied[SnapshotActions.get_cell_from_pos(node.global_position)] = true
 	for cell: Vector2i in objects.keys():
+		if occupied.has(cell) or not objects[cell].has("id"):
+			continue
 		spawn_object(cell, objects[cell]["id"])
 
 

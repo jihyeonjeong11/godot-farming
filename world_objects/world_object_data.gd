@@ -27,6 +27,17 @@ extends Resource
 @export var regrow_days: int
 @export var is_raised: bool
 
+# clumps
+@export var size: Vector2i = Vector2i.ONE
+
 
 func can_spawn_on(terrain: FarmPos.CellTerrains) -> bool:
 	return spawn_terrains.is_empty() or terrain in spawn_terrains
+
+
+func cells_from(anchor: Vector2i) -> Array[Vector2i]:
+	var cells: Array[Vector2i] = []
+	for y in size.y:
+		for x in size.x:
+			cells.append(anchor + Vector2i(x, -y))
+	return cells

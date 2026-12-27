@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://cuwensltniicq" path="res://world_objects/furniture/tent.tscn" id="18_gotrd"]
 [ext_resource type="PackedScene" uid="uid://dmps3uutqbt2v" path="res://world_objects/dev_vending/dev_vending_machine.tscn" id="21_byd45"]
 [ext_resource type="PackedScene" uid="uid://dut0dv5qipoax" path="res://world_objects/merchant/drone_beacon.tscn" id="22_drone"]
+[ext_resource type="Script" uid="uid://b5mi5bedsls1f" path="res://levels/test/world_object.gd" id="23_wobj"]
 
 [node name="Farm_latest" unique_id=711204178 instance=ExtResource("1_gotrd")]
 y_sort_enabled = true
@@ -86,3 +87,7 @@ position = Vector2(908, 740)
 
 [node name="DroneBeacon" parent="." index="13" unique_id=123479598 instance=ExtResource("22_drone")]
 position = Vector2(1240, 720)
+
+[node name="WorldObjects" type="Node2D" parent="." index="14" unique_id=1669354348]
+y_sort_enabled = true
+script = ExtResource("23_wobj")

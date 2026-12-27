@@ -40,7 +40,9 @@ static func remove(obj: WorldObject) -> void:
 	var level_id := level_id_of(obj)
 	if level_id.is_empty() or not obj.persistent:
 		return
-	GameState.object_snapshots.get(level_id, {}).erase(get_cell_from_pos(obj.global_position))
+	var objects: Dictionary = GameState.object_snapshots.get(level_id, {})
+	for cell in obj.data.cells_from(get_cell_from_pos(obj.global_position)):
+		objects.erase(cell)
 
 
 static func level_id_of(node: Node) -> String:
@@ -73,7 +75,9 @@ static func dry_all_soil() -> void:
 static func spread() -> void:
 	for cell: Vector2i in cells_with(OBJECT):
 		var slot := get_slot(cell, OBJECT)
-		var data := WorldObjectDB.get_data(slot.get("id", &""))
+		if not slot.has("id"):
+			continue
+		var data := WorldObjectDB.get_data(slot["id"])
 		if data == null or data.type != DataTypes.ObjectType.Nature or not slot.has("state"):
 			continue
 		if data is TreeObjectData:
@@ -211,6 +215,8 @@ static func nature_entry(id: StringName) -> Dictionary:
 static func has_mature_tree_near(cell: Vector2i) -> bool:
 	for dir in NEIGHBORS_8:
 		var slot := get_slot(cell + dir, OBJECT)
+		if not slot.has("id"):
+			continue
 		var data := WorldObjectDB.get_data(slot.get("id", &""))
 		if data is TreeObjectData and int(slot.get("state", {}).get("growth_stage", 0)) >= data.max_growth_stage:
 			return true
@@ -227,7 +233,9 @@ static func is_spawnable(cell: Vector2i, level_id: String = GameState.FARM_LEVEL
 static func grow_objects() -> void:
 	for cell: Vector2i in cells_with(OBJECT):
 		var slot := get_slot(cell, OBJECT)
-		var id: StringName = slot.get("id", "")
+		if not slot.has("id"):
+			continue
+		var id: StringName = slot["id"]
 		var data := WorldObjectDB.get_data(id)
 		if data == null or not slot.has("state"):
 			continue

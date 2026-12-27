@@ -2,6 +2,7 @@ extends Node
 
 const SPAWNER_CHANCE := 0.25
 const NATURES: Array[Dictionary] = [
+	{"data": preload("res://world_objects/tres/clumps/big_rock.tres"), "chance": 0.1},
 	{"data": preload("res://world_objects/tres/dead_tree.tres"), "chance": 0.4},
 	{"data": preload("res://world_objects/tres/morel.tres"), "chance": 0.4},
 	{"data": preload("res://world_objects/tres/chanterelle.tres"), "chance": 0.4},
@@ -61,6 +62,12 @@ func spawn_natures() -> void:
 			var id := pick_nature(terrains[cell])
 			if id.is_empty():
 				continue
+			var data := WorldObjectDB.get_data(id)
+			var cells := data.cells_from(cell)
+			if not cells.all(func(c: Vector2i) -> bool: return terrains.has(c) and data.can_spawn_on(terrains[c]) and not objects.has(c)):
+				continue
+			for c in cells:
+				objects[c] = {"anchor": cell}
 			objects[cell] = {"id": id}
 		GameState.object_snapshots[level_id] = objects
 

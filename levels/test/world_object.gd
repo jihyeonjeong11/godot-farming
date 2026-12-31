@@ -4,6 +4,7 @@ extends Node2D
 
 
 func _ready() -> void:
+	spawn_buildings()
 	spawn_objects()
 
 
@@ -15,6 +16,17 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func remove_object() -> void:
 	pass
+
+func spawn_buildings() -> void:
+	var level: Dictionary = FarmPos.farmable_maps.get(SnapshotActions.level_id_of(self), {})
+	var buildings: Dictionary = level.get("building", {})
+	for id: String in buildings:
+		var data: Dictionary = buildings[id]
+		var start: Vector2i = data["pos"]["cell"]
+		var building: Building = load(data["scene"]).instantiate()
+		building.position = Vector2(start.x + data["sizeX"] * 0.5, start.y + data["sizeY"]) * Constants.tile_size
+		add_child(building)
+
 
 func spawn_objects() -> void:
 	var objects: Dictionary = GameState.object_snapshots.get(SnapshotActions.level_id_of(self), {})

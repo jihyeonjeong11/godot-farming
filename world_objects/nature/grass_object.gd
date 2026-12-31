@@ -41,6 +41,8 @@ func _ready() -> void:
 	$InteractArea.body_entered.connect(_on_body_entered)
 	$InteractArea.body_exited.connect(_on_body_exited)
 	$InteractArea.area_entered.connect(_on_area_entered)
+	if has_node(^"%HitBox"):
+		%HitBox.attacked.connect(_on_hit_box_attacked)
 
 
 func _apply_data() -> void:
@@ -121,6 +123,8 @@ func on_hit(tool: DataTypes.Tools, damage: int) -> void:
 		return
 	sounds.stream = HIT_SOUND
 	sounds.play()
+	destroy()
+	return
 	var before := int(state["health"])
 	var after := maxi(before - damage, 0)
 	state["health"] = after
@@ -192,3 +196,7 @@ func _on_area_entered(area: Area2D) -> void:
 	if hit == null or not accepts_tool(hit.current_tool):
 		return
 	on_hit(hit.current_tool, maxi(hit.hit_damage, 1))
+
+
+func _on_hit_box_attacked(attack_box: AttackBox) -> void:
+	on_hit(DataTypes.Tools.Melee, attack_box.damage)

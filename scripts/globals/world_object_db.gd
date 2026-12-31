@@ -4,6 +4,7 @@ const DATA_ROOT := "res://world_objects/tres"
 const SCENE_ROOT := "res://world_objects"
 const CROP_SCENE := "res://world_objects/crops/crop_object.tscn"
 const TREE_SCENE := "res://world_objects/nature/tree_object.tscn"
+const FORAGABLE_SCENE := "res://world_objects/nature/foragables/foragable.tscn"
 
 var _by_id: Dictionary[StringName, WorldObjectData] = {}
 var _scene_by_id: Dictionary[StringName, String] = {}
@@ -36,6 +37,8 @@ func create(id: StringName) -> WorldObject:
 
 
 func _scene_path_of(data: WorldObjectData) -> String:
+	if data.type == DataTypes.ObjectType.Foragable:
+		return FORAGABLE_SCENE
 	if _scene_by_id.has(data.id):
 		return _scene_by_id[data.id]
 	if data.type == DataTypes.ObjectType.Crops:

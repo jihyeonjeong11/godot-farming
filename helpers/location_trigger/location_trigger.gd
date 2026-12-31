@@ -24,5 +24,7 @@ func trigger() -> void:
 	if target_scene.is_empty():
 		push_warning("LocationTrigger target_scene 비어 있음: %s" % get_path())
 		return
+	if TransitionManager.is_transitioning:
+		return
 	set_deferred("monitoring", false)
 	TransitionManager.go_to_scene(target_scene, target_spawn)

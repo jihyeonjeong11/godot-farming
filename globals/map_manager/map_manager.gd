@@ -1,14 +1,14 @@
 extends Node
 
-const SPAWNER_CHANCE := 0.25
 const NATURES: Array[Dictionary] = [
 	{"data": preload("res://world_objects/tres/clumps/big_rock.tres"), "chance": 0.1},
 	{"data": preload("res://world_objects/tres/dead_tree.tres"), "chance": 0.4},
-	{"data": preload("res://world_objects/tres/morel.tres"), "chance": 0.4},
-	{"data": preload("res://world_objects/tres/chanterelle.tres"), "chance": 0.4},
+	{"data": preload("res://world_objects/tres/red_pine_tree.tres"), "chance": 0.1},
+	{"data": preload("res://world_objects/tres/mushroom.tres"), "chance": 0.2},
+	{"data": preload("res://world_objects/tres/radiated_mushroom.tres"), "chance": 0.2},
+	{"data": preload("res://world_objects/tres/sunflower.tres"), "chance": 0.1},
+	{"data": preload("res://world_objects/tres/blueberry.tres"), "chance": 0.1},
 ]
-
-
 
 
 
@@ -36,40 +36,63 @@ func _ready() -> void:
 	build_maps()
 	place_spawners()
 	spawn_natures()
+	place_buildings()
 	
 func build_maps() -> void:
 	for key in FarmPos.farmable_maps:
-		GameState.interactable_snapshots[key] = FarmPos.farmable_maps[key]
+		GameState.interactable_snapshots[key] = FarmPos.farmable_maps[key]["interactable_snapshots"]
 
 func place_spawners() -> void:
 	GameState.spawner_shopshots.clear()
 	for level_id: String in GameState.interactable_snapshots:
 		var spawners: Dictionary = {}
-		for cell: Vector2i in GameState.interactable_snapshots[level_id]:
-			spawners[cell] = FarmPos.SpawnerPresence.on if randf() < SPAWNER_CHANCE else FarmPos.SpawnerPresence.off
+		var cells: Array = GameState.interactable_snapshots[level_id].keys()
+		cells.shuffle()
+		var spawner_number: int = FarmPos.farmable_maps[level_id]["spawner_number"]
+		for i in cells.size():
+			spawners[cells[i]] = FarmPos.SpawnerPresence.on if i < spawner_number else FarmPos.SpawnerPresence.off
 		GameState.spawner_shopshots[level_id] = spawners
 		
-# id만 기록한다. state는 씬에 입장할 때 채운다.
 func spawn_natures() -> void:
 	GameState.object_snapshots.clear()
 	for level_id: String in GameState.spawner_shopshots:
 		var spawners: Dictionary = GameState.spawner_shopshots[level_id]
 		var terrains: Dictionary = GameState.interactable_snapshots[level_id]
 		var objects: Dictionary = {}
+		var first_day: Dictionary = FarmPos.farmable_maps[level_id].get("first_day_objects", {})
+		for cell: Vector2i in first_day:
+			place_nature(objects, terrains, cell, first_day[cell])
 		for cell: Vector2i in spawners:
 			if spawners[cell] != FarmPos.SpawnerPresence.on:
 				continue
 			var id := pick_nature(terrains[cell])
 			if id.is_empty():
 				continue
-			var data := WorldObjectDB.get_data(id)
-			var cells := data.cells_from(cell)
-			if not cells.all(func(c: Vector2i) -> bool: return terrains.has(c) and data.can_spawn_on(terrains[c]) and not objects.has(c)):
-				continue
-			for c in cells:
-				objects[c] = {"anchor": cell}
-			objects[cell] = {"id": id}
+			place_nature(objects, terrains, cell, id)
 		GameState.object_snapshots[level_id] = objects
+
+
+func place_buildings() -> void:
+	for level_id: String in FarmPos.farmable_maps:
+		var objects: Dictionary = GameState.object_snapshots.get_or_add(level_id, {})
+		var buildings: Dictionary = FarmPos.farmable_maps[level_id].get("building", {})
+		for id: String in buildings:
+			var building: Dictionary = buildings[id]
+			var start: Vector2i = building["pos"]["cell"]
+			for y in building["sizeY"]:
+				for x in building["sizeX"]:
+					objects[start + Vector2i(x, y)] = {"building": id}
+
+
+func place_nature(objects: Dictionary, terrains: Dictionary, cell: Vector2i, id: StringName) -> bool:
+	var data := WorldObjectDB.get_data(id)
+	var cells := data.cells_from(cell)
+	if not cells.all(func(c: Vector2i) -> bool: return terrains.has(c) and data.can_spawn_on(terrains[c]) and not objects.has(c)):
+		return false
+	for c in cells:
+		objects[c] = {"anchor": cell}
+	objects[cell] = SnapshotActions.tree_entry(id, true) if data is TreeObjectData else {"id": id}
+	return true
 
 
 func pick_nature(terrain: FarmPos.CellTerrains) -> StringName:

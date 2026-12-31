@@ -1,5 +1,7 @@
 class_name BaseLevel extends Node2D
 
+const LOCATION_TRIGGER := preload("res://helpers/location_trigger/location_trigger.tscn")
+
 @export var level_id: StringName
 @export var level_key: DataTypes.Levels
 
@@ -29,9 +31,9 @@ var _lighting_tween: Tween
 func _ready() -> void :
 	camera_component.zoom = camera_zoom
 	limit_camera_to_land()
-	#SessionState.cinematic_stack_size = 0
+	setup_portals()
+	SessionState.cinematic_stack_size = 0
 
-	# preload로 바꾸면 SessionState → intro → BaseLevel 순환 참조로 빈 씬이 된다.
 	interface = load("res://globals/ui_manager/ui_manager.tscn").instantiate()
 	add_child(interface)
 	dev_info.visible = false
@@ -52,6 +54,29 @@ func _enter() -> void:
 	#restore_snapshot_tiles()
 	#restore_snapshot_objects()
 	#TimeManager.day_passed.connect(_on_day_passed)
+
+
+func setup_portals() -> void:
+	var portals: Dictionary = FarmPos.farmable_maps.get(String(level_id), {}).get("portals", {})
+	for portal_name: String in portals:
+		var portal: Dictionary = portals[portal_name]
+		var area := Rect2i(portal["cells"][0], Vector2i.ONE)
+		for cell: Vector2i in portal["cells"]:
+			area = area.merge(Rect2i(cell, Vector2i.ONE))
+		var shape := RectangleShape2D.new()
+		shape.size = Vector2(area.size) * Constants.tile_size
+		var trigger: LocationTrigger = LOCATION_TRIGGER.instantiate()
+		trigger.name = portal_name
+		trigger.target_scene = FarmPos.farmable_maps[portal["to_level"]]["scene"]
+		trigger.target_spawn = portal["to_portal"]
+		trigger.position = Vector2(area.position) * Constants.tile_size + shape.size / 2.0
+		trigger.get_node(^"CollisionShape2D").shape = shape
+		add_child(trigger)
+		var spawn := SpawnPoint.new()
+		spawn.name = portal_name + "_spawn"
+		spawn.spawn_id = portal_name
+		spawn.position = (Vector2(portal["spawn_cell"]) + Vector2(0.5, 0.5)) * Constants.tile_size
+		add_child(spawn)
 
 
 func _on_day_passed(_day: int) -> void:

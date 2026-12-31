@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cglfdr4ettp4b"]
+
+[ext_resource type="PackedScene" uid="uid://cvle266g113el" path="res://world_objects/world_object.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://fjg1uywcao7t" path="res://world_objects/nature/foragables/foragable.gd" id="1_e15j4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
+size = Vector2(32, 32)
+
+[node name="Foragable" instance=ExtResource("1_base")]
+script = ExtResource("1_e15j4")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." index="2"]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" index="0"]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_base")

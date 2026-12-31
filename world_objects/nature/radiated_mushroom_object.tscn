@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bw5r3uehtqbkd"]
+
+[ext_resource type="PackedScene" uid="uid://cvle266g113el" path="res://world_objects/world_object.tscn" id="1_base"]
+[ext_resource type="Resource" uid="uid://c8opdq870yxxk" path="res://world_objects/tres/radiated_mushroom.tres" id="3_data"]
+[ext_resource type="Texture2D" uid="uid://vx5tjdr8rr5g" path="res://assets/temp/tools.png" id="4_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sheet"]
+atlas = ExtResource("4_sheet")
+region = Rect2(128, 576, 32, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
+size = Vector2(32, 32)
+
+[node name="RadiatedMushroomObject" unique_id=1037099531 instance=ExtResource("1_base")]
+data = ExtResource("3_data")
+accepted_tools = Array[int]([1, 2, 3])
+
+[node name="Sprite2D" parent="." index="0" unique_id=999308787]
+texture = SubResource("AtlasTexture_sheet")
+offset = Vector2(-16, -26)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." index="1" unique_id=1359444057]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" index="0" unique_id=714117654]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_base")
+
+[node name="InteractArea" type="Area2D" parent="." index="2" unique_id=1624617699]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" index="0" unique_id=1293631033]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_base")
+
+[node name="Sounds" type="AudioStreamPlayer2D" parent="." index="3" unique_id=1752074060]

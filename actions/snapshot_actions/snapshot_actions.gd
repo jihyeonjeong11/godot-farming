@@ -148,7 +148,7 @@ static func nature_tables(level_id: String) -> Dictionary:
 		"forest":
 			return {"Green_Dirt": {
 				&"grass": 0.1, &"red_pine_tree": 0.04, &"dead_tree": 0.01, &"rock": 0.015,
-				&"blueberry": 0.004, &"morel": 0.004, &"chanterelle": 0.004,
+				&"blueberry": 0.004,
 			}}
 		"ruin":
 			return {"Red_Dirt": {
@@ -180,11 +180,7 @@ static func roll_nature(table: Dictionary, mature: bool) -> Dictionary:
 			return nature_entry(table["flower"])
 		4:
 			return nature_entry(table["blueberry"])
-		5:
-			return nature_entry(table["morel"])
 		6:
-			return nature_entry(table["chanterelle"])
-		8:
 			return nature_entry(table["dead_corn"])
 	return {}
 	

@@ -15,5 +15,6 @@ name = &"Big Rock"
 description = "Rock"
 texture = SubResource("AtlasTexture_i72ry")
 max_health = 10
+spawn_terrains = Array[int]([0, 1])
 size = Vector2i(2, 2)
 metadata/_custom_type_script = "uid://df33bawivqev2"

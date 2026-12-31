@@ -7,9 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://vx5tjdr8rr5g" path="res://assets/temp/tools.png" id="4_scdur"]
 [ext_resource type="PackedScene" uid="uid://dgy51e5kn5ej3" path="res://characters/components/hitbox/hitbox.tscn" id="5_scdur"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_xmbsc"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_lwplk"]
 atlas = ExtResource("4_scdur")
-region = Rect2(0, 361, 32, 26)
+region = Rect2(0, 361, 32, 23)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
 size = Vector2(32, 32)
@@ -23,12 +23,13 @@ script = ExtResource("2_scdur")
 ant_count = 3
 min_spawn_distance = 56.0
 max_spawn_distance = 88.0
+hit_spawn_chance = 0.1
 on_hit_sound = ExtResource("3_xmbsc")
 data = ExtResource("3_jkl5q")
 accepted_tools = Array[int]([1, 2, 3, 6])
 
 [node name="Sprite2D" parent="." index="0" unique_id=999308787]
-texture = SubResource("AtlasTexture_xmbsc")
+texture = SubResource("AtlasTexture_lwplk")
 offset = Vector2(-16, -26)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." index="1" unique_id=1698940284]

@@ -9,8 +9,6 @@
 [ext_resource type="Resource" uid="uid://dhco6tc6c1vqc" path="res://world_objects/tres/rock.tres" id="7_mevv7"]
 [ext_resource type="Resource" uid="uid://drun74ojrfntl" path="res://world_objects/tres/sunflower.tres" id="8_b10bb"]
 [ext_resource type="Resource" uid="uid://bq4m7x2kdw8ue" path="res://world_objects/tres/blueberry.tres" id="9_bj62s"]
-[ext_resource type="Resource" uid="uid://bd7r3x1vn6gpa" path="res://world_objects/tres/morel.tres" id="10_iwrse"]
-[ext_resource type="Resource" uid="uid://cw1p5g7mt4kvh" path="res://world_objects/tres/chanterelle.tres" id="11_oilwh"]
 [ext_resource type="Resource" uid="uid://duxw7udj3q32p" path="res://world_objects/tres/dead_corn.tres" id="12_otcjo"]
 
 [node name="RuinedFarm1" type="Node2D" unique_id=942582672]
@@ -30,16 +28,12 @@ grass = ExtResource("6_eecso")
 rock = ExtResource("7_mevv7")
 flower = ExtResource("8_b10bb")
 blueberry = ExtResource("9_bj62s")
-morel = ExtResource("10_iwrse")
-chanterelle = ExtResource("11_oilwh")
 dead_corn = ExtResource("12_otcjo")
 tree_weight = 0.0
 grass_weight = 1.0
 rock_weight = 0.0
 flower_weight = 1.0
 blueberry_weight = 1.0
-morel_weight = 0.0
-chanterelle_weight = 0.0
 empty_weight = 0.0
 dead_corn_weight = 2.0
 
@@ -50,16 +44,12 @@ grass = ExtResource("6_eecso")
 rock = ExtResource("7_mevv7")
 flower = ExtResource("8_b10bb")
 blueberry = ExtResource("9_bj62s")
-morel = ExtResource("10_iwrse")
-chanterelle = ExtResource("11_oilwh")
 dead_corn = ExtResource("12_otcjo")
 tree_weight = 0.0
 grass_weight = 1.0
 rock_weight = 0.0
 flower_weight = 1.0
 blueberry_weight = 1.0
-morel_weight = 0.0
-chanterelle_weight = 0.0
 empty_weight = 0.0
 dead_corn_weight = 2.0
 
@@ -70,16 +60,12 @@ grass = ExtResource("6_eecso")
 rock = ExtResource("7_mevv7")
 flower = ExtResource("8_b10bb")
 blueberry = ExtResource("9_bj62s")
-morel = ExtResource("10_iwrse")
-chanterelle = ExtResource("11_oilwh")
 dead_corn = ExtResource("12_otcjo")
 tree_weight = 0.0
 grass_weight = 1.0
 rock_weight = 0.0
 flower_weight = 1.0
 blueberry_weight = 1.0
-morel_weight = 0.0
-chanterelle_weight = 0.0
 empty_weight = 0.0
 dead_corn_weight = 2.0
 
@@ -90,16 +76,12 @@ grass = ExtResource("6_eecso")
 rock = ExtResource("7_mevv7")
 flower = ExtResource("8_b10bb")
 blueberry = ExtResource("9_bj62s")
-morel = ExtResource("10_iwrse")
-chanterelle = ExtResource("11_oilwh")
 dead_corn = ExtResource("12_otcjo")
 tree_weight = 0.0
 grass_weight = 1.0
 rock_weight = 0.0
 flower_weight = 1.0
 blueberry_weight = 1.0
-morel_weight = 0.0
-chanterelle_weight = 0.0
 empty_weight = 0.0
 dead_corn_weight = 2.0
 
@@ -110,16 +92,12 @@ grass = ExtResource("6_eecso")
 rock = ExtResource("7_mevv7")
 flower = ExtResource("8_b10bb")
 blueberry = ExtResource("9_bj62s")
-morel = ExtResource("10_iwrse")
-chanterelle = ExtResource("11_oilwh")
 dead_corn = ExtResource("12_otcjo")
 tree_weight = 0.0
 grass_weight = 1.0
 rock_weight = 0.0
 flower_weight = 1.0
 blueberry_weight = 1.0
-morel_weight = 0.0
-chanterelle_weight = 0.0
 empty_weight = 0.0
 dead_corn_weight = 2.0
 
@@ -130,16 +108,12 @@ grass = ExtResource("6_eecso")
 rock = ExtResource("7_mevv7")
 flower = ExtResource("8_b10bb")
 blueberry = ExtResource("9_bj62s")
-morel = ExtResource("10_iwrse")
-chanterelle = ExtResource("11_oilwh")
 dead_corn = ExtResource("12_otcjo")
 tree_weight = 0.0
 grass_weight = 1.0
 rock_weight = 0.0
 flower_weight = 1.0
 blueberry_weight = 1.0
-morel_weight = 0.0
-chanterelle_weight = 0.0
 empty_weight = 0.0
 dead_corn_weight = 2.0
 
@@ -150,16 +124,12 @@ grass = ExtResource("6_eecso")
 rock = ExtResource("7_mevv7")
 flower = ExtResource("8_b10bb")
 blueberry = ExtResource("9_bj62s")
-morel = ExtResource("10_iwrse")
-chanterelle = ExtResource("11_oilwh")
 dead_corn = ExtResource("12_otcjo")
 tree_weight = 0.0
 grass_weight = 1.0
 rock_weight = 0.0
 flower_weight = 1.0
 blueberry_weight = 1.0
-morel_weight = 0.0
-chanterelle_weight = 0.0
 empty_weight = 0.0
 dead_corn_weight = 2.0
 
@@ -170,16 +140,12 @@ grass = ExtResource("6_eecso")
 rock = ExtResource("7_mevv7")
 flower = ExtResource("8_b10bb")
 blueberry = ExtResource("9_bj62s")
-morel = ExtResource("10_iwrse")
-chanterelle = ExtResource("11_oilwh")
 dead_corn = ExtResource("12_otcjo")
 tree_weight = 0.0
 grass_weight = 1.0
 rock_weight = 0.0
 flower_weight = 1.0
 blueberry_weight = 1.0
-morel_weight = 0.0
-chanterelle_weight = 0.0
 empty_weight = 0.0
 dead_corn_weight = 2.0
 
@@ -190,15 +156,11 @@ grass = ExtResource("6_eecso")
 rock = ExtResource("7_mevv7")
 flower = ExtResource("8_b10bb")
 blueberry = ExtResource("9_bj62s")
-morel = ExtResource("10_iwrse")
-chanterelle = ExtResource("11_oilwh")
 dead_corn = ExtResource("12_otcjo")
 tree_weight = 0.0
 grass_weight = 1.0
 rock_weight = 0.0
 flower_weight = 1.0
 blueberry_weight = 1.0
-morel_weight = 0.0
-chanterelle_weight = 0.0
 empty_weight = 0.0
 dead_corn_weight = 2.0

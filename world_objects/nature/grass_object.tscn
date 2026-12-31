@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://dog4l2sx7u7cn" path="res://assets/craftland/Craftland Terrain/32x32/CL_Crops_Mining.png" id="3_o8lfi"]
 [ext_resource type="Script" uid="uid://df33bawivqev2" path="res://world_objects/world_object_data.gd" id="4_28h8c"]
 [ext_resource type="Script" uid="uid://cu6u0yvr4eaxi" path="res://items/loot/loot.gd" id="4_y6p61"]
+[ext_resource type="PackedScene" uid="uid://dgy51e5kn5ej3" path="res://characters/components/hitbox/hitbox.tscn" id="6_sil2f"]
+[ext_resource type="AudioStream" uid="uid://y160pherkmhe" path="res://characters/player/hit.wav" id="7_kcxqr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_stage0"]
 atlas = ExtResource("3_o8lfi")
@@ -38,7 +40,7 @@ region = Rect2(768, 722, 32, 42)
 atlas = ExtResource("3_o8lfi")
 region = Rect2(827, 608, 198, 97)
 
-[sub_resource type="Resource" id="Resource_28h8c"]
+[sub_resource type="Resource" id="Resource_34bv5"]
 resource_local_to_scene = true
 script = ExtResource("4_28h8c")
 id = &"grass"
@@ -50,23 +52,26 @@ max_growth_stage = 7
 growth_textures = Array[Texture]([SubResource("AtlasTexture_stage0"), SubResource("AtlasTexture_stage1"), SubResource("AtlasTexture_stage2"), SubResource("AtlasTexture_stage3"), SubResource("AtlasTexture_stage4"), SubResource("AtlasTexture_stage5"), SubResource("AtlasTexture_stage6")])
 metadata/_custom_type_script = "uid://df33bawivqev2"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_y6p61"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_7labg"]
 atlas = ExtResource("3_o8lfi")
-region = Rect2(895, 672, 33, 32)
+region = Rect2(832, 640, 32, 30)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
 size = Vector2(32, 32)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yj7pn"]
+size = Vector2(9, 20)
+
 [node name="GrassObject" unique_id=698618136 instance=ExtResource("1_base")]
 y_sort_enabled = true
 script = ExtResource("2_grass")
-data = SubResource("Resource_28h8c")
+data = SubResource("Resource_34bv5")
 accepted_tools = Array[int]([1, 2, 3, 6])
 
 [node name="Sprite2D" parent="." index="0" unique_id=999308787]
 position = Vector2(-9, -2)
-texture = SubResource("AtlasTexture_y6p61")
-offset = Vector2(-17, -32)
+texture = SubResource("AtlasTexture_7labg")
+offset = Vector2(-16, -30)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." index="1" unique_id=784759747]
 collision_layer = 0
@@ -85,3 +90,15 @@ position = Vector2(0, -12)
 shape = SubResource("RectangleShape2D_4kxuq")
 
 [node name="Sounds" type="AudioStreamPlayer2D" parent="." index="3" unique_id=160448598]
+
+[node name="HitBox" parent="." index="8" unique_id=106976505 node_paths=PackedStringArray("invulnerability_blinking_sprite") instance=ExtResource("6_sil2f")]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 1024
+invulnerability_seconds = 0.5
+invulnerability_blinking_sprite = NodePath("")
+sound = ExtResource("7_kcxqr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" index="2" unique_id=719769498]
+position = Vector2(0.5, -8)
+shape = SubResource("RectangleShape2D_yj7pn")

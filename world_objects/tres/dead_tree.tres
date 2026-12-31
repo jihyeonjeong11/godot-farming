@@ -27,4 +27,5 @@ texture = ExtResource("3_props")
 is_interactable = true
 max_health = 8
 growth_textures = Array[Texture]([ExtResource("3_props")])
+spawn_terrains = Array[int]([0])
 metadata/_custom_type_script = "uid://tvxtsiwblcji"

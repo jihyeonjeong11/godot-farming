@@ -5,6 +5,7 @@ extends Resource
 @export var name: StringName
 @export var description: String
 @export var texture: Texture2D
+@export var mutation_variants: Array[Texture2D]
 @export var type: DataTypes.ObjectType
 @export var is_interactable: bool = false
 @export var loot_pool: Array[LootData]
@@ -21,6 +22,7 @@ extends Resource
 @export var max_growth_stage: int
 @export var growth_textures: Array[Texture]
 @export var spawn_terrains: Array[FarmPos.CellTerrains] = []
+@export var variant_count: int = 1
 
 # crops
 @export var days_until_harvest: int

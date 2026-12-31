@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WorldObjectData" format=3 uid="uid://c8opdq870yxxk"]
+
+[ext_resource type="Script" uid="uid://df33bawivqev2" path="res://world_objects/world_object_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://cu6u0yvr4eaxi" path="res://items/loot/loot.gd" id="1_l4oha"]
+[ext_resource type="Texture2D" uid="uid://vx5tjdr8rr5g" path="res://assets/temp/tools.png" id="2_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sheet"]
+atlas = ExtResource("2_sheet")
+region = Rect2(128, 576, 32, 26)
+
+[resource]
+script = ExtResource("1_data")
+id = &"radiated_mushroom"
+name = &"Radiated Mushroom"
+texture = SubResource("AtlasTexture_sheet")
+type = 4
+item_id = &"radiated_mushroom"
+spawn_terrains = Array[int]([4, 5, 6])
+metadata/_custom_type_script = "uid://df33bawivqev2"

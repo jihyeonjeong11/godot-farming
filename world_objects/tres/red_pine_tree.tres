@@ -98,5 +98,6 @@ is_interactable = true
 max_health = 10
 max_growth_stage = 4
 growth_textures = Array[Texture]([SubResource("AtlasTexture_stage0"), SubResource("AtlasTexture_stage1"), SubResource("AtlasTexture_stage2"), SubResource("AtlasTexture_stage3"), SubResource("AtlasTexture_stage4")])
+spawn_terrains = Array[int]([0])
 days_until_harvest = 5
 metadata/_custom_type_script = "uid://tvxtsiwblcji"

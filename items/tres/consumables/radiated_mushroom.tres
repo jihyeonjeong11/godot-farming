@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Item" format=3]
+
+[ext_resource type="Texture2D" uid="uid://vx5tjdr8rr5g" path="res://assets/temp/tools.png" id="1_tools"]
+[ext_resource type="Script" uid="uid://dmr7h44k3q6t2" path="res://items/item.gd" id="2_item"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("1_tools")
+region = Rect2(128, 576, 32, 26)
+
+[resource]
+script = ExtResource("2_item")
+item_id = "radiated_mushroom"
+item_type = 2
+item_name = "Radiated Mushroom"
+item_texture = SubResource("AtlasTexture_icon")
+hunger = 3
+radiation = 10
+value = 10
+world_scene_path = "uid://cb65olukse4yu"
+metadata/_custom_type_script = "uid://dmr7h44k3q6t2"

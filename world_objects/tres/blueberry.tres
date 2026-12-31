@@ -6,11 +6,13 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sheet"]
 atlas = ExtResource("2_sheet")
-region = Rect2(0, 96, 32, 32)
+region = Rect2(0, 96, 32, 30)
 
 [resource]
 script = ExtResource("1_data")
 id = &"blueberry"
 name = &"Blueberry"
 texture = SubResource("AtlasTexture_sheet")
+type = 4
+spawn_terrains = Array[int]([0])
 metadata/_custom_type_script = "uid://df33bawivqev2"

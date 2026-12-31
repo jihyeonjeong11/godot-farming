@@ -77,6 +77,7 @@ enum ObjectType {
 	Furniture,
 	Crops,
 	Spanwer,
+	Foragable,
 }
 
 enum RecipeType {

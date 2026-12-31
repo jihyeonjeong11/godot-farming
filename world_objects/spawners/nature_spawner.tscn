@@ -9,8 +9,6 @@
 [ext_resource type="Resource" uid="uid://dhco6tc6c1vqc" path="res://world_objects/tres/rock.tres" id="7_qaeiu"]
 [ext_resource type="Resource" uid="uid://drun74ojrfntl" path="res://world_objects/tres/sunflower.tres" id="8_b7tg8"]
 [ext_resource type="Resource" uid="uid://bq4m7x2kdw8ue" path="res://world_objects/tres/blueberry.tres" id="9_btqoc"]
-[ext_resource type="Resource" uid="uid://bd7r3x1vn6gpa" path="res://world_objects/tres/morel.tres" id="10_gnc60"]
-[ext_resource type="Resource" uid="uid://cw1p5g7mt4kvh" path="res://world_objects/tres/chanterelle.tres" id="11_0clay"]
 [ext_resource type="Resource" uid="uid://duxw7udj3q32p" path="res://world_objects/tres/dead_corn.tres" id="12_bckgs"]
 [ext_resource type="Script" uid="uid://cu6u0yvr4eaxi" path="res://items/loot/loot.gd" id="13_b6auq"]
 
@@ -29,16 +27,12 @@ grass = ExtResource("6_2ketl")
 rock = ExtResource("7_qaeiu")
 flower = ExtResource("8_b7tg8")
 blueberry = ExtResource("9_btqoc")
-morel = ExtResource("10_gnc60")
-chanterelle = ExtResource("11_0clay")
 dead_corn = ExtResource("12_bckgs")
 tree_weight = 1.0
 grass_weight = 3.0
 rock_weight = 1.0
 flower_weight = 0.05
 blueberry_weight = 0.05
-morel_weight = 0.05
-chanterelle_weight = 0.05
 empty_weight = 1.0
 dead_corn_weight = 0.05
 data = SubResource("Resource_irsmc")

@@ -35,6 +35,7 @@ func new_game(slot: int) -> void :
 	MapManager.build_maps()
 	MapManager.place_spawners()
 	MapManager.spawn_natures()
+	MapManager.place_buildings()
 	save_current_game()
 
 

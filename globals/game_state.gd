@@ -63,6 +63,8 @@ var snapshots: Dictionary = {}
 
 ## tillable, untillable한 지형만
 var interactable_snapshots: Dictionary = {}
+## 갈린 흙, 물준 갈린 흙만 해당, 비료 mulching
+var farmland_snapshots: Dictionary = {}
 # 그 외에도 있을 수 있음
 var spawner_shopshots: Dictionary = {}
 # worldobject 좌표

@@ -5,7 +5,7 @@ const BASE_PLACEMENT_RANGE: int = 4
 
 const BACK_LAYER := &"Back"
 const TILLED_LAYER := &"TilledSoil"
-const TILE_LAYERS: Array[StringName] = [BACK_LAYER, TILLED_LAYER, &"WateredSoil", &"Floors", &"Buildings"]
+const TILE_LAYERS: Array[StringName] = [BACK_LAYER, TILLED_LAYER, &"WateredSoil", &"Water", &"Floors", &"Building", &"Buildings"]
 
 const CURSOR_DEFAULT := preload("res://assets/UI/cursor/cursor_default.png")
 const CURSOR_INTERACT := preload("res://assets/UI/cursor/cursor_interact.png")
@@ -38,14 +38,14 @@ static func update_cursor() -> void:
 
 static func set_target(origin: Vector2) -> void:
 	var tilemap := current_land()
-	if tilemap == null:
-		SessionState.target_dict["pos"] = null
-		SessionState.target_dict["layers"] = []
-		SessionState.target_dict["tile"] = null
-		SessionState.target_dict["terrain"] = ""
-		SessionState.target_dict["object"] = null
-		SessionState.target_dict["building"] = null
-		return
+	#if tilemap == null:
+		#SessionState.target_dict["pos"] = null
+		#SessionState.target_dict["layers"] = []
+		#SessionState.target_dict["tile"] = null
+		#SessionState.target_dict["terrain"] = ""
+		#SessionState.target_dict["object"] = null
+		#SessionState.target_dict["building"] = null
+		#return
 	var mouse_pos: Vector2 = SessionState.mouse_pos
 	var reach := reach_of(InventoryManager.get_selected_item())
 	var cell := clamp_to_reach(cell_of(tilemap, mouse_pos), cell_of(tilemap, origin), reach)
@@ -135,9 +135,6 @@ static func current_land() -> TileMapLayer:
 	var tilemap := level.get_node_or_null(^"Tilemap") if level != null else null
 	if tilemap == null:
 		return null
-	var land := tilemap.get_node_or_null(^"Land") as TileMapLayer
-	if land != null:
-		return land
 	for child in tilemap.get_children():
 		if child is TileMapLayer:
 			return child
@@ -325,5 +322,5 @@ static func target_accepts(tool: DataTypes.Tools) -> bool:
 	return object.accepts_tool(tool)
 	
 static func update_farm_tilemap() -> void:
-	
+	print('hello')
 	return

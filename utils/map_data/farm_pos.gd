@@ -1,5 +1,12 @@
 class_name FarmPos extends RefCounted
 
+enum TilemapLayers {
+	Back,
+	Building,
+	Front,
+	Water
+}
+
 # todo: should catchup with tileset.tres
 enum CellTerrains {
 	Dirt,
